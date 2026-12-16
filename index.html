@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리집 과학실험실</title>
+<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용 세 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 쇠못 녹 실험에서는 조건을 바꿔 7일 동안 녹스는 모습을 애니메이션으로 관찰하고 원인을 배웁니다. 여러 가지 기체 실험에서는 산소와 이산화탄소를 만들어 향불, 석회수, 계단 촛불로 성질을 시험합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1636);
+--wall:light-dark(#1f4fd1,#132a6b);
+--panel:light-dark(#f1f4ff,#152452);
+--ink:light-dark(#141a2e,#eef2ff);
+--soft:light-dark(#4a5375,#aab6dd);
+--rust:#d4561c;--rustd:#8c3311;
+--line:light-dark(#d5dcf2,#2a3c78);
+--wood:#b97a45;--woodd:#8a5530}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+h3{font-size:21px}
+p{margin:.3em 0 .8em;max-width:68ch}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+[hidden]{display:none!important}
+
+#home{position:relative;min-height:100%;overflow:hidden;background:#1f4fd1;color:#fff;display:flex;flex-direction:column}
+#room{position:absolute;inset:0;width:100%;height:100%}
+.hometop{position:relative;padding-top:clamp(24px,5vh,56px);width:100%}
+.hometop p{color:#e3eaff;font-size:17px}
+.stations{position:relative;margin-top:auto;padding-bottom:clamp(24px,7vh,64px);width:100%}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end}
+.stn{border:0;background:#fff;color:#141a2e;border-radius:20px 20px 8px 8px;padding:14px 10px 12px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;transition:transform .15s}
+.stn:hover:not(:disabled){transform:translateY(-6px)}
+.stn svg{width:min(100%,110px);height:auto}
+.stn b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(17px,2.4vw,22px);line-height:1.15}
+.stn small{font-size:13px;color:#4a5375}
+.stn .tag{background:var(--rust);color:#fff;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.stn:disabled{background:rgba(255,255,255,.75);cursor:default}
+.stn:disabled .tag{background:#9aa6c8}
+
+.bar{background:var(--wall);color:#fff;position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:8px}
+.back{border:0;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px;flex:none}
+.bar h1{font-size:clamp(22px,3vw,28px);flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:12px 12px 0 0;padding:10px 16px;min-height:44px;background:rgba(255,255,255,.14);color:#e3eaff;font-family:Jua,sans-serif;font-size:18px}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+.tabs em{font-style:normal;font-size:13px;font-family:"Noto Sans KR",sans-serif;background:var(--rust);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.pane{padding-top:20px;padding-bottom:40px}
+
+.scene{border-radius:22px;overflow:hidden;background:linear-gradient(#2a5be0,#1f4fd1 62%);color:#fff;padding:14px clamp(10px,2vw,22px) 0}
+:root[data-theme=dark] .scene{background:linear-gradient(#18337f,#132a6b 62%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{background:linear-gradient(#18337f,#132a6b 62%)}}
+.guide{display:flex;gap:12px;align-items:center;background:#fff;color:#141a2e;border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.guide svg{flex:none;width:44px;height:44px}
+.guide p{margin:0;font-size:15.5px}
+.shelfwrap{margin-bottom:18px}
+.shelfwrap h3{font-size:17px;color:#e3eaff;margin-bottom:4px}
+.items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
+@media(max-width:620px){.items{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}.it{border-radius:10px 10px 0 0;border-bottom:10px solid var(--wood)}.plank{display:none}}
+.it{border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;padding:6px 2px 4px;border-radius:12px;min-height:44px;position:relative}
+.it:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.it svg{width:40px;height:auto}
+.it span{font-family:Jua,sans-serif;font-size:15px;line-height:1.15;margin-top:2px}
+.it:disabled{opacity:.38;cursor:default}
+.it i{position:absolute;top:4px;right:8px;width:13px;height:13px;border-radius:50%;background:var(--rust);border:2px solid #fff}
+.plank{height:14px;background:linear-gradient(var(--wood),var(--woodd));border-radius:4px;margin-top:-2px}
+.items-note{font-size:13px;color:#cdd8ff;margin-top:6px}
+.benchrow{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:end}
+@media(max-width:820px){.benchrow{grid-template-columns:minmax(0,1fr)}}
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;align-items:center;text-align:center}
+.slot>svg{width:100%;max-width:100px;height:auto;display:block}
+.slot .nm{font-family:Jua,sans-serif;font-size:16px;min-height:2.3em;display:flex;align-items:center;justify-content:center;line-height:1.15;margin-top:4px}
+.slot .pc{font-size:13.5px;color:#dfe7ff;min-height:1.4em}
+.empty{width:100%;max-width:100px;aspect-ratio:100/245;border:3px dashed rgba(255,255,255,.4);border-radius:14px 14px 50px 50px;display:flex;align-items:center;justify-content:center;color:#dfe7ff;font-size:13px;padding:6px;line-height:1.3}
+.pred{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.pred button{border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:99px;padding:3px 9px;font-size:14px;min-height:36px}
+.pred button.on{background:#fff;color:#1f4fd1;border-color:#fff;font-weight:700}
+.rm{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:5px 10px;font-size:13.5px;min-height:34px;margin-top:4px}
+.verdict{font-size:13.5px;margin-top:6px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.15)}
+.verdict.ok{background:#fff;color:#1f4fd1;font-weight:700}
+.ctrl{background:#fff;color:#141a2e;border-radius:18px;padding:14px;margin-bottom:14px}
+.day{display:flex;align-items:center;gap:10px}
+.day svg{width:48px;height:48px;flex:none}
+.day strong{font-family:Jua,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.prog{height:10px;background:#dde3f6;border-radius:9px;margin:10px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--rust);border-radius:9px;transition:width .4s}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:10px 14px;min-height:46px;font-family:Jua,sans-serif;font-size:18px;margin-top:8px;background:var(--rust);color:#fff}
+.btn.alt{background:transparent;color:#141a2e;border:2px solid #d5dcf2}
+.btn:disabled{opacity:.45;cursor:default}
+.counter{height:26px;background:linear-gradient(var(--wood),var(--woodd));margin:6px calc(-1*clamp(10px,2vw,22px)) 0}
+.fair{font-size:14px;color:var(--soft);margin-top:14px}
+.fair b{color:var(--ink)}
+
+.book{background:var(--panel);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.rows{display:grid;gap:10px;margin-top:12px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;align-items:center}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 84px}.row .rb{grid-column:1/-1;order:3}}
+.row .n{font-family:Jua,sans-serif;font-size:18px}
+.rb{height:26px;background:var(--bg);border:2px solid var(--line);border-radius:9px;overflow:hidden}
+.rb i{display:block;height:100%;background:linear-gradient(90deg,#e48a3c,var(--rust),var(--rustd));transition:width .6s}
+.row .v{text-align:right;font-weight:700}
+.row.no .n,.row.no .v{color:var(--soft);font-weight:400}
+
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.q{border:2px solid var(--line);border-radius:20px;padding:16px;background:var(--bg)}
+.q.lock{background:var(--panel)}
+.need{font-size:14px;color:var(--soft);margin:6px 0 10px}
+.need span{display:inline-block;padding:2px 9px;border-radius:99px;border:1.5px solid var(--line);margin:2px 4px 2px 0}
+.need span.have{border-color:var(--rust);color:var(--rust);font-weight:700}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;text-align:left;min-height:44px}
+.opts button.right{border-color:var(--rust);background:var(--rust);color:#fff}
+.opts button.wrong{text-decoration:line-through;color:var(--soft)}
+.fb{margin-top:10px;font-size:15px}
+.final{margin-top:20px;border-radius:20px;padding:20px;background:var(--wall);color:#fff}
+.final p{font-size:19px;line-height:2.1;max-width:none}
+.final select{font:inherit;font-size:17px;border-radius:10px;border:0;padding:4px 8px;min-height:40px;margin:0 2px;color:#141a2e;background:#fff}
+.cert{margin-top:16px;background:#fff;color:#141a2e;border-radius:18px;padding:22px;text-align:center;border:6px double var(--rust)}
+.cert h3{font-size:30px;color:var(--rust)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.more>div{background:var(--panel);border-radius:22px;padding:clamp(16px,3vw,26px)}
+.more ul,.more ol{padding-left:1.2em;margin:.4em 0}
+.more li{margin:.3em 0}
+.note{color:var(--soft);font-size:14px;margin-top:20px}
+
+.rng{width:100%;max-width:120px;margin-top:6px;color:#fff;font-size:13.5px}
+.rng label{display:block}
+.rng label{white-space:nowrap;line-height:1.2}
+.rng b{display:block;height:24px;font-family:Jua,sans-serif;font-weight:400;font-size:20px;line-height:24px;color:#ffd34d;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rng input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:2px 0}
+.rng input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#cfd6e4,#e48a3c 50%,#7a2c0e)}
+.rng input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#cfd6e4,#e48a3c 50%,#7a2c0e)}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-7px;border-radius:50%;background:#fff;border:4px solid var(--rust);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.rng input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--rust)}
+.rng input:focus-visible{outline:3px solid #ffb41f;outline-offset:2px}
+.mini{position:relative;width:100%;max-width:110px;height:14px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:8px}
+.mini i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#e48a3c,#a8461b)}
+.mini u{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;background:#ffd34d;border-radius:2px;box-shadow:0 0 0 2px #1f4fd1}
+.mini-l{font-size:12.5px;color:#dfe7ff;margin-top:3px}
+.mini-l span{color:#ffd34d;font-weight:700}
+.mute{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:14px;flex:none}
+.mute svg{width:22px;height:22px}
+.say{display:flex;gap:10px;align-items:center;background:#ffe9dc;color:#5a1d08;border-radius:16px;padding:8px 14px;margin:-6px 0 14px}
+.say svg{flex:none;width:52px;height:52px}
+.say p{margin:0;font-size:15px}
+.guide .av{width:56px;height:56px}
+.hometop{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}
+.hometop h1,.hometop p{text-shadow:0 2px 10px rgba(10,30,100,.55)}
+#gav,#sav,#ggav,#mgav{flex:none;display:flex}
+.homechars{display:flex;align-items:flex-end;gap:4px;flex:none}
+.homechars svg{height:clamp(100px,18vh,160px);width:auto}
+.homechars .sm{height:clamp(56px,10vh,92px)}
+@media(max-width:1150px){.poster{display:none}}
+@media(max-width:620px){.poster{display:none}.hometop{flex-wrap:wrap;padding-top:68px}.homechars{margin-left:auto;margin-right:auto}.homechars svg{height:110px}.homechars .sm{height:70px}}
+.topright{position:absolute;top:14px;right:max(4vw,16px);z-index:2}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--wall);color:#fff;border-radius:22px;padding:20px;margin-bottom:20px}
+.eq figure{margin:0;text-align:center;font-family:Jua,sans-serif;font-size:17px}
+.eq figure svg{height:90px;width:auto;display:block;margin:0 auto 4px}
+.eq .op{font-family:Jua,sans-serif;font-size:34px;color:#ffd34d}
+.eq h2{width:100%;text-align:center}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:20px}
+.cast div{background:var(--panel);border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center}
+.cast svg{height:64px;width:64px;flex:none}
+.cast b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;display:block}
+.cast small{color:var(--soft);font-size:14px;line-height:1.4;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.scene{position:relative}
+.night{position:absolute;inset:0;background:#081236;opacity:0;pointer-events:none;z-index:3}
+@keyframes bob{50%{transform:translateY(-4px)}}
+#gav svg,#sav svg,#ggav svg{animation:bob 2.4s ease-in-out infinite}
+#sav svg{animation-duration:1.6s}
+.homechars svg{animation:bob 3s ease-in-out infinite}.homechars svg+svg{animation-delay:-1.2s}
+@keyframes dropin{0%{transform:translateY(-70px);opacity:0}70%{transform:translateY(6px);opacity:1}100%{transform:none}}
+.slot.new>svg{animation:dropin .5s ease-out}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+.res.fresh .rc{animation:rise .5s ease-out backwards}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.pane{animation:fade .3s ease-out}
+@keyframes pop{0%{transform:scale(.85);opacity:0}}
+.cert{animation:pop .5s ease-out}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px;padding-bottom:16px}
+.res>h3{grid-column:1/-1;color:#fff;font-size:22px}
+.res>p{grid-column:1/-1;color:#dfe7ff;margin:0}
+.rc{background:#fff;color:#141a2e;border-radius:16px;padding:14px}
+.rc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rc .top b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.rc .pct{font-family:Jua,sans-serif;font-size:26px;color:var(--rust)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px 2px 4px;font-size:13.5px;background:#e8f0ff;color:#1f4fd1;font-weight:700}
+.chips span.off{background:#f1f2f6;color:#9aa0b4;text-decoration:line-through;font-weight:400}
+.chips svg{width:20px;height:20px}
+.rc p{font-size:14.5px;margin:0;line-height:1.6}
+.rc .where{font-size:13.5px;color:#8c3311;margin-top:8px;font-weight:700}
+.ctrl .go2{background:#1f4fd1}
+/* gas lab */
+.glab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-bottom:16px}
+@media(max-width:760px){.glab{grid-template-columns:minmax(0,1fr)}}
+.gbox{background:rgba(255,255,255,.1);border-radius:18px;padding:12px}
+.gbox h3{font-size:19px;margin-bottom:8px}
+.gbox>svg{width:100%;height:auto;display:block;max-height:300px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:14px;padding:8px;min-height:48px;text-align:left;display:flex;align-items:center;gap:8px}
+.pick button svg{width:40px;height:36px;flex:none}
+.pick button b{font-family:Jua,sans-serif;font-weight:400;font-size:17px;display:block;line-height:1.1}
+.pick button small{font-size:12.5px;color:#dfe7ff;line-height:1.25;display:block}
+.pick button.on{background:#fff;color:#141a2e;border-color:#fff}
+.pick button.on small{color:#4a5375}
+.amt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.amt div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 8px;text-align:center}
+.amt label{font-size:13.5px;display:block;color:#dfe7ff}
+.step{display:flex;align-items:center;justify-content:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#1f4fd1;font-family:Jua,sans-serif;font-size:22px;line-height:1}
+.step button:disabled{opacity:.4}
+.step b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;color:#ffd34d;min-width:2.2em;display:inline-block;font-variant-numeric:tabular-nums}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tests button{border:0;border-radius:12px;background:#fff;color:#141a2e;padding:8px 4px;min-height:48px;font-family:Jua,sans-serif;font-size:16px;line-height:1.15;position:relative}
+.tests button.on{background:var(--rust);color:#fff}
+.tests button:disabled{opacity:.45;cursor:default}
+.tests i{position:absolute;top:5px;right:6px;width:10px;height:10px;border-radius:50%;background:#5bd1b5}
+.gnote{background:#fff;color:#141a2e;border-radius:12px;padding:8px 12px;font-size:14.5px;margin-top:8px;min-height:3.2em}
+.gtbl{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:8px}
+.gtbl th{font-family:Jua,sans-serif;font-weight:400;font-size:17px;text-align:left;padding:6px 10px;color:var(--soft)}
+.gtbl td{background:var(--bg);padding:10px;font-size:15px;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.gtbl td:first-child{border-left:2px solid var(--line);border-radius:12px 0 0 12px;font-family:Jua,sans-serif;font-size:18px;white-space:nowrap}
+.gtbl td:last-child{border-right:2px solid var(--line);border-radius:0 12px 12px 0}
+.gtbl td.e{color:var(--soft)}
+.gtbl td.hl{color:var(--rust);font-weight:700}
+/* books */
+.bsum{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 4px;font-size:15px;color:var(--soft)}
+.bsum b{color:var(--rust)}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
+.bc{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:center}
+.bc>svg{grid-row:1/4;width:36px;height:auto;background:#1f4fd1;border-radius:10px;padding:2px}
+.bc .t{font-family:Jua,sans-serif;font-size:18px;line-height:1.2}
+.bc .val{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bc .val strong{font-family:Jua,sans-serif;font-weight:400;font-size:26px;line-height:1;color:var(--rust)}
+.bc .val span{font-size:14px;color:var(--soft)}
+.bc .rb{height:12px;border-width:1.5px}
+.bc.no{border-style:dashed}
+.bc.no .t{color:var(--soft)}
+.gbk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.gcd{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.gcd header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gcd header svg{width:54px;height:46px;flex:none}
+.gcd header b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;display:block;line-height:1.1}
+.gcd header small{color:var(--soft);font-size:13.5px}
+.gl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px 12px;margin:0}
+.gl dt{font-family:Jua,sans-serif;color:var(--soft);font-size:16px}
+.gl dd{margin:0;font-size:15px}
+.gl dd.hl{color:var(--rust);font-weight:700}
+.gl dd.e{color:var(--soft)}
+/* magnet */
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.12);border-radius:14px;padding:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;border:0;border-radius:10px;background:transparent;color:#fff;font-family:Jua,sans-serif;font-size:17px;padding:8px 12px;min-height:44px}
+.seg button.on{background:#fff;color:#1f4fd1}
+.objs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:520px){.objs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.objs button{border:2px solid transparent;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;position:relative}
+.objs button.on{border-color:#ffd34d;background:rgba(255,255,255,.25)}
+.objs svg{width:40px;height:40px}
+.objs span{font-size:12.5px;line-height:1.2;text-align:center}
+.objs em{font-style:normal;font-size:11.5px;border-radius:99px;padding:0 6px;font-weight:700}
+.objs em.y{background:#e63946;color:#fff}.objs em.n{background:#dfe4ea;color:#4a5375}
+.mpred{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.mpred span{width:100%;font-size:15px}
+.mpred button,.pbtn button{border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:99px;padding:6px 14px;min-height:44px;font-size:15px}
+.mpred button.on{background:#fff;color:#1f4fd1;border-color:#fff;font-weight:700}
+.pbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.bh{display:flex;align-items:baseline;gap:8px;font-size:21px;margin-top:20px}
+.bh small{font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--soft)}
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:10px}
+.sort>div{border-radius:16px;padding:12px 14px;background:var(--bg);border:2px solid var(--line)}
+.sort .sy{border-color:#e63946}
+.sort h4{margin:0 0 6px;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.sort .sy h4{color:#e63946}
+.sort ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sort li{display:flex;align-items:center;gap:10px}
+.sort li svg{width:34px;height:34px;flex:none;background:#1f4fd1;border-radius:8px}
+.sort li b{font-weight:700;display:block;font-size:15px}.sort li small{color:var(--soft);font-size:13px}
+.sort li.e{color:var(--soft);font-size:14px}
+.un{font-size:14px;color:var(--soft);margin-top:8px}
+.bc2{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bc2 b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}
+.bc2 span{font-weight:700;font-size:15px;text-align:right}
+.bc2 span.r{color:#3a6ff7}.bc2 span.a{color:#e63946}
+.bc2.no{border-style:dashed}.bc2.no span{color:var(--soft);font-weight:400}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6f7884"/><stop offset=".45" stop-color="#e6eaf0"/><stop offset="1" stop-color="#6a727d"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+<clipPath id="inner"><path d="M33 22 L33 218 A17 17 0 0 0 67 218 L67 22 Z"/></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#d6efff"/></linearGradient>
+<linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d62ea"/><stop offset="1" stop-color="#1a45bd"/></linearGradient>
+<linearGradient id="woodg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b52"/><stop offset="1" stop-color="#9c6234"/></linearGradient>
+</defs>
+</svg>
+
+<section id="home">
+<svg id="room" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect width="1200" height="800" fill="url(#wallg)"/>
+<g transform="translate(70 150)">
+<rect x="-10" y="-10" width="300" height="250" rx="14" fill="#f4f7ff"/>
+<rect width="280" height="230" rx="8" fill="url(#sky)"/>
+<circle cx="210" cy="60" r="30" fill="#ffd34d"/>
+<path d="M30 80 q20-30 50-12 q20-24 48 0 q24-6 26 20 z" fill="#fff"/>
+<path d="M0 200 q70-50 140-10 q70 40 140 0 v40 h-280z" fill="#6fcf8a"/>
+<rect x="135" y="0" width="10" height="230" fill="#f4f7ff"/><rect x="0" y="110" width="280" height="10" fill="#f4f7ff"/>
+</g>
+<g class="poster" transform="translate(420 120)">
+<rect width="180" height="230" rx="8" fill="#fff"/>
+<rect x="14" y="14" width="152" height="40" rx="6" fill="#d4561c"/>
+<text x="90" y="42" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="#fff">안전 약속</text>
+<g font-family="Noto Sans KR,sans-serif" font-size="15" fill="#141a2e"><text x="22" y="90">보안경 쓰기</text><text x="22" y="122">맛보지 않기</text><text x="22" y="154">어른과 함께</text><text x="22" y="186">손 씻기</text></g>
+<g fill="#d4561c"><circle cx="160" cy="85" r="5"/><circle cx="160" cy="117" r="5"/><circle cx="160" cy="149" r="5"/><circle cx="160" cy="181" r="5"/></g>
+</g>
+<g transform="translate(700 110)">
+<rect x="0" y="120" width="440" height="16" rx="4" fill="url(#woodg)"/>
+<rect x="0" y="270" width="440" height="16" rx="4" fill="url(#woodg)"/>
+<path d="M30 120 v-70 h24 v30 q22 10 22 40z" fill="#ffd34d" opacity=".9"/>
+<g transform="translate(110 40)"><path d="M14 0 h20 v30 l22 50 h-64 l22-50z" fill="#fff" opacity=".9"/><path d="M-4 60 h56 l8 20 h-72z" fill="#d4561c"/></g>
+<rect x="210" y="50" width="34" height="70" rx="6" fill="#fff" opacity=".9"/><rect x="210" y="85" width="34" height="35" rx="4" fill="#5bd1b5"/>
+<rect x="260" y="70" width="34" height="50" rx="6" fill="#fff" opacity=".9"/><rect x="260" y="95" width="34" height="25" rx="4" fill="#ff8aa8"/>
+<circle cx="360" cy="90" r="30" fill="#fff" opacity=".9"/><rect x="352" y="40" width="16" height="30" fill="#fff" opacity=".9"/><path d="M332 96 a30 30 0 0 0 56 0z" fill="#8f7bff"/>
+<g transform="translate(40 180)"><rect width="16" height="90" rx="8" fill="#fff" opacity=".9"/><rect x="0" y="55" width="16" height="35" rx="8" fill="#ffd34d"/></g>
+<g transform="translate(66 180)"><rect width="16" height="90" rx="8" fill="#fff" opacity=".9"/><rect x="0" y="40" width="16" height="50" rx="8" fill="#5bd1b5"/></g>
+<g transform="translate(92 180)"><rect width="16" height="90" rx="8" fill="#fff" opacity=".9"/><rect x="0" y="62" width="16" height="28" rx="8" fill="#d4561c"/></g>
+<rect x="150" y="215" width="120" height="55" rx="6" fill="#ffd34d"/><rect x="160" y="200" width="100" height="18" rx="4" fill="#ffb41f"/>
+<g transform="translate(320 170)"><rect x="20" y="0" width="22" height="70" rx="4" fill="#e8ecf6"/><rect x="0" y="70" width="80" height="30" rx="6" fill="#e8ecf6"/><circle cx="31" cy="10" r="12" fill="#c9d2ea"/></g>
+</g>
+<rect x="0" y="560" width="1200" height="34" fill="url(#woodg)"/>
+<rect x="0" y="594" width="1200" height="206" fill="#7a4a26"/>
+<g fill="#6a3f1f"><rect x="40" y="620" width="340" height="150" rx="8"/><rect x="430" y="620" width="340" height="150" rx="8"/><rect x="820" y="620" width="340" height="150" rx="8"/></g>
+<g fill="#c98b52"><rect x="190" y="640" width="40" height="8" rx="4"/><rect x="580" y="640" width="40" height="8" rx="4"/><rect x="970" y="640" width="40" height="8" rx="4"/></g>
+</svg>
+<div class="topright"><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap hometop">
+<div><h1>우리집 과학실험실</h1>
+<p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
+<div class="homechars" id="homechars"></div>
+</div>
+<div class="wrap stations"><div class="st" id="st"></div></div>
+</section>
+
+<section id="rust" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>쇠못 녹 실험</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="tabs"></div>
+</div>
+
+<div class="wrap pane" id="p-lab">
+<div class="scene"><div class="night" id="night"></div>
+<div class="guide"><span id="gav"></span><p id="msg"></p></div>
+<div class="say" id="say" hidden><span id="sav"></span><p id="saytxt"></p></div>
+<div class="shelfwrap">
+<h3>재료 선반</h3>
+<div class="items" id="items"></div>
+<div class="plank"></div>
+<div class="items-note" id="inote"></div>
+</div>
+<div class="benchrow">
+<div class="rack" id="rack"></div>
+<div class="ctrl">
+<div class="day"><svg id="sun" viewBox="0 0 56 56"></svg><div><div style="font-size:13px;color:#4a5375">실험한 날</div><strong id="dayn">0일째</strong></div></div>
+<div class="prog"><i id="dayp" style="width:0"></i></div>
+<button class="btn" id="go">실험 시작!</button>
+<button class="btn alt" id="one">하루만 지나기</button>
+<button class="btn alt" id="reset">새 실험 하기</button>
+<button class="btn go2" id="toquiz" hidden>결론 찾으러 가기</button>
+</div>
+</div>
+<div class="res" id="res" hidden></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>공정한 실험의 약속</b> 모든 시험관에 똑같은 쇠못을 넣고 똑같이 7일 동안 지켜봐요. 시험관마다 달라지는 건 넣어 준 조건 하나뿐이에요.</p>
+</div>
+
+<div class="wrap pane" id="p-book" hidden>
+<div class="book">
+<h2>관찰 기록장</h2>
+<p>7일 동안 실험을 끝낸 조건은 여기에 녹이 슨 정도가 저장돼요. 6가지를 모두 모아 보세요.</p>
+<div class="bsum" id="rowsum"></div>
+<div class="bk" id="rows"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="p-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 질문마다 비교할 두 가지 실험을 모두 끝내야 질문이 열려요.</p>
+<div class="qs" id="qs"></div>
+<div class="final" id="final"></div>
+</div>
+
+<div class="wrap pane" id="p-more" hidden>
+<div class="eq" id="eq"></div>
+<div class="cast" id="cast"></div>
+<div class="more">
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<p>어른과 함께 진짜 실험도 할 수 있어요.</p>
+<ol>
+<li>투명한 컵이나 병 4개, 새 쇠못 4개를 준비해요. (스테인리스 못은 잘 안 녹슬어요)</li>
+<li>컵마다 빈 컵, 물 반 컵, 소금물 반 컵, 기름 바른 못과 물을 준비해요.</li>
+<li>못을 넣고 이름표를 붙인 뒤, 같은 장소에 일주일 동안 둬요.</li>
+<li>매일 같은 시간에 사진을 찍거나 그림으로 기록해요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">실험이 끝난 못과 물은 어른과 함께 정리하고, 녹슨 못을 만진 뒤에는 손을 씻어요.</p>
+</div>
+<div>
+<h2>생활 속의 녹</h2>
+<ul>
+<li>녹은 철이 공기 속 산소, 그리고 물과 만나서 생기는 붉은 갈색 물질이에요. 과학자들은 산화철이라고 불러요.</li>
+<li>바닷가 마을의 자전거나 자동차가 더 빨리 녹스는 건 바닷바람에 소금기가 있기 때문이에요.</li>
+<li>철 대문에 페인트를 칠하고 자전거 체인에 기름을 바르는 건 물과 공기가 철에 닿지 못하게 막으려는 거예요.</li>
+<li>과자 봉지 속 실리카겔처럼 물기를 없애 주는 건조제도 녹을 막아 줘요.</li>
+</ul>
+</div>
+</div>
+<p class="note">게임 속 녹이 슨 정도는 실제 실험 결과를 바탕으로 쉽게 바꾼 모형이에요. 진짜 실험에서는 온도와 못의 종류에 따라 조금씩 달라질 수 있어요.</p>
+</div>
+</section>
+
+
+<section id="gas" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>여러 가지 기체 실험</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="gtabs"></div>
+</div>
+
+<div class="wrap pane" id="g-lab">
+<div class="scene">
+<div class="guide"><span id="ggav"></span><p id="gmsg"></p></div>
+<div class="glab">
+<div class="gbox">
+<h3>기체 만들기</h3>
+<div class="pick" id="gpick"></div>
+<div class="amt">
+<div><label id="lpw">고체 가루</label><div class="step"><button data-amt="pw" data-d="-1" aria-label="가루 줄이기">−</button><b id="vpw">2</b><button data-amt="pw" data-d="1" aria-label="가루 늘리기">+</button></div></div>
+<div><label id="llq">액체</label><div class="step"><button data-amt="lq" data-d="-1" aria-label="액체 줄이기">−</button><b id="vlq">2</b><button data-amt="lq" data-d="1" aria-label="액체 늘리기">+</button></div></div>
+</div>
+<div id="gen"></div>
+<button class="btn" id="mix">섞기!</button>
+</div>
+<div class="gbox">
+<h3>만든 기체 시험하기</h3>
+<div class="tests" id="gtests"></div>
+<div id="tview"></div>
+<div class="gnote" id="tnote"></div>
+</div>
+</div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 산소를 만드는 과산화수소수는 과학실에서 선생님과 함께만 다뤄요. 식초와 베이킹소다 실험은 집에서도 어른과 함께 할 수 있어요.</p>
+</div>
+
+<div class="wrap pane" id="g-book" hidden>
+<div class="book">
+<h2>기체 성질 기록표</h2>
+<p>기체를 만들고 시험할 때마다 관찰한 결과가 여기에 채워져요.</p>
+<div class="gbk" id="gtbl"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="g-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록표를 보고 질문에 답해 보세요. 필요한 시험을 해 보면 질문이 열려요.</p>
+<div class="qs" id="gqs"></div>
+<div class="final" id="gfinal"></div>
+</div>
+
+<div class="wrap pane" id="g-more" hidden>
+<div class="eq" id="geq"></div>
+<div class="more">
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<p>식초와 베이킹소다로 이산화탄소 풍선을 만들어요. 꼭 어른과 함께 해요.</p>
+<ol>
+<li>빈 페트병에 식초를 3분의 1쯤 부어요.</li>
+<li>풍선 안에 깔때기로 베이킹소다 두 숟가락을 넣어요.</li>
+<li>풍선 입구를 병 입구에 씌운 뒤, 풍선을 세워 가루를 병 안으로 쏟아요.</li>
+<li>거품이 생기면서 풍선이 부풀어 올라요. 가루나 식초 양을 바꿔서 한 번 더 해 보고 크기를 비교해요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">촛불 실험은 반드시 어른이 불을 다뤄요. 식초가 눈에 들어가지 않게 조심하고, 끝나면 손을 씻어요.</p>
+</div>
+<div>
+<h2>생활 속의 기체</h2>
+<ul>
+<li>산소는 우리가 숨 쉴 때 꼭 필요하고, 불이 탈 때도 필요해요. 병원에서는 숨쉬기 힘든 환자에게 산소를 줘요.</li>
+<li>이산화탄소는 불을 끄는 성질이 있어서 소화기에 쓰여요.</li>
+<li>콜라나 사이다의 톡 쏘는 거품도 이산화탄소예요.</li>
+<li>이산화탄소를 꽁꽁 얼린 것이 드라이아이스예요. 아주 차가워서 맨손으로 만지면 다쳐요.</li>
+</ul>
+</div>
+</div>
+<p class="note">게임 속 모습은 실제 실험을 바탕으로 쉽게 바꾼 모형이에요.</p>
+</div>
+</section>
+<section id="mag" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>자석의 이용</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="mtabs"></div>
+</div>
+
+<div class="wrap pane" id="m-lab">
+<div class="scene">
+<div class="guide"><span id="mgav"></span><p id="mmsg"></p></div>
+<div class="seg" id="mseg"></div>
+<div id="mact" style="padding-bottom:16px"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 자석은 휴대폰, 카드, 컴퓨터 가까이에 두지 않아요. 작은 자석은 입에 넣지 않아요.</p>
+</div>
+
+<div class="wrap pane" id="m-book" hidden>
+<div class="book">
+<h2>자석 관찰 기록장</h2>
+<p>시험한 결과가 여기에 정리돼요.</p>
+<div id="mbook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="m-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 시험을 해 보면 질문이 열려요.</p>
+<div class="qs" id="mqs"></div>
+<div class="final" id="mfinal"></div>
+</div>
+
+<div class="wrap pane" id="m-more" hidden>
+<div class="eq" id="meq"></div>
+<div class="more">
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>냉장고 자석을 들고 집 안 물건에 대 보세요. 붙는 것과 안 붙는 것을 표로 나눠 적어요.</li>
+<li>동전, 알루미늄 호일, 클립처럼 금속인 물건끼리 비교해 보세요. 금속이라고 다 붙을까요?</li>
+<li>막대자석 두 개가 있다면 같은 극, 다른 극끼리 가까이 해 보고 손에 느껴지는 힘을 비교해요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">휴대폰이나 카드 가까이에서는 하지 않아요. 바늘로 나침반을 만드는 실험은 어른이 바늘을 다뤄요.</p>
+</div>
+<div>
+<h2>생활 속의 자석</h2>
+<ul>
+<li>냉장고 문이 꼭 닫히는 건 문 둘레 고무 안에 자석이 들어 있기 때문이에요.</li>
+<li>가방이나 필통의 똑딱 잠금 장치에도 자석이 쓰여요.</li>
+<li>나침반 바늘은 작은 자석이라서, 지구라는 커다란 자석 때문에 늘 북쪽을 가리켜요.</li>
+<li>자기 부상 열차는 같은 극끼리 밀어내는 힘으로 선로 위에 둥 떠서 달려요.</li>
+</ul>
+</div>
+</div>
+<p class="note">게임 속 모습은 실제 실험을 바탕으로 쉽게 바꾼 모형이에요. 음료수 캔은 알루미늄 캔을 기준으로 했어요.</p>
+</div>
+</section>
+
+<script>
+{
+const C=[
+ {id:'air',n:'마른 공기',d:'빈 시험관에 못만 넣었어요.',r:.3,liq:0},
+ {id:'dry',n:'건조제와 마개',d:'물기를 빨아들이는 실리카겔을 넣고 마개를 막았어요.',r:0,liq:0,cork:1,gel:1},
+ {id:'boiled',n:'끓인 물과 기름층',d:'끓여서 공기를 뺀 물에 못을 잠그고, 위를 기름으로 덮었어요.',r:.5,liq:2,oilTop:1},
+ {id:'water',n:'물과 공기',d:'못이 물에 반쯤 잠겨서 물과 공기를 함께 만나요.',r:8,liq:1},
+ {id:'salt',n:'소금물과 공기',d:'못이 소금물에 반쯤 잠겨 있어요.',r:13,liq:1,salt:1},
+ {id:'oil',n:'기름 바른 못',d:'못에 기름을 바르고 물에 반쯤 잠갔어요.',r:.4,liq:1,coat:1}
+];
+const byId=Object.fromEntries(C.map(c=>[c.id,c]));
+const DAYS=7;
+const NEAR=15;
+const Q=[
+ {need:['air','water'],q:'물이 없으면 쇠못이 녹슬까요?',o:['거의 녹슬지 않는다','물이 있을 때와 똑같이 녹슨다','더 많이 녹슨다'],a:0,
+  why:nb=>`마른 공기에서는 ${nb.air}%, 물과 공기가 함께 있을 때는 ${nb.water}% 녹슬었어요. 녹이 슬려면 물이 꼭 필요해요.`},
+ {need:['boiled','water'],q:'공기가 없으면 물속에서도 쇠못이 녹슬까요?',o:['물만 있으면 녹슨다','거의 녹슬지 않는다','물속이라 더 빨리 녹슨다'],a:1,
+  why:nb=>`공기를 뺀 물에서는 ${nb.boiled}%, 공기를 만날 수 있을 때는 ${nb.water}% 녹슬었어요. 녹이 슬려면 공기 속 산소도 꼭 필요해요.`},
+ {need:['salt','water'],q:'소금은 녹이 스는 데 어떤 영향을 줄까요?',o:['녹을 막아 준다','아무 상관이 없다','더 빨리 녹슬게 한다'],a:2,
+  why:nb=>`소금물에서는 ${nb.salt}%, 그냥 물에서는 ${nb.water}% 녹슬었어요. 소금이 있으면 녹이 더 빨리 생겨요.`},
+ {need:['oil','water'],q:'못에 기름을 바르면 어떻게 될까요?',o:['녹을 막아 준다','더 빨리 녹슨다','기름 때문에 색만 변한다'],a:0,
+  why:nb=>`기름 바른 못은 ${nb.oil}%, 그냥 못은 ${nb.water}% 녹슬었어요. 기름이 물과 공기를 막아 주는 덮개가 돼요.`}
+];
+const CH=['고르기','물','공기','소금','기름','모래','햇빛'];
+const TABS=[['lab','실험대'],['book','기록장'],['quiz','결론 찾기'],['more','더 알아보기']];
+
+let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['','','',''],run:false,
+ g:{tab:'lab',gas:'co2',pw:2,lq:2,made:{o2:0,co2:0},obs:{},qa:{},fin:['','',''],test:null},
+ m:{tab:'lab',act:'find',sel:null,pred:null,res:{},preds:{},L:'N',R:'N',pairs:{},cmp:{},cpole:null,qa:{},fin:['','',''],lastPair:null}};
+const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let T=0,busy=false;
+
+const rawR=(c,d)=>Math.min(100,c.r*d*(1+d*.05));
+const rust=(c,d)=>Math.round(rawR(c,d));
+const cat=p=>p<8?0:p<40?1:2;
+const word=p=>['거의 안 녹슴','조금 녹슴','많이 녹슴'][cat(p)];
+const solved=i=>(S.qa[i]||[]).includes(Q[i].a);
+const nSolved=()=>Q.filter((q,i)=>solved(i)).length;
+const hit=(sl,p)=>sl.p!=null&&Math.abs(sl.p-p)<=NEAR;
+const finOk=()=>{const a=S.fin;return a[0]!==a[1]&&['물','공기'].includes(a[0])&&['물','공기'].includes(a[1])&&a[2]==='소금'&&a[3]==='기름'};
+
+/* ---- sound ---- */
+let AC=null;
+const ac=()=>{if(S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC};
+function tone(f,d,type,v,t0,f2){
+ const a=ac();if(!a)return;
+ const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();
+ o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03);
+}
+const SFX={
+ pop:()=>tone(480,.13,'sine',.22,0,920),
+ out:()=>tone(720,.13,'sine',.16,0,330),
+ tick:()=>tone(1500,.03,'triangle',.05),
+ tab:()=>tone(880,.06,'triangle',.08),
+ start:()=>[392,523,659,784].forEach((f,k)=>tone(f,.18,'triangle',.15,k*.08)),
+ day:()=>{tone(1047,.3,'sine',.09);tone(1568,.3,'sine',.04,.06)},
+ good:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.28,'triangle',.17,k*.1)),
+ miss:()=>{tone(392,.2,'triangle',.15);tone(311,.35,'triangle',.15,.18)},
+ right:()=>{tone(880,.16,'sine',.17);tone(1319,.35,'sine',.15,.11)},
+ wrong:()=>tone(210,.28,'square',.05,0,150),
+ fanfare:()=>[[523,0],[659,.13],[784,.26],[1047,.39],[784,.58],[1047,.72]].forEach(([f,t],k)=>tone(f,k>4?.6:.17,'triangle',.17,t))
+};
+const sfx=k=>{try{SFX[k]()}catch(e){}};
+
+/* ---- characters ---- */
+function aila(m){
+ const eyes=m==='happy'?`<path d="M48 64 q4-5 8 0 M64 64 q4-5 8 0" stroke="#141a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="52" cy="64" r="3.6" fill="#141a2e"/><circle cx="68" cy="64" r="3.6" fill="#141a2e"/><circle cx="53.2" cy="62.8" r="1.2" fill="#fff"/><circle cx="69.2" cy="62.8" r="1.2" fill="#fff"/>`;
+ const mouth=m==='happy'?`<path d="M52 73 q8 10 16 0z" fill="#c43d3d"/>`:m==='wow'?`<ellipse cx="60" cy="76" rx="4" ry="5" fill="#c43d3d"/>`:`<path d="M54 74 q6 5 12 0" stroke="#c43d3d" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 124 140" class="av" role="img" aria-label="탐정 아일라"><path d="M18 140 q0-46 42-46 q42 0 42 46z" fill="#fff" stroke="#c9d2ea" stroke-width="2"/><path d="M50 95 l10 16 l10-16z" fill="#d4561c"/><path d="M60 111 v29" stroke="#c9d2ea" stroke-width="2"/><circle cx="60" cy="58" r="34" fill="#3b2a20"/><rect x="26" y="56" width="68" height="36" rx="14" fill="#3b2a20"/><circle cx="60" cy="63" r="26" fill="#ffd9b8"/><path d="M34 58 q3-26 26-26 q23 0 26 26 q-9-11 -26-11 q-17 0 -26 11z" fill="#3b2a20"/><path d="M27 40 q33-34 66 0z" fill="#d4561c"/><ellipse cx="60" cy="40" rx="36" ry="6" fill="#a8461b"/><circle cx="60" cy="24" r="4" fill="#a8461b"/>${eyes}<circle cx="45" cy="72" r="4.5" fill="#ff9fae" opacity=".7"/><circle cx="75" cy="72" r="4.5" fill="#ff9fae" opacity=".7"/>${mouth}<path d="M91 110 l-12 18" stroke="#8a5530" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="98" r="14" fill="#cfeaff" fill-opacity=".7" stroke="#1f4fd1" stroke-width="4.5"/><path d="M94 92 q4-4 9-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+}
+function nogs(m){
+ const mouth=m==='sad'?`<path d="M40 72 q11-9 22 0" stroke="#5a1d08" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<path d="M38 64 q13 14 26 0z" fill="#5a1d08"/><rect x="45" y="64" width="6" height="5" fill="#fff"/>`;
+ const brow=m==='sad'?`<path d="M31 38 l12 5 M71 38 l-12 5" stroke="#5a1d08" stroke-width="3.5" stroke-linecap="round"/>`:`<path d="M31 42 l12-5 M71 42 l-12-5" stroke="#5a1d08" stroke-width="3.5" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 100 100" class="av" role="img" aria-label="녹슬이"><ellipse cx="51" cy="94" rx="30" ry="4" fill="#000" opacity=".15"/><path d="M18 82 q-14-32 10-56 q22-20 46-4 q22 16 12 46 q-5 14 -18 16 h-40 q-8 0 -10-2z" fill="#c8501e"/><ellipse cx="38" cy="30" rx="12" ry="7" fill="#e88a4c" opacity=".7"/><circle cx="76" cy="58" r="5" fill="#8c3311"/><circle cx="26" cy="66" r="4" fill="#8c3311"/><circle cx="66" cy="80" r="3" fill="#8c3311"/><path d="M14 62 q-10-2 -10 8" stroke="#c8501e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M88 58 q10-4 9 6" stroke="#c8501e" stroke-width="6" fill="none" stroke-linecap="round"/>${brow}<circle cx="40" cy="50" r="9" fill="#fff"/><circle cx="62" cy="50" r="9" fill="#fff"/><circle cx="41" cy="51" r="4.5" fill="#141a2e"/><circle cx="61" cy="51" r="4.5" fill="#141a2e"/>${mouth}</svg>`;
+}
+const drop=()=>`<svg viewBox="0 0 64 80" role="img" aria-label="물방울 또르"><path d="M32 4 q24 32 24 48 a24 24 0 0 1 -48 0 q0-16 24-48z" fill="#5bb8f5"/><ellipse cx="22" cy="44" rx="5" ry="9" fill="#fff" opacity=".5"/><circle cx="25" cy="54" r="3.5" fill="#141a2e"/><circle cx="39" cy="54" r="3.5" fill="#141a2e"/><path d="M26 63 q6 6 12 0" stroke="#141a2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const oxy=()=>`<svg viewBox="0 0 80 70" role="img" aria-label="산소 산이"><circle cx="28" cy="38" r="24" fill="#bfe9ff" stroke="#fff" stroke-width="3"/><circle cx="54" cy="30" r="20" fill="#dff4ff" stroke="#fff" stroke-width="3"/><circle cx="22" cy="38" r="3.5" fill="#141a2e"/><circle cx="35" cy="38" r="3.5" fill="#141a2e"/><path d="M23 47 q6 6 12 0" stroke="#141a2e" stroke-width="3" fill="none" stroke-linecap="round"/><text x="54" y="36" text-anchor="middle" font-family="Jua,sans-serif" font-size="16" fill="#1f4fd1">O₂</text></svg>`;
+const nailc=()=>`<svg viewBox="0 0 40 90" role="img" aria-label="쇠못"><rect x="6" y="4" width="28" height="9" rx="3" fill="url(#steel)"/><path d="M16 13 h8 v58 l-4 14 l-4-14z" fill="url(#steel)"/><circle cx="18" cy="30" r="1.8" fill="#141a2e"/><circle cx="22.5" cy="30" r="1.8" fill="#141a2e"/><path d="M17.5 35 q2.5 3 5 0" stroke="#141a2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+const muteIcon=()=>S.mute?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>소리 꺼짐`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>소리 켜짐`;
+
+function spots(seed,wl){
+ let s=seed*9301+49297,a=[];
+ const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+ for(let i=0;i<22;i++) a.push({x:46+rnd()*8,y:68+rnd()*150,r:1.6+rnd()*2.6});
+ if(wl) a.sort((p,q)=>Math.abs(p.y-wl)-Math.abs(q.y-wl));
+ return a;
+}
+
+function tube(c,p,i){
+ const wl=c.liq==1?140:c.liq==2?60:0;
+ let g='';
+ if(c.cork) g+=`<path d="M30 4 h40 l-3 20 h-34 z" fill="#c08a52"/><path d="M30 4 h40 v5 h-40z" fill="#d9a46a"/>`;
+ g+=`<path d="M30 20 L30 218 A20 20 0 0 0 70 218 L70 20" fill="url(#glass)" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>`;
+ let inner='';
+ if(c.liq){
+  inner+=`<rect x="0" y="${wl}" width="100" height="200" fill="#7cc8f0" opacity=".6"/>`;
+  if(c.liq==1&&!c.coat) inner+=`<rect x="0" y="${wl}" width="100" height="200" fill="#d4561c" opacity="${(p/100*.45).toFixed(2)}"/>`;
+  inner+=`<rect x="0" y="${wl}" width="100" height="3" fill="#fff" opacity=".7"/>`;
+  if(c.salt) for(let k=0;k<12;k++) inner+=`<circle cx="${37+(k*7)%26}" cy="${wl+12+(k*29)%90}" r="1.3" fill="#fff" opacity=".9"/>`;
+  if(c.oilTop) inner+=`<rect x="0" y="${wl-12}" width="100" height="12" fill="#f2c94c" opacity=".85"/>`;
+ }
+ if(c.gel) for(let k=0;k<16;k++) inner+=`<circle cx="${36+(k*5.3)%28}" cy="${222-(k%4)*6+(k%3)}" r="3.4" fill="${k%3?'#e9f3ff':'#5b8def'}"/>`;
+ const shaft='M46 66 L54 66 L54 214 L50 230 L46 214 Z';
+ let nail=`<rect x="37" y="58" width="26" height="8" rx="3" fill="url(#steel)"/><path d="${shaft}" fill="url(#steel)"/>`;
+ if(p>0){
+  nail+=`<rect x="37" y="58" width="26" height="8" rx="3" fill="#a8461b" opacity="${(p/100*.8).toFixed(2)}"/><path d="${shaft}" fill="#a8461b" opacity="${(p/100*.85).toFixed(2)}"/>`;
+  const sp=spots(i+3,c.liq==1?wl:0),n=sp.length*p/100,full=Math.floor(n),fr=n-full;
+  nail+=sp.slice(0,full).map(o=>`<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.r.toFixed(1)}" fill="#7a2c0e"/>`).join('');
+  if(fr>.02&&sp[full]){const o=sp[full];nail+=`<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${(o.r*fr).toFixed(2)}" fill="#7a2c0e"/>`}
+ }
+ if(c.coat) nail+=`<path d="${shaft}" fill="#f2c94c" opacity=".35"/>`;
+ inner+=nail;
+ if(c.liq) inner+=`<rect x="0" y="${wl}" width="100" height="200" fill="#7cc8f0" opacity=".18"/>`;
+ g+=`<g clip-path="url(#inner)">${inner}</g>`;
+ g+=`<path d="M36 30 L36 205" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`;
+ g+=`<rect x="24" y="16" width="52" height="7" rx="3.5" fill="#fff" opacity=".9"/>`;
+ return `<svg viewBox="0 0 100 245" role="img" aria-label="${c.n} 시험관, 녹 ${Math.round(p)}%">${g}</svg>`;
+}
+
+
+function noise(d,v,f,t0){
+ const a=ac();if(!a)return;
+ const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);
+ for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+ const s=a.createBufferSource();s.buffer=b;
+ const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=.8;
+ const g=a.createGain(),t=a.currentTime+(t0||0);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ s.connect(bp);bp.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.05);
+}
+SFX.fizz=()=>{noise(2.2,.1,3500);for(let k=0;k<10;k++)tone(900+Math.random()*900,.06,'sine',.05,k*.18)};
+SFX.whoosh=()=>noise(.9,.25,900);
+SFX.puff=()=>noise(.35,.16,400);
+SFX.bubble=()=>{for(let k=0;k<6;k++)tone(500+k*60,.08,'sine',.07,k*.22,900)};
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(dur,frame,end){
+ const t0=performance.now(),D=RM?Math.min(dur,300):dur;
+ const loop=now=>{const t=Math.min(1,(now-t0)/D);frame(t);if(t<1)requestAnimationFrame(loop);else end&&end()};
+ requestAnimationFrame(loop);
+}
+
+/* ---------- rust: reasons ---------- */
+const ING={air:{w:0,o:1},dry:{w:0,o:1},boiled:{w:1,o:0},water:{w:1,o:1},salt:{w:1,o:1,s:1},oil:{w:1,o:1,b:1}};
+const WHY={
+ air:'공기 속 산소는 있지만 물이 거의 없어요. 녹슬이는 물방울 또르가 없으면 자랄 수 없어서 못이 거의 그대로예요. 공기 속에 아주 조금 있는 습기 때문에 아주 살짝만 변했어요.',
+ dry:'실리카겔이 시험관 속 습기까지 빨아들이고, 마개가 바깥 습기가 들어오는 것도 막아요. 물이 하나도 없으니 녹이 전혀 생기지 않았어요.',
+ boiled:'물을 끓이면 물속에 녹아 있던 산소가 빠져나가요. 위를 기름으로 덮어서 공기 속 산소가 다시 들어가지도 못해요. 물은 있어도 산소가 없으니 녹이 거의 안 생겼어요.',
+ water:'못이 물과 공기를 둘 다 만나요. 또르와 산이가 함께 있으니 녹슬이가 쑥쑥 자랐어요.',
+ salt:'물과 공기에 소금까지 있어요. 소금이 녹은 물은 철이 산소와 더 빨리 반응하도록 도와줘요. 그래서 그냥 물보다 녹이 훨씬 빨리 생겼어요. 바닷가에서 쇠붙이가 잘 녹스는 이유예요.',
+ oil:'물과 공기는 있지만, 못에 바른 기름이 얇은 막을 만들어 물과 산소가 철에 직접 닿지 못하게 막아요. 그래서 녹이 거의 생기지 않았어요.'
+};
+const WHERE={water:'녹은 물 표면 바로 아래에 가장 많이 생겼어요. 물과 공기가 함께 가장 잘 닿는 곳이기 때문이에요.',salt:'물 표면 근처부터 녹이 퍼졌고, 물 색도 주황빛으로 변했어요.'};
+function obs(c,p){
+ if(p<2) return '변화가 없어요. 못이 반짝반짝해요.';
+ if(p<12) return c.liq==1?'물 표면 근처에 작은 주황 점이 생기기 시작했어요.':'아주 조금 색이 변했어요.';
+ if(p<35) return '주황 점이 커지고 물 색이 살짝 노랗게 변했어요.';
+ if(p<70) return '못이 붉은 갈색으로 덮이기 시작했어요. 물도 주황빛이에요.';
+ return '못 전체가 녹으로 덮였어요. 바닥에 녹 가루가 가라앉았어요.';
+}
+const chip=(on,icon,label)=>`<span class="${on?'':'off'}">${icon}${label}</span>`;
+const mini={
+ w:()=>drop().replace('<svg','<svg width="20" height="20"'),
+ o:()=>oxy().replace('<svg','<svg width="20" height="20"'),
+ s:`<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" fill="#fff" stroke="#9aa6c8" stroke-width="2"/></svg>`,
+ b:`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 q7 9 7 12 a7 7 0 0 1 -14 0 q0-3 7-12z" fill="#f2c94c"/></svg>`
+};
+
+/* ---------- home ---------- */
+function drawHome(){
+ const done=Object.keys(S.nb).length,g=S.g,gt=Object.keys(g.obs).length;
+ $('homechars').innerHTML=aila(done||gt?'happy':'normal')+nogs('normal').replace('class="av"','class="sm"')+tan().replace('<svg','<svg class="sm"')+magChar('happy').replace('<svg','<svg class="sm"');
+ const rustIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M42 10 v86 a18 18 0 0 0 36 0 v-86" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><path d="M44 62 h32 v34 a16 16 0 0 1 -32 0z" fill="#7cc8f0"/><rect x="50" y="22" width="20" height="6" rx="2" fill="#8a929c"/><path d="M57 28 h6 v66 l-3 10 l-3-10z" fill="#a8461b"/><circle cx="60" cy="60" r="3" fill="#7a2c0e"/><circle cx="59" cy="74" r="3.5" fill="#7a2c0e"/><circle cx="61" cy="86" r="2.5" fill="#7a2c0e"/><rect x="36" y="6" width="48" height="8" rx="4" fill="#1f4fd1"/></svg>`;
+ const gasIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><ellipse cx="60" cy="26" rx="20" ry="22" fill="#ffb41f"/><path d="M56 46 h8 v8 h-8z" fill="#e09a10"/><path d="M50 54 h20 v14 l26 44 a6 6 0 0 1 -5 9 h-62 a6 6 0 0 1 -5-9 l26-44z" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><path d="M38 92 h44 l12 20 a5 5 0 0 1 -4 7 h-60 a5 5 0 0 1 -4-7z" fill="#f6efc4"/><g fill="#fff" stroke="#c9d2ea"><circle cx="52" cy="88" r="5"/><circle cx="64" cy="84" r="6"/><circle cx="72" cy="92" r="4"/><circle cx="58" cy="78" r="4"/></g></svg>`;
+ const magIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><g transform="translate(18 6) scale(.84)"><path d="M18 8 v42 a32 32 0 0 0 64 0 v-42 h-20 v42 a12 12 0 0 1 -24 0 v-42z" fill="#e63946"/><path d="M62 8 v20 h20 v-20z" fill="#3a6ff7"/><rect x="18" y="8" width="20" height="10" fill="#cfd6e4"/><rect x="62" y="8" width="20" height="10" fill="#cfd6e4"/></g><path d="M40 112 V96 a6 6 0 0 1 12 0 V110 a4 4 0 0 1 -8 0 V98" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/><path d="M70 114 V98 a6 6 0 0 1 12 0 V112 a4 4 0 0 1 -8 0 V100" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+ const lockIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".1"/><path d="M48 14 h24 v30 l26 62 a8 8 0 0 1 -8 12 h-60 a8 8 0 0 1 -8-12 l26-62z" fill="#e3e8f6" stroke="#9aa6c8" stroke-width="4"/><text x="60" y="98" text-anchor="middle" font-family="Jua,sans-serif" font-size="40" fill="#9aa6c8">?</text></svg>`;
+ $('st').innerHTML=
+  `<button class="stn" data-go="rust">${rustIcon}<b>쇠못 녹 실험</b><small>기록 ${done}/6 · 결론 ${nSolved()}/4</small><span class="tag">${done?'이어서 하기':'시작하기'}</span></button>`+
+  `<button class="stn" data-go="gas">${gasIcon}<b>여러 가지 기체</b><small>시험 ${gt}/5 · 결론 ${gSolved()}/4</small><span class="tag">${gt?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="mag">${magIcon}<b>자석의 이용</b><small>시험 ${mDone()}/16 · 결론 ${mSolved()}/4</small><span class="tag">${mDone()?'이어서 하기':'새 실험!'}</span></button>`;
+}
+
+/* ---------- rust lab ---------- */
+let newIdx=-1,freshRes=false,lastG='',lastSay='';
+function setAv(id,html){if($(id).dataset.k!==html.length+''+html.slice(0,400)){ $(id).innerHTML=html;$(id).dataset.k=html.length+''+html.slice(0,400)}}
+
+function drawItems(){
+ const started=S.run||S.day>0;
+ document.querySelector('#p-lab .shelfwrap').hidden=started;
+ const used=new Set(S.slots.map(s=>s.id)),lock=S.slots.length>=4;
+ $('items').innerHTML=C.map((c,i)=>`<button class="it" data-add="${c.id}" ${used.has(c.id)||lock?'disabled':''} title="${c.d}">${S.nb[c.id]!=null?'<i></i>':''}${tube(c,0,i)}<span>${c.n}</span></button>`).join('');
+ $('inote').textContent=lock?'시험관이 꽉 찼어요. 예측을 정하고 실험을 시작해요.':'재료를 누르면 빈 시험관에 들어가요. 주황 점이 있는 재료는 이미 기록장에 있어요.';
+}
+
+function drawRack(){
+ const D=S.run?T:S.day;
+ let h='';
+ for(let i=0;i<4;i++){
+  const sl=S.slots[i];
+  if(!sl){h+=`<div class="slot"><div class="empty">${S.run||S.day?'':'선반에서 재료를 골라요'}</div><div class="nm"></div></div>`;continue}
+  const c=byId[sl.id],pr=rawR(c,D),p=Math.round(pr),locked=S.run||S.day>0;
+  let below='';
+  if(!locked){
+   below=`<div class="rng"><label for="r${i}">내 예측 <b id="rv${i}">${sl.p==null?'?':sl.p+'%'}</b></label><input type="range" id="r${i}" min="1" max="100" value="${sl.p??50}" data-rng="${i}" aria-label="${c.n} 녹 예측 퍼센트"></div><button class="rm" data-rm="${i}">빼기</button>`;
+  } else {
+   below=`<div class="mini" aria-hidden="true"><i style="width:${pr}%"></i>${sl.p!=null?`<u style="left:${sl.p}%"></u>`:''}</div><div class="mini-l">${sl.p!=null?`노란 선 = 내 예측 <span>${sl.p}%</span>`:'예측 없음'}</div>`;
+   if(S.day>=DAYS&&!S.run&&sl.p!=null){
+    const ok=hit(sl,p),d=Math.abs(sl.p-p);
+    below+=`<div class="verdict ${ok?'ok':''}">${ok?(d<=5?'아주 정확해요!':'예측 성공!'):'아까워요! 차이 '+d+'%'}</div>`;
+   }
+  }
+  h+=`<div class="slot ${i===newIdx?'new':''}">${tube(c,pr,i)}<div class="nm">${c.n}</div><div class="pc">${D>0?`녹 ${p}%`:'깨끗해요'}</div>${below}</div>`;
+ }
+ $('rack').innerHTML=h;
+ newIdx=-1;
+}
+
+function drawCtrl(){
+ const D=S.run?T:S.day,d=Math.floor(D+1e-6),n=S.slots.length,allP=n&&S.slots.every(s=>s.p!=null);
+ const started=S.run||S.day>0,done=S.day>=DAYS&&!S.run;
+ document.querySelectorAll('.mute').forEach(b=>b.innerHTML=muteIcon());
+ const fr=D%1,night=S.run?(0.5-0.5*Math.cos(2*Math.PI*fr)):0;
+ $('night').style.opacity=(night*.42).toFixed(3);
+ $('sun').innerHTML=night>.5?`<circle cx="28" cy="28" r="26" fill="#1b2a63"/><path d="M34 12 a17 17 0 1 0 10 28 a14 14 0 1 1 -10-28z" fill="#ffe9a8"/>`:`<circle cx="28" cy="28" r="26" fill="#ffd34d"/><circle cx="28" cy="28" r="17" fill="#ffb41f"/>`+(done?`<path d="M18 29 l7 7 l13 -15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:'');
+ $('dayn').textContent=`${d}일째`;
+ $('dayp').style.width=(D/DAYS*100)+'%';
+ $('go').hidden=done;$('one').hidden=!started||done;
+ $('go').disabled=n===0||S.run;$('one').disabled=S.run;
+ $('go').textContent=started?(S.run?(night>.5?'밤이에요...':'관찰하는 중...'):'7일까지 쭉 지켜보기'):'실험 시작!';
+ $('reset').hidden=!(started||n);
+ $('reset').className=done?'btn':'btn alt';
+ const left=C.length-Object.keys(S.nb).length,qOpen=Q.some((q,i)=>!solved(i)&&q.need.every(k=>S.nb[k]!=null));
+ $('toquiz').hidden=!(done&&qOpen);
+ let m;
+ if(n===0) m='재료 선반에서 실험할 조건을 골라 시험관에 넣어 주세요. 한 번에 4개까지 넣을 수 있어요.';
+ else if(!started&&!allP) m='시험관 아래 막대를 밀어서 7일 뒤 녹이 몇 % 슬지 예측해 보세요. 실제와 15% 안으로 가까우면 성공이에요!';
+ else if(!started) m='준비 완료! 실험 시작을 눌러요.';
+ else if(!done){
+  const best=S.slots.reduce((b,s)=>byId[s.id].r>byId[b.id].r?s:b,S.slots[0]),c=byId[best.id];
+  m=`${d}일째 관찰 노트: ${c.n} 시험관, ${obs(c,rawR(c,D))}`;
+ } else {
+  const ok=S.slots.filter(s=>hit(s,rust(byId[s.id],DAYS))).length;
+  m=`7일 실험 끝! ${n}개 중 ${ok}개를 맞게 예측했어요. 아래에서 시험관마다 왜 이런 결과가 나왔는지 읽어 보세요. `+(left?`아직 ${left}가지 조건이 남았어요.`:'6가지를 모두 모았어요!');
+ }
+ $('msg').textContent=m;
+ setAv('gav',aila(done?'happy':S.run?'wow':'normal'));
+ let say='',sad=false;
+ const ids=S.slots.map(s=>s.id);
+ if(started&&!done) say=ids.includes('salt')?'히히, 소금물 냄새가 나! 오늘도 쑥쑥 자라야지!':ids.includes('water')?'물이랑 공기가 같이 있네? 여기가 내 놀이터야!':(sad=true,'뭐야, 여기는 물이나 공기가 없잖아... 자랄 수가 없어.');
+ else if(done){
+  const best=S.slots.reduce((b,s)=>byId[s.id].r>byId[b.id].r?s:b,S.slots[0]),bp=rust(byId[best.id],DAYS);
+  if(bp>=40) say=`${byId[best.id].n} 시험관에서 내가 ${bp}%나 자랐지! 내가 좋아하는 게 뭔지 알아냈어?`;
+  else{sad=true;say='으앙, 이번 실험에서는 거의 못 자랐어. 나를 막는 방법을 찾아냈구나!'}
+ }
+ $('say').hidden=!say;
+ if(say){setAv('sav',nogs(sad?'sad':'normal'));$('saytxt').textContent='녹슬이: '+say}
+}
+
+function drawRes(){
+ const done=S.day>=DAYS&&!S.run,el=$('res');
+ el.hidden=!done;
+ if(!done){el.innerHTML='';return}
+ const sorted=[...S.slots].sort((a,b)=>rust(byId[b.id],DAYS)-rust(byId[a.id],DAYS));
+ el.className='res'+(freshRes?' fresh':'');freshRes=false;
+ el.innerHTML=`<h3>왜 이런 결과가 나왔을까?</h3><p>녹슬이가 자라려면 물방울 또르와 산소 산이가 둘 다 철을 만나야 해요. 시험관마다 무엇이 있었는지 확인해 보세요.</p>`+
+ sorted.map((s,k)=>{
+  const c=byId[s.id],p=rust(c,DAYS),g=ING[s.id];
+  return `<div class="rc" style="animation-delay:${k*.15}s"><div class="top"><b>${c.n}</b><span class="pct">${p}%</span></div>
+  <div class="chips">${chip(g.w,mini.w(),'물')}${chip(g.o,mini.o(),'산소')}${g.s?chip(1,mini.s,'소금'):''}${g.b?chip(1,mini.b,'기름 막'):''}</div>
+  <p>${WHY[s.id]}</p>${WHERE[s.id]?`<div class="where">${WHERE[s.id]}</div>`:''}</div>`;
+ }).join('');
+}
+
+function drawRows(){
+ const tested=C.filter(c=>S.nb[c.id]!=null).sort((a,b)=>S.nb[b.id]-S.nb[a.id]),un=C.filter(c=>S.nb[c.id]==null);
+ const top=tested[0],low=tested[tested.length-1];
+ $('rowsum').innerHTML=tested.length?`<span>실험 완료 <b>${tested.length}/6</b></span>${tested.length>1?`<span>가장 많이 녹슨 조건 <b>${top.n} ${S.nb[top.id]}%</b></span><span>가장 적게 녹슨 조건 <b>${low.n} ${S.nb[low.id]}%</b></span>`:''}`:'<span>아직 끝낸 실험이 없어요. 실험대에서 7일 실험을 해 보세요.</span>';
+ $('rows').innerHTML=tested.concat(un).map(c=>{
+  const v=S.nb[c.id],has=v!=null,i=C.indexOf(c);
+  return `<div class="bc ${has?'':'no'}">${tube(c,has?v:0,i)}<div class="t">${c.n}</div><div class="val">${has?`<strong>${v}%</strong><span>${word(v)}</span>`:'<span>아직 실험 안 함</span>'}</div><div class="rb"><i style="width:${has?Math.max(v,1):0}%"></i></div></div>`;
+ }).join('');
+}
+
+function quizHTML(Qs,have,state,names){
+ return Qs.map((q,i)=>{
+  const open=q.need.every(have),tried=state[i]||[],ok=tried.includes(q.a);
+  const need=`<div class="need">필요한 실험: ${q.need.map(k=>`<span class="${have(k)?'have':''}">${names(k)}</span>`).join('')}</div>`;
+  if(!open) return `<div class="q lock"><h3>${q.q}</h3>${need}<div style="font-size:15px;color:var(--soft)">필요한 실험을 모두 하면 열려요.</div></div>`;
+  return `<div class="q"><h3>${q.q}</h3>${need}<div class="opts">${q.o.map((o,k)=>`<button data-q="${i}" data-o="${k}" class="${tried.includes(k)?(k===q.a?'right':'wrong'):''}" ${ok?'disabled':''}>${o}</button>`).join('')}</div>${ok?`<div class="fb"><b>정답!</b> ${q.why}</div>`:tried.length?`<div class="fb">다시 생각해 봐요. 기록을 다시 비교해 보세요.</div>`:''}</div>`;
+ }).join('');
+}
+const certHTML=(title,body,side)=>`<div class="cert"><h3>${title}</h3><p style="margin:10px auto;max-width:44ch">${body}</p><div style="display:flex;justify-content:center;align-items:flex-end;gap:12px">${aila('happy').replace('class="av"','width="110" height="124"')}<svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#d4561c"/><circle cx="40" cy="40" r="27" fill="none" stroke="#fff" stroke-width="3"/><path d="M27 41 l9 9 l17 -20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>${side}</div></div>`;
+const sel=(pre,k,opts,cur)=>`<select id="${pre}${k}" data-${pre}="${k}" aria-label="빈칸 ${k+1}"><option value="">고르기</option>${opts.map(w=>`<option ${cur===w?'selected':''} value="${w}">${w}</option>`).join('')}</select>`;
+
+function drawQs(){
+ const RQ=Q.map(q=>({...q,why:q.why(S.nb)}));
+ $('qs').innerHTML=quizHTML(RQ,k=>S.nb[k]!=null,S.qa,k=>byId[k].n);
+ const n=nSolved(),f=$('final');
+ if(n<Q.length){f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 녹의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;return}
+ const W=CH.slice(1),a=S.fin,s=k=>sel('f',k,W,a[k]);
+ f.innerHTML=`<h3>최종 결론</h3><p>쇠못은 ${s(0)} 와(과) ${s(1)} 을(를) 함께 만나야 녹이 슬어요. ${s(2)} 이(가) 있으면 더 빨리 녹슬고, ${s(3)} 을(를) 바르면 녹을 막을 수 있어요.</p>`+
+  (finOk()?certHTML('녹 탐정 인증서','쇠못 실험을 직접 설계하고, 예측하고, 관찰한 기록으로 철이 녹스는 조건을 스스로 찾아냈기에 이 인증서를 드립니다.',nogs('sad').replace('class="av"','width="70" height="70"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+}
+
+function drawTabsFor(el,pre,cur,badge){
+ $(el).innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" data-sec="${pre}" class="${cur===k?'on':''}">${t}${badge[k]?`<em>${badge[k]}</em>`:''}</button>`).join('');
+ TABS.forEach(([k])=>{$(pre+'-'+k).hidden=cur!==k});
+}
+
+function drawMore(){
+ $('eq').innerHTML=`<h2>녹은 이렇게 생겨요</h2><figure>${nailc()}쇠못</figure><span class="op">+</span><figure>${drop()}물방울 또르</figure><span class="op">+</span><figure>${oxy()}산소 산이</figure><span class="op">=</span><figure>${nogs('normal').replace('class="av"','')}녹슬이</figure>`;
+ const cast=[[aila('happy'),'탐정 아일라','실험을 안내하는 꼬마 과학 탐정이에요. 돋보기로 작은 변화도 놓치지 않아요.'],[nogs('normal'),'녹슬이','철에 생기는 녹이에요. 물과 공기를 만나면 자라고, 소금을 아주 좋아해요.'],[drop(),'물방울 또르','녹슬이를 만드는 재료 하나예요. 또르가 없으면 녹슬이는 못 자라요.'],[oxy(),'산소 산이','공기 속에 있는 산소예요. 또르와 함께 있어야 녹슬이가 생겨요.']];
+ $('cast').innerHTML=cast.map(([s,n,d])=>`<div>${s}<span><b>${n}</b><small>${d}</small></span></div>`).join('');
+}
+
+function drawRust(){
+ drawTabsFor('tabs','p',S.tab,{book:`${Object.keys(S.nb).length}/6`,quiz:`${nSolved()}/4`});
+ drawItems();drawRack();drawCtrl();drawRes();drawRows();drawQs();if(S.tab==='more')drawMore();
+}
+function frameRust(){drawRack();drawCtrl()}
+
+function runTo(target){
+ if(busy||S.day>=DAYS) return;
+ busy=true;S.run=true;T=S.day;const from=S.day;let lastD=from;
+ drawRust();
+ animate((target-from)*1100,t=>{
+  T=from+(target-from)*t;
+  const d=Math.floor(T+1e-6);
+  if(d>lastD){lastD=d;if(d<DAYS)sfx('day')}
+  frameRust();
+ },()=>{
+  S.run=false;busy=false;S.day=target;T=target;
+  if(S.day>=DAYS){
+   S.slots.forEach(s=>{S.nb[s.id]=rust(byId[s.id],DAYS)});
+   freshRes=true;
+   sfx(S.slots.some(s=>hit(s,rust(byId[s.id],DAYS)))?'good':'miss');
+  }
+  draw();save();
+ });
+}
+
+/* ---------- gas ---------- */
+const GAS={
+ o2:{n:'산소',pw:'이산화망가니즈',lq:'묽은 과산화수소수',pc:'#2b2b2b',lc:'#d8f0ff',bc:'#5bb8f5',where:'과학실에서만'},
+ co2:{n:'이산화탄소',pw:'베이킹소다',lq:'식초',pc:'#ffffff',lc:'#f6efc4',bc:'#ffb41f',where:'집에서도'}
+};
+const TESTS=[['incense','향불 넣기'],['lime','석회수에 넣기'],['stairs','계단 촛불']];
+const OBS={
+ 'o2-incense':'향불이 확 밝아지며 불꽃이 피어올랐어요.',
+ 'co2-incense':'향불이 금방 꺼지고 연기만 남았어요.',
+ 'o2-lime':'석회수가 맑은 그대로예요.',
+ 'co2-lime':'석회수가 뿌옇게 흐려졌어요.',
+ 'co2-stairs':'아래 촛불부터 차례로 꺼졌어요.'
+};
+const GQ=[
+ {need:['o2-incense'],q:'산소는 불에 어떤 영향을 줄까요?',o:['불을 끈다','불이 더 잘 타게 돕는다','아무 변화가 없다'],a:1,why:'산소 속에 향불을 넣었더니 불꽃이 확 피어올랐어요. 산소는 다른 물질이 타는 것을 도와줘요.'},
+ {need:['co2-incense'],q:'이산화탄소는 불에 어떤 영향을 줄까요?',o:['불이 더 잘 타게 돕는다','불을 끈다','불의 색을 바꾼다'],a:1,why:'이산화탄소 속에서는 향불이 꺼졌어요. 이산화탄소는 불이 타지 못하게 해요. 그래서 소화기에 쓰여요.'},
+ {need:['o2-lime','co2-lime'],q:'석회수를 뿌옇게 만드는 기체는 무엇일까요?',o:['산소','이산화탄소','둘 다'],a:1,why:'산소를 넣은 석회수는 맑았고, 이산화탄소를 넣은 석회수만 뿌옇게 흐려졌어요. 이걸로 이산화탄소인지 알아볼 수 있어요.'},
+ {need:['co2-stairs'],q:'계단 촛불에서 아래 촛불이 먼저 꺼진 까닭은?',o:['아래 촛불이 더 작아서','이산화탄소가 공기보다 무거워서 아래부터 쌓여서','위쪽이 더 따뜻해서'],a:1,why:'이산화탄소는 공기보다 무거워서 물처럼 아래로 가라앉아 바닥부터 차올라요. 그래서 낮은 촛불부터 꺼졌어요.'}
+];
+const gSolved=()=>GQ.filter((q,i)=>(S.g.qa[i]||[]).includes(q.a)).length;
+const gFinOk=()=>{const a=S.g.fin;return a[0]==='불이 잘 타게 돕고'&&a[1]==='불을 끄고'&&a[2]==='석회수'};
+
+const tan=()=>`<svg viewBox="0 0 100 70" role="img" aria-label="이산화탄소 탄이"><circle cx="18" cy="40" r="15" fill="#dff4ff" stroke="#fff" stroke-width="3"/><circle cx="82" cy="40" r="15" fill="#dff4ff" stroke="#fff" stroke-width="3"/><circle cx="50" cy="36" r="24" fill="#5c6378" stroke="#fff" stroke-width="3"/><circle cx="42" cy="34" r="3.5" fill="#fff"/><circle cx="58" cy="34" r="3.5" fill="#fff"/><path d="M43 45 q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="50" y="22" text-anchor="middle" font-family="Jua,sans-serif" font-size="11" fill="#dfe7ff">CO₂</text></svg>`;
+
+let GP=null; // reaction progress {t}
+let TP=null; // test progress {kind,t}
+const made=()=>S.g.made[S.g.gas];
+
+function genSVG(gas,pw,lq,t,amt){
+ const G=GAS[gas],lv=230-lq*14,foam=t>0&&t<1?Math.sin(Math.PI*t):0;
+ let s=`<svg viewBox="0 -8 300 258" role="img" aria-label="${G.n} 발생 장치"><defs><clipPath id="fl"><path d="M132 92 v40 l-52 92 q-5 10 6 10 h128 q11 0 6-10 l-52-92 v-40z"/></clipPath></defs>`;
+ s+=`<ellipse cx="150" cy="238" rx="90" ry="7" fill="#000" opacity=".15"/>`;
+ // liquid & powder
+ s+=`<g clip-path="url(#fl)"><rect x="0" y="${lv}" width="300" height="200" fill="${G.lc}" opacity=".9"/>`;
+ const pwLeft=Math.max(0,pw-(t>0?amt*Math.min(1,t*1.3):0));
+ for(let k=0;k<pwLeft*6;k++) s+=`<circle cx="${110+(k*13)%80}" cy="${229-(k%3)*3}" r="3" fill="${G.pc}" stroke="#999" stroke-width=".5"/>`;
+ if(foam>0){
+  const fh=foam*amt*16;
+  s+=`<rect x="0" y="${lv-fh}" width="300" height="${fh+4}" fill="#fff" opacity=".85"/>`;
+  for(let k=0;k<26;k++){const ph=(t*6+k*.37)%1;s+=`<circle cx="${95+(k*37)%110}" cy="${232-ph*(232-lv+fh)}" r="${2+(k%4)}" fill="#fff" stroke="#c9d2ea"/>`}
+ }
+ s+=`</g>`;
+ s+=`<path d="M132 92 v40 l-52 92 q-5 10 6 10 h128 q11 0 6-10 l-52-92 v-40" fill="url(#glass)" stroke="#fff" stroke-width="3"/>`;
+ // balloon
+ const bs=(t>0?amt*Math.min(1,t):S.g.made[gas])/5;
+ if(bs>0){
+  const rx=14+bs*28,ry=14+bs*30;
+  s+=`<path d="M138 92 q12 -10 24 0z" fill="${G.bc}"/><ellipse cx="150" cy="${88-ry}" rx="${rx}" ry="${ry}" fill="${G.bc}"/><ellipse cx="${150-rx*.4}" cy="${88-ry*1.4}" rx="${rx*.18}" ry="${ry*.25}" fill="#fff" opacity=".5"/>`;
+  s+=`<text x="150" y="${92-ry}" text-anchor="middle" font-family="Jua,sans-serif" font-size="${12+bs*8}" fill="#fff">${gas==='o2'?'O₂':'CO₂'}</text>`;
+ } else s+=`<path d="M138 92 q12 -14 24 0z" fill="${G.bc}" opacity=".7"/>`;
+  return s+'</svg>';
+}
+
+function flame(x,y,sc,on){
+ if(sc<=.02) return on===false?`<path d="M${x} ${y} q-6 -14 2 -24 q6 -10 -2 -22" stroke="#c9d2ea" stroke-width="2.5" fill="none" opacity=".7"/>`:'';
+ return `<g transform="translate(${x} ${y}) scale(${sc.toFixed(2)})"><path d="M0 -26 q12 14 7 24 a7 7 0 0 1 -14 0 q-5 -10 7 -24z" fill="#ffb41f"/><path d="M0 -14 q6 8 3 13 a3 3 0 0 1 -6 0 q-2 -6 3 -13z" fill="#fff3b0"/></g>`;
+}
+
+function testSVG(kind,gas,t,amt){
+ const G=GAS[gas];
+ let s=`<svg viewBox="0 0 300 250" role="img" aria-label="${G.n} 시험">`;
+ s+=`<ellipse cx="150" cy="240" rx="100" ry="7" fill="#000" opacity=".15"/>`;
+ if(kind==='incense'){
+  s+=`<rect x="95" y="80" width="110" height="155" rx="10" fill="${gas==='o2'?'#bfe9ff':'#c9cdd8'}" opacity="${.15+.25*Math.min(1,t*2)}"/><rect x="95" y="80" width="110" height="155" rx="10" fill="url(#glass)" stroke="#fff" stroke-width="3"/><rect x="88" y="74" width="124" height="10" rx="5" fill="#fff" opacity=".9"/>`;
+  const tipY=30+Math.min(1,t*2.2)*120;
+  s+=`<line x1="150" y1="${tipY-120}" x2="150" y2="${tipY}" stroke="#7a4a26" stroke-width="5" stroke-linecap="round"/>`;
+  const inG=t>.45;
+  if(gas==='o2'){
+   const f=inG?Math.min(1.6,(t-.45)*4):0;
+   s+=`<circle cx="150" cy="${tipY}" r="${5+f*3}" fill="#ff6a00"/>`+flame(150,tipY,f);
+   if(f>1) for(let k=0;k<6;k++) s+=`<circle cx="${150+Math.cos(k+t*20)*24}" cy="${tipY-12+Math.sin(k*2+t*20)*16}" r="2" fill="#ffd34d"/>`;
+  } else {
+   const fade=inG?Math.min(1,(t-.45)*3):0;
+   s+=`<circle cx="150" cy="${tipY}" r="5" fill="${fade<1?'#ff6a00':'#555'}" opacity="${1-fade*.6}"/>`;
+   if(fade<1) s+=`<path d="M150 ${tipY-6} q-8 -16 2 -30 q8 -12 -2 -26" stroke="#c9d2ea" stroke-width="3" fill="none" opacity="${1-fade}"/>`;
+   else s+=`<path d="M150 ${tipY-6} q-8 -16 2 -30" stroke="#c9d2ea" stroke-width="2" fill="none" opacity=".5"/>`;
+  }
+ } else if(kind==='lime'){
+  s+=`<path d="M98 100 v120 q0 14 14 14 h76 q14 0 14-14 v-120" fill="url(#glass)" stroke="#fff" stroke-width="3"/>`;
+  const milk=gas==='co2'?Math.max(0,Math.min(1,(t-.2)*1.4)):0;
+  s+=`<rect x="101" y="130" width="98" height="101" rx="10" fill="#dff4ff" opacity=".55"/><rect x="101" y="130" width="98" height="101" rx="10" fill="#fff" opacity="${(milk*.85).toFixed(2)}"/>`;
+  s+=`<path d="M150 20 v200" stroke="#fff" stroke-width="5" opacity=".85"/><ellipse cx="150" cy="18" rx="${14+amt*3}" ry="${16+amt*3}" fill="${G.bc}"/>`;
+  if(t>.1&&t<.95) for(let k=0;k<10;k++){const ph=(t*5+k*.1)%1;s+=`<circle cx="${150+((k%3)-1)*8}" cy="${222-ph*90}" r="3" fill="#fff" stroke="#9aa6c8"/>`}
+  s+=`<text x="150" y="246" text-anchor="middle" font-size="13" fill="#fff">석회수</text>`;
+ } else {
+  s+=`<rect x="40" y="70" width="230" height="165" rx="8" fill="url(#glass)" stroke="#fff" stroke-width="3"/>`;
+  const lvl=235-Math.min(1,t*1.15)*(amt/5)*165;
+  if(t>0) s+=`<rect x="43" y="${lvl}" width="224" height="${235-lvl}" fill="#9aa3b8" opacity=".45"/>`;
+  const steps=[[60,205,'#c98b52'],[130,165,'#b97a45'],[200,125,'#a8693a']];
+  steps.forEach(([x,y,c])=>{s+=`<rect x="${x}" y="${y}" width="60" height="${232-y}" fill="${c}"/>`});
+  steps.forEach(([x,y])=>{const fy=y-26,out=t>0&&lvl<fy;s+=`<rect x="${x+24}" y="${y-24}" width="12" height="24" rx="2" fill="#fff"/>`+flame(x+30,fy,out?0:1+Math.sin(performance.now()/120+x)*.06,out?false:undefined)});
+  if(t>0&&t<.9){s+=`<g transform="translate(14 30) rotate(35)"><rect x="0" y="0" width="34" height="40" rx="4" fill="url(#glass)" stroke="#fff" stroke-width="2.5"/></g><path d="M30 62 q14 30 20 ${150+30*Math.sin(t*20)}" stroke="#9aa3b8" stroke-width="12" fill="none" opacity=".5"/>`}
+ }
+ return s+'</svg>';
+}
+
+function drawGas(){
+ const g=S.g,G=GAS[g.gas],m=made();
+ drawTabsFor('gtabs','g',g.tab,{book:`${Object.keys(g.obs).length}/5`,quiz:`${gSolved()}/4`});
+ $('gpick').innerHTML=Object.entries(GAS).map(([k,v])=>`<button data-gas="${k}" class="${g.gas===k?'on':''}" ${busy?'disabled':''}>${k==='o2'?oxy():tan()}<span><b>${v.n} 만들기</b><small>${v.lq} + ${v.pw} · ${v.where}</small></span></button>`).join('');
+ $('lpw').textContent=G.pw+' (숟가락)';$('llq').textContent=G.lq+' (컵)';
+ $('vpw').textContent=g.pw;$('vlq').textContent=g.lq;
+ document.querySelectorAll('[data-amt]').forEach(b=>{const v=g[b.dataset.amt]+ +b.dataset.d;b.disabled=busy||v<1||v>5});
+ $('mix').disabled=busy;$('mix').textContent=m?'다시 섞기':'섞기!';
+ $('gen').innerHTML=genSVG(g.gas,g.pw,g.lq,GP?GP.t:0,Math.min(g.pw,g.lq));
+ $('gtests').innerHTML=TESTS.map(([k,t])=>{const key=g.gas+'-'+k,no=k==='stairs'&&g.gas==='o2';return `<button data-test="${k}" class="${g.test===k?'on':''}" ${!m||busy||no?'disabled':''}>${g.obs[key]?'<i></i>':''}${t}</button>`}).join('');
+ const tk=g.test;
+ $('tview').innerHTML=testSVG(tk||'incense',g.gas,TP?TP.t:(tk&&g.obs[g.gas+'-'+tk]?1:0),m||1);
+ let note;
+ if(!m) note='왼쪽에서 재료를 섞어 기체를 먼저 만들어요.';
+ else if(TP) note='관찰하는 중...';
+ else if(tk&&g.obs[g.gas+'-'+tk]) note=`${G.n}: ${g.obs[g.gas+'-'+tk]}`+(tk==='stairs'?` (꺼진 촛불 ${Math.min(3,Math.ceil(m*3/5-.01))}개)`:'');
+ else note=g.gas==='o2'?'향불이나 석회수로 산소를 시험해 보세요. 계단 촛불은 이산화탄소로 해 봐요.':'세 가지 시험을 모두 해 보세요.';
+ $('tnote').textContent=note;
+ // guide
+ const gt=Object.keys(g.obs).length;
+ let msg;
+ if(GP) msg='보글보글! 거품이 생기면서 풍선이 부풀어요. 거품 속에 기체가 들어 있어요.';
+ else if(!m) msg=`${G.n}를 만들어 볼까요? 재료 양을 정하고 섞기를 눌러요. 풍선에 기체가 모여요.`;
+ else{
+  const amt=m,lim=g.pw===g.lq?'':g.pw<g.lq?`${G.pw}가 먼저 다 써서`:`${G.lq}가 먼저 다 써서`;
+  msg=`${G.n} ${amt}만큼 모였어요.`+(lim?` ${lim} 반응이 멈췄어요. 두 재료 중 적은 쪽만큼만 기체가 생겨요.`:'')+(gt<5?' 이제 만든 기체를 시험해 봐요!':' 모든 시험을 했어요! 결론 찾기로 가 볼까요?');
+ }
+ $('gmsg').textContent=msg;
+ setAv('ggav',aila(GP||TP?'wow':gt?'happy':'normal'));
+ // table
+ const cols=[['incense','향불'],['lime','석회수'],['stairs','계단 촛불']];
+ $('gtbl').innerHTML=[['o2',oxy()],['co2',tan()]].map(([k,ic])=>{
+  const G=GAS[k];
+  return `<div class="gcd"><header>${ic}<div><b>${G.n}</b><small>${G.lq} + ${G.pw}${g.made[k]?` · ${g.made[k]}만큼 만듦`:' · 아직 안 만듦'}</small></div></header><dl class="gl"><dt>색과 냄새</dt>${g.made[k]?'<dd>색깔과 냄새가 없어요.</dd>':'<dd class="e">아직 몰라요</dd>'}${cols.map(([c,n])=>{
+   if(k==='o2'&&c==='stairs') return `<dt>${n}</dt><dd class="e">이산화탄소로만 해요</dd>`;
+   const v=g.obs[k+'-'+c];return `<dt>${n}</dt>`+(v?`<dd class="hl">${v}</dd>`:'<dd class="e">아직 안 함</dd>');
+  }).join('')}</dl></div>`;
+ }).join('');
+ // quiz
+ const nm=k=>{const [a,b]=k.split('-');return GAS[a].n+' '+TESTS.find(x=>x[0]===b)[1].replace(' 넣기','').replace('에','')};
+ $('gqs').innerHTML=quizHTML(GQ,k=>!!g.obs[k],g.qa,nm);
+ const n=gSolved(),f=$('gfinal');
+ if(n<GQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 두 기체의 성질을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['불이 잘 타게 돕고','불을 끄고','석회수','물','식초'],a=g.fin,s=k=>sel('gf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>산소는 ${s(0)}, 이산화탄소는 ${s(1)} ${s(2)} 을(를) 뿌옇게 만들어요. 이산화탄소는 공기보다 무거워요.</p>`+
+   (gFinOk()?certHTML('기체 탐정 인증서','산소와 이산화탄소를 직접 만들고, 여러 가지 시험으로 두 기체의 성질을 스스로 찾아냈기에 이 인증서를 드립니다.',tan().replace('<svg','<svg width="90" height="63"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(g.tab==='more') $('geq').innerHTML=`<h2>식초와 베이킹소다가 만나면</h2><figure><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M20 6 h20 v14 l8 10 v40 a6 6 0 0 1 -6 6 h-24 a6 6 0 0 1 -6-6 v-40 l8-10z" fill="#f6efc4" stroke="#fff" stroke-width="3"/></svg>식초</figure><span class="op">+</span><figure><svg viewBox="0 0 70 80" aria-hidden="true"><rect x="10" y="20" width="50" height="56" rx="6" fill="#fff"/><rect x="10" y="34" width="50" height="20" fill="#ffb41f"/></svg>베이킹소다</figure><span class="op">=</span><figure>${tan()}이산화탄소 탄이</figure><span class="op">+</span><figure><svg viewBox="0 0 70 80" aria-hidden="true"><g fill="#fff" stroke="#c9d2ea" stroke-width="2"><circle cx="24" cy="50" r="14"/><circle cx="46" cy="40" r="16"/><circle cx="36" cy="64" r="10"/></g></svg>거품</figure>`;
+}
+
+function mixGas(){
+ if(busy) return;
+ const g=S.g,amt=Math.min(g.pw,g.lq);
+ busy=true;GP={t:0};g.test=null;TP=null;sfx('fizz');
+ drawGas();
+ animate(2600,t=>{GP.t=t;$('gen').innerHTML=genSVG(g.gas,g.pw,g.lq,t,amt)},()=>{
+  GP=null;busy=false;g.made[g.gas]=amt;sfx('pop');draw();save();
+ });
+}
+function runTest(k){
+ if(busy) return;
+ const g=S.g,gas=g.gas,m=made();
+ busy=true;g.test=k;TP={t:0};
+ drawGas();
+ let fx=false;
+ animate(k==='stairs'?3600:2600,t=>{
+  TP.t=t;
+  if(!fx&&t>.45){fx=true;sfx(k==='incense'?(gas==='o2'?'whoosh':'puff'):k==='lime'?'bubble':'puff')}
+  $('tview').innerHTML=testSVG(k,gas,t,m);
+ },()=>{
+  TP=null;busy=false;
+  const key=gas+'-'+k,first=!g.obs[key];
+  g.obs[key]=OBS[key];
+  if(first) sfx('right');
+  draw();save();
+ });
+}
+
+/* ---------- magnet ---------- */
+const OBJ=[
+ {id:'clip',n:'클립',mat:'철',iron:1},
+ {id:'nail',n:'쇠못',mat:'철',iron:1},
+ {id:'scis',n:'가위',mat:'날은 철, 손잡이는 플라스틱',iron:1},
+ {id:'tin',n:'통조림 캔',mat:'철',iron:1},
+ {id:'coin',n:'100원 동전',mat:'구리가 섞인 금속',iron:0},
+ {id:'alcan',n:'알루미늄 캔',mat:'알루미늄',iron:0},
+ {id:'pencil',n:'연필',mat:'나무',iron:0},
+ {id:'eraser',n:'지우개',mat:'고무',iron:0},
+ {id:'marble',n:'유리구슬',mat:'유리',iron:0},
+ {id:'cup',n:'종이컵',mat:'종이',iron:0}
+];
+const objById=Object.fromEntries(OBJ.map(o=>[o.id,o]));
+function objIcon(id){
+ const g={
+  clip:`<path d="M22 46 V16 a8 8 0 0 1 16 0 V42 a5 5 0 0 1 -10 0 V20" fill="none" stroke="#8a929c" stroke-width="4" stroke-linecap="round"/>`,
+  nail:`<rect x="18" y="6" width="24" height="7" rx="2" fill="#a5adb8"/><path d="M27 13 h6 v32 l-3 9 l-3-9z" fill="#a5adb8"/>`,
+  scis:`<circle cx="18" cy="44" r="8" fill="none" stroke="#3a6ff7" stroke-width="5"/><circle cx="40" cy="44" r="8" fill="none" stroke="#3a6ff7" stroke-width="5"/><path d="M22 37 L40 6 M36 37 L20 6" stroke="#a5adb8" stroke-width="5" stroke-linecap="round"/>`,
+  tin:`<rect x="12" y="14" width="36" height="38" rx="4" fill="#a5adb8"/><rect x="12" y="24" width="36" height="16" fill="#e63946"/><ellipse cx="30" cy="14" rx="18" ry="4" fill="#cfd6e4"/>`,
+  coin:`<circle cx="30" cy="32" r="20" fill="#d9c7a3" stroke="#b8a37a" stroke-width="3"/><text x="30" y="38" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#7a6640">100</text>`,
+  alcan:`<path d="M18 12 h24 l3 6 v32 l-3 5 h-24 l-3-5 v-32z" fill="#dfe4ea"/><rect x="15" y="26" width="30" height="12" fill="#5bb8f5"/><rect x="24" y="9" width="12" height="4" rx="2" fill="#a5adb8"/>`,
+  pencil:`<path d="M12 46 L40 10 l8 6 L20 52z" fill="#ffd34d"/><path d="M12 46 l8 6 l-11 4z" fill="#f2d2a9"/><path d="M40 10 l8 6 l3-4 l-8-6z" fill="#ff8aa8"/>`,
+  eraser:`<rect x="10" y="20" width="40" height="22" rx="4" fill="#fff" stroke="#c9d2ea" stroke-width="2"/><rect x="30" y="20" width="20" height="22" rx="4" fill="#5bb8f5"/>`,
+  marble:`<circle cx="30" cy="32" r="18" fill="#8fd3ff"/><path d="M20 30 q10-14 22-4" stroke="#3a6ff7" stroke-width="3" fill="none"/><circle cx="24" cy="26" r="4" fill="#fff" opacity=".7"/>`,
+  cup:`<path d="M14 14 h32 l-5 40 h-22z" fill="#fff" stroke="#c9d2ea" stroke-width="2"/><rect x="16" y="26" width="28" height="7" fill="#ff8aa8"/>`
+ }[id];
+ return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`;
+}
+const magChar=(m)=>`<svg viewBox="0 0 100 100" role="img" aria-label="자석 철썩이"><path d="M18 8 v42 a32 32 0 0 0 64 0 v-42 h-20 v42 a12 12 0 0 1 -24 0 v-42z" fill="#e63946"/><path d="M62 8 v20 h20 v-20z" fill="#3a6ff7"/><path d="M18 8 v20 h20 v-20z" fill="#e63946"/><rect x="18" y="8" width="20" height="10" fill="#cfd6e4"/><rect x="62" y="8" width="20" height="10" fill="#cfd6e4"/><text x="28" y="40" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#fff">N</text><text x="72" y="40" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#fff">S</text><circle cx="42" cy="74" r="4" fill="#fff"/><circle cx="58" cy="74" r="4" fill="#fff"/><circle cx="42" cy="75" r="2" fill="#141a2e"/><circle cx="58" cy="75" r="2" fill="#141a2e"/><path d="M44 84 q6 ${m==='sad'?'-4':'5'} 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+
+const MQ=[
+ {need:['o-clip','o-coin','o-alcan'],q:'자석에 붙는 물체는 어떤 물체일까요?',o:['금속으로 된 물체는 모두','철로 된 물체','무거운 물체'],a:1,why:'클립처럼 철로 된 물체는 붙었지만, 동전과 알루미늄 캔은 금속인데도 붙지 않았어요. 자석은 철로 된 물체를 끌어당겨요.'},
+ {need:['p-NN','p-SS'],q:'같은 극끼리 가까이 하면 어떻게 될까요?',o:['끌어당긴다','밀어낸다','아무 일도 없다'],a:1,why:'N극과 N극, S극과 S극처럼 같은 극끼리는 서로 밀어냈어요.'},
+ {need:['p-NS','p-SN'],q:'다른 극끼리 가까이 하면 어떻게 될까요?',o:['끌어당긴다','밀어낸다','빙글빙글 돈다'],a:0,why:'N극과 S극처럼 다른 극끼리는 철썩 달라붙었어요. 다른 극끼리는 끌어당겨요.'},
+ {need:['c-N','c-S'],q:'나침반 바늘이 자석 근처에서 돌아가는 까닭은?',o:['바람이 불어서','나침반 바늘도 작은 자석이라서','바늘이 무거워서'],a:1,why:'나침반 바늘도 작은 자석이에요. 자석 N극을 가까이 하면 바늘 N극이 밀려나고, S극을 가까이 하면 바늘 N극이 끌려왔어요.'}
+];
+const mHave=k=>{const [t,id]=k.split('-'),m=S.m;return t==='o'?m.res[id]!=null:t==='p'?!!m.pairs[id]:!!m.cmp[id]};
+const mSolved=()=>MQ.filter((q,i)=>(S.m.qa[i]||[]).includes(q.a)).length;
+const mFinOk=()=>{const a=S.m.fin;return a[0]==='철'&&a[1]==='밀어내고'&&a[2]==='끌어당겨요'};
+const mDone=()=>Object.keys(S.m.res).length+Object.keys(S.m.pairs).length+Object.keys(S.m.cmp).length;
+let MP=null;
+const ACTS=[['find','붙는 물체 찾기'],['pair','자석끼리'],['cmp','나침반']];
+
+function findSVG(id,t){
+ const o=objById[id],iron=o&&o.iron;
+ const my=-70+Math.min(1,t*2)*110;
+ const lift=iron&&t>.5?Math.min(1,(t-.5)*3):0;
+ const oy=150-lift*52, wig=!iron&&t>.5?Math.sin(t*40)*3*(1-t):0;
+ let s=`<svg viewBox="0 0 300 230" role="img" aria-label="자석 시험대"><ellipse cx="150" cy="215" rx="90" ry="7" fill="#000" opacity=".15"/>`;
+ if(id) s+=`<g transform="translate(${110} ${oy}) scale(1.35)">${objIcon(id).replace('<svg viewBox="0 0 60 60" aria-hidden="true">','').replace('</svg>','')}</g>`;
+ s+=`<g transform="translate(${110+wig} ${my}) scale(.8) rotate(180 50 50)">${magChar('happy').replace(/<svg[^>]*>/,'').replace('</svg>','')}</g>`;
+ if(iron&&lift>=1) s+=`<g fill="#ffd34d"><circle cx="120" cy="${my+92}" r="3"/><circle cx="182" cy="${my+96}" r="3"/><circle cx="150" cy="${my+104}" r="2.5"/></g>`;
+ return s+'</svg>';
+}
+function barMag(x,y,left,right){
+ const col=p=>p==='N'?'#e63946':'#3a6ff7';
+ return `<g transform="translate(${x.toFixed(1)} ${y})"><rect x="0" y="0" width="55" height="40" rx="6" fill="${col(left)}"/><rect x="55" y="0" width="55" height="40" rx="6" fill="${col(right)}"/><rect x="50" y="0" width="10" height="40" fill="${col(right)}"/><text x="27" y="28" text-anchor="middle" font-family="Jua,sans-serif" font-size="22" fill="#fff">${left}</text><text x="83" y="28" text-anchor="middle" font-family="Jua,sans-serif" font-size="22" fill="#fff">${right}</text></g>`;
+}
+const opp=p=>p==='N'?'S':'N';
+function pairSVG(L,R,t,kind){
+ let lx=20,rx=175;
+ if(t>0){
+  if(kind==='a'){const e=Math.min(1,t*1.6);rx=175-(e**2)*45;lx=20+(e**2)*0}
+  else{ if(t<.45) rx=175-(t/.45)*35; else {const k=(t-.45)/.55;rx=140+k*60+Math.sin(k*18)*8*(1-k)} }
+ }
+ let s=`<svg viewBox="0 0 300 120" role="img" aria-label="막대자석 두 개">`;
+ s+=barMag(lx,40,opp(L),L)+barMag(rx,40,R,opp(R));
+ if(kind==='a'&&t>.6) s+=`<g fill="#ffd34d"><circle cx="132" cy="32" r="3"/><circle cx="128" cy="92" r="3"/><circle cx="138" cy="24" r="2"/></g>`;
+ if(kind==='r'&&t>.45) s+=`<text x="150" y="28" text-anchor="middle" font-family="Jua,sans-serif" font-size="20" fill="#ffd34d">밀어내요!</text>`;
+ if(kind==='a'&&t>.6) s+=`<text x="150" y="28" text-anchor="middle" font-family="Jua,sans-serif" font-size="20" fill="#ffd34d">철썩!</text>`;
+ return s+'</svg>';
+}
+function cmpSVG(pole,t,from){
+ const target=pole==='N'?90:pole==='S'?-90:0;
+ const ang=t>0?target+(from-target)*Math.exp(-4*t)*Math.cos(9*t):target;
+ const mx=pole?-110+Math.min(1,t*3||1)*114:-120;
+ let s=`<svg viewBox="0 0 300 220" role="img" aria-label="나침반"><ellipse cx="190" cy="200" rx="70" ry="6" fill="#000" opacity=".15"/>`;
+ s+=`<circle cx="190" cy="110" r="72" fill="#fff" stroke="#cfd6e4" stroke-width="6"/><circle cx="190" cy="110" r="62" fill="#f4f7ff"/>`;
+ s+=`<g font-family="Jua,sans-serif" font-size="16" fill="#4a5375" text-anchor="middle"><text x="190" y="64">북</text><text x="190" y="168">남</text><text x="242" y="116">동</text><text x="138" y="116">서</text></g>`;
+ s+=`<g transform="rotate(${ang.toFixed(1)} 190 110)"><path d="M190 58 l10 52 h-20z" fill="#e63946"/><path d="M190 162 l10 -52 h-20z" fill="#3a6ff7"/><circle cx="190" cy="110" r="5" fill="#141a2e"/></g>`;
+ if(pole){const far=opp(pole);s+=barMag(mx,90,far,pole).replace('height="40"','height="40"')}
+ return s+'</svg>';
+}
+
+function drawMagLab(){
+ const m=S.m;
+ $('mseg').innerHTML=ACTS.map(([k,t])=>`<button data-mact="${k}" class="${m.act===k?'on':''}" ${MP?'disabled':''}>${t}</button>`).join('');
+ let h='',msg='';
+ if(m.act==='find'){
+  const o=m.sel&&objById[m.sel],tested=m.sel&&m.res[m.sel]!=null;
+  h=`<div class="glab"><div class="gbox"><h3>물체 고르기</h3><div class="objs">${OBJ.map(x=>{const r=m.res[x.id];return `<button data-obj="${x.id}" class="${m.sel===x.id?'on':''}" ${MP?'disabled':''}>${objIcon(x.id)}<span>${x.n}</span>${r!=null?`<em class="${r?'y':'n'}">${r?'붙음':'안 붙음'}</em>`:''}</button>`}).join('')}</div></div>
+  <div class="gbox"><h3>자석 대 보기</h3>${findSVG(m.sel,MP?MP.t:(tested&&o.iron?1:0))}
+  ${o&&!MP?(tested?`<div class="gnote">${o.n} (${o.mat}): ${o.iron?'자석에 철썩 붙었어요!':'자석에 붙지 않았어요.'} ${m.preds[o.id]!=null?(m.preds[o.id]===o.iron?'예측 성공!':'예측과 달랐어요.'):''}</div>`:
+   `<div class="mpred"><span>${o.n}이(가) 자석에 붙을까요?</span><button data-mpred="1" class="${m.pred===1?'on':''}">붙을 것 같아</button><button data-mpred="0" class="${m.pred===0?'on':''}">안 붙을 것 같아</button></div><button class="btn" id="mtest" ${m.pred==null?'disabled':''}>자석 대 보기</button>`):''}
+  </div></div>`;
+  const left=OBJ.filter(x=>m.res[x.id]==null).length;
+  msg=MP?'자석을 가까이 가져가요...':!o?`왼쪽에서 물체를 하나 골라요. 자석에 붙을지 먼저 예측하고 시험해요. (남은 물체 ${left}개)`:tested?(o.iron?`${o.n}는 철로 되어 있어서 붙었어요.`:`${o.n}는 ${o.mat}로 되어 있어서 붙지 않았어요.`)+(left?' 다른 물체도 골라 봐요.':' 10개를 모두 시험했어요!'):'붙을지 안 붙을지 먼저 예측해 보세요.';
+ } else if(m.act==='pair'){
+  const key=m.L+m.R,kind=m.L===m.R?'r':'a';
+  h=`<div class="gbox" style="margin-bottom:0">${pairSVG(m.L,m.R,MP?MP.t:(m.pairs[key]&&m.lastPair===key?1:0),kind)}
+  <div class="pbtn"><button data-flip="L" ${MP?'disabled':''}>왼쪽 자석 뒤집기</button><button data-flip="R" ${MP?'disabled':''}>오른쪽 자석 뒤집기</button></div>
+  <button class="btn" id="mpush" ${MP?'disabled':''}>가까이 가져가기</button>
+  <div class="gnote">마주 보는 극: 왼쪽 ${m.L}극, 오른쪽 ${m.R}극. ${m.pairs[key]?(kind==='r'?'서로 밀어냈어요!':'철썩 달라붙었어요!'):'어떻게 될지 예측해 보고 가까이 가져가 봐요.'} (시험한 짝 ${Object.keys(m.pairs).length}/4)</div></div>`;
+  msg=MP?(kind==='r'?'어? 자석이 밀려나요!':'자석이 서로 끌려가요!'):'자석을 뒤집어서 마주 보는 극을 바꿔 가며 4가지 짝을 모두 시험해 보세요.';
+ } else {
+  h=`<div class="gbox" style="margin-bottom:0">${cmpSVG(m.cpole,MP?MP.t:0,MP?MP.from:0)}
+  <div class="pbtn"><button data-cmp="N" ${MP?'disabled':''}>N극을 가까이</button><button data-cmp="S" ${MP?'disabled':''}>S극을 가까이</button><button data-cmp="" ${MP||!m.cpole?'disabled':''}>자석 치우기</button></div>
+  <div class="gnote">${!m.cpole?'나침반 바늘의 빨간 쪽이 N극이에요. 지금은 북쪽을 가리켜요.':m.cpole==='N'?'자석 N극을 가까이 하니 바늘 N극(빨간 쪽)이 자석 반대쪽으로 돌아갔어요.':'자석 S극을 가까이 하니 바늘 N극(빨간 쪽)이 자석 쪽으로 돌아왔어요.'}</div></div>`;
+  msg=MP?'바늘이 움직여요!':'자석의 N극과 S극을 나침반 가까이 가져가 보세요. 바늘의 빨간 쪽이 어디를 가리키나요?';
+ }
+ $('mact').innerHTML=h;
+ $('mmsg').textContent=msg;
+ setAv('mgav',aila(MP?'wow':mDone()?'happy':'normal'));
+}
+
+function drawMagBook(){
+ const m=S.m,st=OBJ.filter(o=>m.res[o.id]===1),nt=OBJ.filter(o=>m.res[o.id]===0),un=OBJ.filter(o=>m.res[o.id]==null);
+ const li=o=>`<li>${objIcon(o.id)}<span><b>${o.n}</b><small>${o.mat}</small></span></li>`;
+ const pairs=[['NN','N극과 N극'],['SS','S극과 S극'],['NS','N극과 S극'],['SN','S극과 N극']];
+ $('mbook').innerHTML=`<h3 class="bh">붙는 물체 찾기 <small>${10-un.length}/10</small></h3>
+ <div class="sort"><div class="sy"><h4>자석에 붙어요</h4><ul>${st.map(li).join('')||'<li class="e">아직 없어요</li>'}</ul></div><div class="sn"><h4>자석에 안 붙어요</h4><ul>${nt.map(li).join('')||'<li class="e">아직 없어요</li>'}</ul></div></div>
+ ${un.length?`<p class="un">아직 안 해 본 물체: ${un.map(o=>o.n).join(', ')}</p>`:''}
+ <h3 class="bh">자석끼리 <small>${Object.keys(m.pairs).length}/4</small></h3>
+ <div class="bk">${pairs.map(([k,n])=>`<div class="bc2 ${m.pairs[k]?'':'no'}"><b>${n}</b><span class="${m.pairs[k]?(k[0]===k[1]?'r':'a'):''}">${m.pairs[k]?(k[0]===k[1]?'밀어내요':'끌어당겨요'):'아직 안 함'}</span></div>`).join('')}</div>
+ <h3 class="bh">나침반 <small>${Object.keys(m.cmp).length}/2</small></h3>
+ <div class="bk">${[['N','자석 N극을 가까이'],['S','자석 S극을 가까이']].map(([k,n])=>`<div class="bc2 ${m.cmp[k]?'':'no'}"><b>${n}</b><span>${m.cmp[k]?(k==='N'?'바늘 N극이 밀려나요':'바늘 N극이 끌려와요'):'아직 안 함'}</span></div>`).join('')}</div>`;
+}
+
+function drawMag(){
+ const m=S.m;
+ drawTabsFor('mtabs','m',m.tab,{book:`${mDone()}/16`,quiz:`${mSolved()}/4`});
+ drawMagLab();drawMagBook();
+ const nm=k=>{const [t,id]=k.split('-');return t==='o'?objById[id].n:t==='p'?id[0]+'극과 '+id[1]+'극':'나침반 '+id+'극'};
+ $('mqs').innerHTML=quizHTML(MQ,mHave,m.qa,nm);
+ const n=mSolved(),f=$('mfinal');
+ if(n<MQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 자석의 성질을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['철','알루미늄','유리','밀어내고','끌어당겨요','밀어내요'],a=m.fin,s=k=>sel('mf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>자석은 ${s(0)} 로 된 물체를 끌어당겨요. 같은 극끼리는 ${s(1)}, 다른 극끼리는 ${s(2)}.</p>`+
+  (mFinOk()?certHTML('자석 탐정 인증서','물체를 하나하나 시험하고, 자석끼리와 나침반을 관찰해서 자석의 성질을 스스로 찾아냈기에 이 인증서를 드립니다.',magChar('happy').replace('<svg','<svg width="80" height="80"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(m.tab==='more') $('meq').innerHTML=`<h2>자석의 두 가지 힘</h2><figure><svg viewBox="-4 -4 244 48" style="height:44px;width:auto" aria-hidden="true">${barMag(0,0,'S','N')}${barMag(126,0,'N','S')}</svg>같은 극: 밀어내요</figure><figure><svg viewBox="-4 -4 230 48" style="height:44px;width:auto" aria-hidden="true">${barMag(0,0,'S','N')}${barMag(110,0,'S','N')}</svg>다른 극: 끌어당겨요</figure><figure>${magChar('happy')}자석 철썩이</figure>`;
+}
+
+function magTest(){
+ const m=S.m,o=objById[m.sel];if(!o||MP||m.pred==null)return;
+ MP={t:0};busy=true;drawMagLab();let fx=false;
+ animate(1800,t=>{MP.t=t;if(!fx&&t>.55){fx=true;sfx(o.iron?'clink':'wrong')}const sv=document.querySelector('#mact .gbox:nth-child(2) svg');if(sv)sv.outerHTML=findSVG(m.sel,t)},()=>{
+  MP=null;busy=false;m.res[o.id]=o.iron;m.preds[o.id]=m.pred;m.pred=null;sfx(m.preds[o.id]===o.iron?'right':'miss');draw();save();
+ });
+}
+function magPush(){
+ const m=S.m;if(MP)return;const key=m.L+m.R,kind=m.L===m.R?'r':'a';
+ MP={t:0};busy=true;drawMagLab();let fx=false;
+ animate(kind==='r'?2000:1500,t=>{MP.t=t;if(!fx&&t>(kind==='r'?.45:.6)){fx=true;sfx(kind==='r'?'boing':'clink')}const sv=document.querySelector('#mact .gbox svg');if(sv)sv.outerHTML=pairSVG(m.L,m.R,t,kind)},()=>{
+  MP=null;busy=false;const first=!m.pairs[key];m.pairs[key]=1;m.lastPair=key;if(first)sfx('right');draw();save();
+ });
+}
+function magCmp(p){
+ const m=S.m;if(MP)return;
+ const from=m.cpole==='N'?90:m.cpole==='S'?-90:0;
+ m.cpole=p||null;MP={t:0,from};busy=true;drawMagLab();sfx('tick');
+ animate(1800,t=>{MP.t=t;const sv=document.querySelector('#mact .gbox svg');if(sv)sv.outerHTML=cmpSVG(m.cpole,t,from)},()=>{
+  MP=null;busy=false;if(p){const first=!m.cmp[p];m.cmp[p]=1;if(first)sfx('right')}draw();save();
+ });
+}
+SFX.clink=()=>{tone(1800,.12,'triangle',.15);tone(2600,.2,'sine',.08,.03)};
+SFX.boing=()=>tone(180,.45,'sine',.2,0,420);
+
+/* ---------- shared ---------- */
+function draw(){
+ $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';
+ document.querySelectorAll('.mute').forEach(b=>b.innerHTML=muteIcon());
+ if(S.view==='home') drawHome();
+ else if(S.view==='rust') drawRust();
+ else if(S.view==='mag') drawMag();
+ else drawGas();
+}
+function go(v){
+ S.view=v;sfx('tab');
+ try{location.hash=v==='home'?'':v}catch(e){}
+ draw();save();window.scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||t.disabled) return;
+ const ds=t.dataset,g=S.g;
+ if(ds.go){go(ds.go);return}
+ if(ds.mute){S.mute=!S.mute;if(!S.mute)sfx('tab')}
+ else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.mact){S.m.act=ds.mact;sfx('tab')}
+ else if(ds.obj){S.m.sel=ds.obj;S.m.pred=null;sfx('pop')}
+ else if(ds.mpred!=null){S.m.pred=+ds.mpred;sfx('tick')}
+ else if(t.id==='mtest'){magTest();return}
+ else if(ds.flip){S.m[ds.flip]=opp(S.m[ds.flip]);S.m.lastPair=null;sfx('out')}
+ else if(t.id==='mpush'){magPush();return}
+ else if(ds.cmp!=null){magCmp(ds.cmp);return}
+ else if(t.id==='toquiz'){S.tab='quiz';sfx('tab');draw();save();window.scrollTo(0,0);return}
+ else if(ds.add){if(S.slots.length<4&&!S.slots.some(s=>s.id===ds.add)){S.slots.push({id:ds.add,p:null});newIdx=S.slots.length-1;sfx('pop')}}
+ else if(ds.rm!=null){S.slots.splice(+ds.rm,1);sfx('out')}
+ else if(ds.q!=null){
+  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:Q;
+  st[i]=st[i]||[];if(!st[i].includes(k)){st[i].push(k);sfx(k===QQ[i].a?'right':'wrong')}
+ }
+ else if(t.id==='go'){runTo(DAYS);return}
+ else if(t.id==='one'){runTo(Math.min(DAYS,S.day+1));return}
+ else if(t.id==='reset'){if(busy)return;S.run=false;S.day=0;T=0;S.slots=[];sfx('out')}
+ else if(ds.gas){if(g.gas!==ds.gas){g.gas=ds.gas;g.test=null;sfx('tab')}}
+ else if(ds.amt){g[ds.amt]=Math.max(1,Math.min(5,g[ds.amt]+ +ds.d));sfx('tick')}
+ else if(t.id==='mix'){mixGas();return}
+ else if(ds.test){runTest(ds.test);return}
+ else return;
+ draw();save();
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.f!=null){const was=finOk();S.fin[+t.dataset.f]=t.value;sfx(!was&&finOk()?'fanfare':'tab');drawQs();save();const el=$('f'+t.dataset.f);if(el)el.focus()}
+ else if(t.dataset.gf!=null){const was=gFinOk();S.g.fin[+t.dataset.gf]=t.value;sfx(!was&&gFinOk()?'fanfare':'tab');drawGas();save();const el=$('gf'+t.dataset.gf);if(el)el.focus()}
+ else if(t.dataset.mf!=null){const was=mFinOk();S.m.fin[+t.dataset.mf]=t.value;sfx(!was&&mFinOk()?'fanfare':'tab');drawMag();save();const el=$('mf'+t.dataset.mf);if(el)el.focus()}
+ else if(t.dataset.rng!=null) save();
+});
+let lastTick=0;
+document.addEventListener('input',e=>{
+ const t=e.target;if(t.dataset.rng==null) return;
+ const i=+t.dataset.rng,v=+t.value;
+ S.slots[i].p=v;$('rv'+i).textContent=v+'%';
+ if(Math.abs(v-lastTick)>=5){lastTick=v;sfx('tick')}
+ drawCtrl();
+});
+const VIEWS=['rust','gas','mag'];
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v!==S.view&&!busy){S.view=v;draw()}});
+
+function start(d){
+ let saved=null;
+ try{saved=JSON.parse(localStorage.getItem('rustlab1'))}catch(e){}
+ const src=(d&&d.slots)?d:saved;
+ const defG=S.g,defM=S.m;
+ if(src) S=Object.assign(S,src);
+ S.g=Object.assign({},defG,S.g||{});S.m=Object.assign({},defM,S.m||{});
+ S.run=false;T=S.day;
+ if(!S.v2){S.slots.forEach(s=>{if(s.p!=null&&s.p<=2)s.p=[3,25,75][s.p]});S.v2=1}
+ const h=location.hash.slice(1);
+ S.view=VIEWS.includes(h)?h:'home';
+ if(!S.tab) S.tab='lab';
+ draw();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
