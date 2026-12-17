@@ -1597,15 +1597,15 @@ const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=.25;bgm.preload='auto';
 const bgmPlay=()=>{if(!bgmOn)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 const bgmBtns=[];
 const bgmSync=()=>bgmBtns.forEach(b=>{b.textContent=bgmOn?'🎵':'🔇';const l=bgmOn?'배경음악 끄기':'배경음악 켜기';b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',bgmOn?'true':'false');b.title=l;b.classList.toggle('off',!bgmOn)});
-const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(err){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});bgmBtns.push(b);return b};
+const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(bgmOn&&bgm.paused){bgmWoke=false;bgmPlay();return}bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(err){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});bgmBtns.push(b);return b};
 document.querySelectorAll('.topright').forEach(h=>h.insertBefore(bgmMake(),h.firstChild));
 document.querySelectorAll('.bar .wrap').forEach(h=>{const m=h.querySelector('.mute');if(m)h.insertBefore(bgmMake(),m)});
 bgmSync();
 let bgmWoke=false;
-const bgmWake=()=>{if(bgmWoke)return;bgmWoke=true;bgmPlay()};
-document.addEventListener('pointerdown',bgmWake,{capture:true});
-document.addEventListener('click',bgmWake,{capture:true});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bgm.pause();else bgmPlay()});
+// 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
+const bgmWake=e=>{if(bgmWoke||!bgmOn)return;const t=e&&e.target;if(t&&t.closest&&t.closest('[data-bgm],.bgmt'))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
+['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){bgm.pause();bgmWoke=false}else bgmWake()});
 }</script>
 </body>
 </html>
