@@ -1840,7 +1840,7 @@ function drawLightBook(){
  const o=S.li.obs;
  const cards=[['l-R','빨강 빛만'],['l-G','초록 빛만'],['l-B','파랑 빛만'],['l-RG','빨강+초록'],['l-RB','빨강+파랑'],['l-GB','초록+파랑'],['l-RGB','빨강+초록+파랑']];
  $('lbook').innerHTML=`<h3 class="bh">빛을 겹치면 <small>${cards.filter(([k])=>o[k]).length}/7</small></h3>
- <div class="lk">${cards.map(([k,n])=>`<div class="lk2 ${o[k]?'':'no'}"><i style="background:${o[k]?LCHIP[k]:'#0a1020'}"></i><b>${n}</b><span>${o[k]?'→ '+LBASE[k.slice(2)]:'아직 안 해 봄'}</span></div>`).join('')}</div>
+ <div class="lk">${cards.map(([k,n])=>`<div class="lk2 ${o[k]?'':'no'}"><i style="background:${o[k]?LCHIP[k]:'#e9edf7'}"></i><b>${n}</b><span>${o[k]?'→ '+LBASE[k.slice(2)]:'아직 안 해 봄'}</span></div>`).join('')}</div>
  <h3 class="bh">프리즘 무지개 <small>${o['l-prism']?1:0}/1</small></h3>
  <div class="bk wbk"><div class="bc2 ${o['l-prism']?'':'no'}"><b>프리즘에 비친 햇빛</b><span>${o['l-prism']?'무지개 색 띠가 생겼어요':'아직 안 함'}</span></div></div>`;
 }
