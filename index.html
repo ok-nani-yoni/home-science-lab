@@ -1599,7 +1599,7 @@ const bgmBtns=[];
 const bgmSync=()=>bgmBtns.forEach(b=>{b.textContent=bgmOn?'🎵':'🔇';const l=bgmOn?'배경음악 끄기':'배경음악 켜기';b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',bgmOn?'true':'false');b.title=l;b.classList.toggle('off',!bgmOn)});
 const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(err){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});bgmBtns.push(b);return b};
 document.querySelectorAll('.topright').forEach(h=>h.insertBefore(bgmMake(),h.firstChild));
-document.querySelectorAll('.bar .wrap').forEach(h=>{const m=h.querySelector('.mute');if(m)h.insertBefore(bgmMake(),m);else h.appendChild(bgmMake())});
+document.querySelectorAll('.bar .wrap').forEach(h=>{const m=h.querySelector('.mute');if(m)h.insertBefore(bgmMake(),m)});
 bgmSync();
 let bgmWoke=false;
 const bgmWake=()=>{if(bgmWoke)return;bgmWoke=true;bgmPlay()};
