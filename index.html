@@ -294,7 +294,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .bc2 span{font-weight:700;font-size:15px;text-align:right}
 .bc2 span.r{color:#3a6ff7}.bc2 span.a{color:#e63946}
 .bc2.no{border-style:dashed}.bc2.no span{color:var(--soft);font-weight:400}
-.trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}
+.trow{display:grid;grid-template-columns:1fr auto;grid-template-rows:34px auto;align-items:center;gap:4px 12px;margin-top:6px}.trow input{grid-column:1/-1;width:100%}.trow .stn2{white-space:nowrap;min-width:9.5em;text-align:center}
+#wmsg{min-height:4.6em}
 .trow label{font-size:15px}.trow label b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:#ffd34d;display:inline-block;min-width:4.2em;font-variant-numeric:tabular-nums}
 .trow input{flex:1 1 200px;-webkit-appearance:none;appearance:none;height:30px;background:transparent}
 .trow input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#bfe9ff,#7cc8f0 40%,#ffb41f 80%,#e63946)}
@@ -1415,9 +1416,9 @@ function drawWaterLab(){
  $('wseg').innerHTML=WACTS.map(([k,t])=>`<button data-wact="${k}" class="${w.act===k?'on':''}" ${WP?'disabled':''}>${t}</button>`).join('');
  let h='',msg='';
  if(w.act==='temp'){
-  const st=wState(w.T),name={ice:'고체: 얼음',water:'액체: 물',boil:'액체가 기체(수증기)로: 끓음'}[st];
+  const st=wState(w.T),name={ice:'고체: 얼음',water:'액체: 물',boil:'끓음: 물 → 수증기'}[st];
   h=`<div class="gbox" id="beak">${beakerSVG(w.T,w.weigh)}
-  <div class="trow"><label for="wT">온도 <b id="wTv">${w.T} °C</b></label><input type="range" id="wT" min="-20" max="110" value="${w.T}" aria-label="온도"><span class="stn2" id="wst">${name}</span></div>
+  <div class="trow"><label for="wT">온도 <b id="wTv">${w.T} °C</b></label><span class="stn2" id="wst">${name}</span><input type="range" id="wT" min="-20" max="110" value="${w.T}" aria-label="온도"></div>
   <button class="btn" id="wweigh">저울에 올려 무게 재기</button>
   <div class="gnote" id="wnote">${w.weigh?`${st==='ice'?'얼음':'물'}의 무게는 100 g이에요.`:'온도 막대를 왼쪽으로 밀면 얼고, 오른쪽으로 밀면 끓어요.'}</div></div>`;
   msg=st==='ice'?'꽁꽁 얼었어요! 얼음 윗면이 몇 mL 눈금까지 올라왔는지 보세요.':st==='boil'?'100 °C! 물속에서 기포가 생기고 김이 올라와요.':'온도를 0 °C 아래로 내려서 얼려 보고, 100 °C까지 올려서 끓여 보세요. 저울로 무게도 재 봐요.';
@@ -1481,7 +1482,7 @@ function wTemp(v){
   else sfx('tick');
   const b=$('beak');if(b){b.querySelector('svg').outerHTML=beakerSVG(w.T,false)}
   $('wmsg').textContent=st==='ice'?'꽁꽁 얼었어요! 얼음 윗면이 몇 mL 눈금까지 올라왔는지 보세요.':st==='boil'?'100 °C! 물속에서 기포가 생기고 김이 올라와요.':'온도를 0 °C 아래로 내려서 얼려 보고, 100 °C까지 올려서 끓여 보세요. 저울로 무게도 재 봐요.';
-  $('wst').textContent={ice:'고체: 얼음',water:'액체: 물',boil:'액체가 기체(수증기)로: 끓음'}[st];
+  $('wst').textContent={ice:'고체: 얼음',water:'액체: 물',boil:'끓음: 물 → 수증기'}[st];
   drawTabsFor('wtabs','w',w.tab,{book:`${wDone()}/8`,quiz:`${wSolved()}/4`});
  } else {const b=$('beak');if(b)b.querySelector('svg').outerHTML=beakerSVG(w.T,false)}
  $('wTv').textContent=v+' °C';$('wnote').textContent='온도 막대를 왼쪽으로 밀면 얼고, 오른쪽으로 밀면 끓어요.';
