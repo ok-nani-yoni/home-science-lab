@@ -2,15 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121723 · icon: science-flat-bold-1 -->
-<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화 네 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 쇠못 녹 실험에서는 조건을 바꿔 7일 동안 녹스는 모습을 애니메이션으로 관찰하고 원인을 배웁니다. 여러 가지 기체 실험에서는 산소와 이산화탄소를 만들어 향불, 석회수, 계단 촛불로 성질을 시험합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121723">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121723">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121723">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121723">
-<link rel="manifest" href="manifest.webmanifest?v=2026121723">
+<!-- build 2026121800 · 7 experiments added: light, density, circuit -->
+<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121800">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121800">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121800">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121800">
+<link rel="manifest" href="manifest.webmanifest?v=2026121800">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#0b1636);
 --wall:light-dark(#1f4fd1,#132a6b);
 --panel:light-dark(#f1f4ff,#152452);
@@ -44,21 +44,21 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 
 #home{position:relative;min-height:100%;overflow:hidden;background:#1f4fd1;color:#fff;display:flex;flex-direction:column}
 #room{position:absolute;inset:0;width:100%;height:100%}
-.hometop{position:relative;padding-top:clamp(24px,5vh,56px);width:100%}
+.hometop{position:relative;padding-top:calc(clamp(24px,5vh,56px) + env(safe-area-inset-top,0px));width:100%}
 .hometop p{color:#e3eaff;font-size:17px}
 .stations{position:relative;margin-top:auto;padding-bottom:clamp(24px,7vh,64px);width:100%}
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end}
-.stn{border:0;background:#fff;color:#141a2e;border-radius:20px 20px 8px 8px;padding:14px 10px 12px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;transition:transform .15s}
+.stn{border:0;background:#fff;color:#141a2e;border-radius:20px 20px 8px 8px;padding:11px 8px 10px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;transition:transform .15s}
 .stn:hover:not(:disabled){transform:translateY(-6px)}
-.stn svg{width:min(100%,110px);height:auto}
-.stn b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(17px,2.4vw,22px);line-height:1.15}
-.stn small{font-size:13px;color:#4a5375}
-.stn .tag{background:var(--rust);color:#fff;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.stn svg{width:min(100%,94px);height:auto}
+.stn b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(15px,1.9vw,20px);line-height:1.15;min-height:2.4em;display:flex;align-items:center;justify-content:center;word-break:keep-all}
+.stn small{font-size:12px;color:#4a5375;line-height:1.35}
+.stn .tag{background:var(--rust);color:#fff;border-radius:99px;padding:2px 11px;font-size:13px;font-weight:700}
 .stn:disabled{background:rgba(255,255,255,.75);cursor:default}
 .stn:disabled .tag{background:#9aa6c8}
 
 .bar{background:var(--wall);color:#fff;position:sticky;top:0;z-index:5}
-.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:8px}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:8px}
 .back{border:0;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px;flex:none}
 .bar h1{font-size:clamp(22px,3vw,28px);flex:1}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -69,7 +69,6 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 
 .scene{border-radius:22px;overflow:hidden;background:linear-gradient(#2a5be0,#1f4fd1 62%);color:#fff;padding:14px clamp(10px,2vw,22px) 0}
 :root[data-theme=dark] .scene{background:linear-gradient(#18337f,#132a6b 62%)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{background:linear-gradient(#18337f,#132a6b 62%)}}
 .guide{display:flex;gap:12px;align-items:center;background:#fff;color:#141a2e;border-radius:16px;padding:10px 14px;margin-bottom:14px}
 .guide svg{flex:none;width:44px;height:44px}
 .guide p{margin:0;font-size:15.5px}
@@ -174,8 +173,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .homechars svg{height:clamp(100px,18vh,160px);width:auto}
 .homechars .sm{height:clamp(56px,10vh,92px)}
 @media(max-width:1150px){.poster{display:none}}
-@media(max-width:620px){.poster{display:none}.hometop{flex-wrap:wrap;padding-top:68px}.homechars{margin-left:auto;margin-right:auto}.homechars svg{height:110px}.homechars .sm{height:70px}}
-.topright{position:absolute;top:14px;right:max(4vw,16px);z-index:2;display:flex;align-items:center;gap:8px}
+@media(max-width:620px){.poster{display:none}.hometop{flex-wrap:wrap;padding-top:calc(68px + env(safe-area-inset-top,0px))}.homechars{margin-left:auto;margin-right:auto}.homechars svg{height:110px}.homechars .sm{height:70px}}
+.topright{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(4vw,16px);z-index:2;display:flex;align-items:center;gap:8px}
 .eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--wall);color:#fff;border-radius:22px;padding:20px;margin-bottom:20px}
 .eq figure{margin:0;text-align:center;font-family:Jua,sans-serif;font-size:17px}
 .eq figure svg{height:90px;width:auto;display:block;margin:0 auto 4px}
@@ -320,7 +319,45 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 @keyframes bb{to{transform:translateY(-86px);opacity:.1}}.bb{animation:bb 1.2s linear infinite}
 @keyframes stm{from{transform:translateY(0);opacity:.8}to{transform:translateY(-26px);opacity:0}}.stm{animation:stm 2s linear infinite}
 .wbk .bc2{flex-direction:column;align-items:flex-start;gap:4px}.wbk .bc2 span{text-align:left;color:var(--rust)}.wbk .bc2.no span{color:var(--soft)}
-.st{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.st{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+@media(max-width:1100px){.st{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.stn .lv{font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;color:#fff;background:#2f9e63;line-height:1.5;white-space:nowrap}
+.stn .lv2{background:#e08a1e}
+.stn .lv3{background:#c2523a}
+/* 새 실험: 빛과 색 */
+.lset{display:grid;gap:8px;margin-top:4px}
+.lrow{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.3em;gap:8px;align-items:center}
+.lrow b{font-family:Jua,sans-serif;font-weight:400;font-size:17px;color:var(--c,#ffd34d)}
+.lrow i{font-style:normal;font-size:14px;color:#ffd34d;text-align:right;font-variant-numeric:tabular-nums}
+.lrow input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+.lrow input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#101a38,var(--c,#ffd34d))}
+.lrow input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#101a38,var(--c,#ffd34d))}
+.lrow input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-7px;border-radius:50%;background:#fff;border:4px solid var(--c,#ffd34d)}
+.lrow input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--c,#ffd34d)}
+.lres{display:flex;align-items:center;gap:10px;background:#fff;color:#141a2e;border-radius:12px;padding:8px 12px;margin-top:10px}
+.lres i{width:46px;height:28px;border-radius:8px;border:2px solid #d5dcf2;flex:none;background:#0a1020}
+.lres span{font-size:14.5px}
+.lres b{font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.mixcv{width:100%;height:auto;display:block;border-radius:16px;background:#0a1020}
+#liPrBox svg,#djar svg{width:100%;height:auto;display:block;max-height:330px;margin:0 auto}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.lk2{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 6px;display:grid;gap:3px;justify-items:center;text-align:center}
+.lk2 i{width:60px;height:34px;border-radius:8px;border:2px solid var(--line)}
+.lk2 b{font-family:Jua,sans-serif;font-weight:400;font-size:15px;line-height:1.2}
+.lk2 span{font-size:13px;color:var(--soft)}
+.lk2.no{opacity:.62;border-style:dashed}
+/* 새 실험: 밀도 탑 */
+.lqpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lqpick button{border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:68px;font-family:Jua,sans-serif;font-size:15px}
+.lqpick button.on{border-color:#ffd34d;background:rgba(255,255,255,.18)}
+.lqpick button:disabled{opacity:.4;cursor:default}
+.lqpick svg{width:30px;height:30px}
+.objs.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dgrid span{font-size:12.5px}
+.objs em.f{background:#5bd1b5;color:#0b3c33}
+.objs em.s{background:#dfe4ea;color:#4a5375}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -648,6 +685,181 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 </div>
 </section>
 
+<section id="light" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>빛과 색 실험</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="litabs"></div>
+</div>
+
+<div class="wrap pane" id="li-lab">
+<div class="scene">
+<div class="guide"><span id="lgav"></span><p id="lmsg"></p></div>
+<div class="seg" id="lseg"></div>
+<div id="lact" style="padding-bottom:16px"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 손전등 빛을 눈에 직접 비추지 않아요. 프리즘과 유리컵은 깨지기 쉬우니 어른과 함께 다뤄요.</p>
+</div>
+
+<div class="wrap pane" id="li-book" hidden>
+<div class="book">
+<h2>빛 관찰 기록장</h2>
+<p>빛을 겹쳐 보면 어떤 색이 만들어지는지 여기에 쌓여요. 겹친 색을 모두 모아 보세요.</p>
+<div id="lbook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="li-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 빛을 직접 겹쳐 보면 질문이 열려요.</p>
+<div class="qs" id="lqs"></div>
+<div class="final" id="lfinal"></div>
+</div>
+
+<div class="wrap pane" id="li-more" hidden>
+<div class="eq" id="leq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 빛과 색</h2>
+<ul>
+<li>햇빛은 눈에 하얗게 보이지만, 사실 빨강·초록·파랑을 비롯한 여러 색이 섞인 빛이에요.</li>
+<li>비가 그친 뒤 물방울이 작은 프리즘처럼 햇빛을 색깔별로 나눠서 무지개가 보여요.</li>
+<li>텔레비전과 휴대폰 화면은 빨강·초록·파랑이 아주 작은 점으로 빛나고, 그 밝기를 바꿔 모든 색을 만들어요.</li>
+<li>빨간 사과가 빨갛게 보이는 건 사과가 빨간 빛은 튕겨 내고 다른 색 빛은 빨아들이기 때문이에요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>물을 가득 담은 유리컵에 손전등을 비스듬히 비추고, 컵 아래 흰 종이를 받쳐 보세요. 종이에 무지개가 생겨요.</li>
+<li>CD나 DVD 뒷면에 햇빛을 비추면 무지개가 보여요. 촘촘한 홈이 빛을 색깔별로 갈라 주거든요.</li>
+<li>빨강·초록·파랑 셀로판지를 겹쳐 보세요. 빛을 겹치는 것과 물감을 섞는 것은 결과가 달라요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">손전등을 눈에 비추지 않아요. 유리컵이 넘어지지 않게 조심해요.</p>
+</div>
+</div>
+<p class="note">게임 속 색은 실제 빛의 합성을 단순하게 나타낸 모형이에요. 화면 색은 기기마다 조금씩 다르게 보일 수 있어요.</p>
+</div>
+</section>
+
+<section id="density" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>밀도 탑 쌓기</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="dttabs"></div>
+</div>
+
+<div class="wrap pane" id="dt-lab">
+<div class="scene">
+<div class="guide"><span id="dgav"></span><p id="dmsg"></p></div>
+<div class="glab">
+<div class="gbox"><h3>층층 탑</h3><div id="djar"></div><div class="gnote" id="djarNote"></div></div>
+<div class="gbox"><h3>액체 붓기</h3><div class="lqpick" id="dliq"></div>
+<h3 style="margin-top:14px">물체 떨어뜨리기</h3><div class="objs dgrid" id="dobj"></div>
+<button class="btn alt" id="dclear">비우고 다시 하기</button></div>
+</div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 꿀과 식용유는 실험을 마치면 버리고 먹지 않아요. 유리컵이 넘어지지 않게 조심해요.</p>
+</div>
+
+<div class="wrap pane" id="dt-book" hidden>
+<div class="book">
+<h2>밀도 관찰 기록장</h2>
+<p>부은 액체의 순서와 물체가 멈춘 자리가 여기에 정리돼요.</p>
+<div id="dbook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="dt-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 액체와 물체를 시험하면 질문이 열려요.</p>
+<div class="qs" id="dqs"></div>
+<div class="final" id="dfinal"></div>
+</div>
+
+<div class="wrap pane" id="dt-more" hidden>
+<div class="eq" id="deq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 밀도</h2>
+<ul>
+<li>국에 뜬 기름 방울이 위에 모이는 건 기름의 밀도가 물보다 작기 때문이에요.</li>
+<li>얼음이 물에 뜨는 것도 얼음의 밀도가 물보다 작아서예요. 그래서 겨울에도 연못 아래쪽은 물이라 물고기가 살 수 있어요.</li>
+<li>쇠로 만든 큰 배가 뜨는 건 배 속이 비어 있어서 배 전체의 밀도가 물보다 작아졌기 때문이에요.</li>
+<li>바닷물에서 몸이 더 잘 뜨는 건 소금이 녹아 물의 밀도가 커졌기 때문이에요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>유리컵에 꿀, 물, 식용유를 차례로 천천히 부어 층을 만들어요.</li>
+<li>포도, 병뚜껑, 나무젓가락을 하나씩 넣어 어디에 멈추는지 봐요.</li>
+<li>물에 소금을 많이 녹인 뒤 달걀을 넣으면 달걀이 둥둥 떠요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">실험한 액체는 섞여서 못 먹게 되니 꼭 버려요. 컵이 넘어지지 않게 조심해요.</p>
+</div>
+</div>
+<p class="note">게임 속 밀도는 이해하기 쉽게 단순한 숫자로 정했어요. 실제 값은 온도와 액체의 종류에 따라 조금씩 달라요.</p>
+</div>
+</section>
+
+<section id="circuit" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>전구 켜기 회로</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="cittabs"></div>
+</div>
+
+<div class="wrap pane" id="ci-lab">
+<div class="scene">
+<div class="guide"><span id="cgav"></span><p id="cmsg"></p></div>
+<div class="seg" id="cseg"></div>
+<div id="cact" style="padding-bottom:16px"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 게임 속 회로는 안전한 모형이에요. 진짜 콘센트와 전선은 절대 만지지 말고, 건전지 실험도 꼭 어른과 함께 해요.</p>
+</div>
+
+<div class="wrap pane" id="ci-book" hidden>
+<div class="book">
+<h2>전기 관찰 기록장</h2>
+<p>직렬과 병렬에서 스위치를 켜고 끈 결과가 여기에 쌓여요.</p>
+<div id="cbook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="ci-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 회로를 직접 만들어 보면 질문이 열려요.</p>
+<div class="qs" id="cqs"></div>
+<div class="final" id="cfinal"></div>
+</div>
+
+<div class="wrap pane" id="ci-more" hidden>
+<div class="eq" id="ceq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 전기 회로</h2>
+<ul>
+<li>집 안의 전등과 콘센트는 대부분 병렬로 이어져 있어요. 그래서 한 방의 불을 꺼도 다른 방 불은 그대로 켜져요.</li>
+<li>크리스마스 트리 전구는 직렬로 이어진 것이 많아서 하나가 끊기면 줄 전체가 꺼져요.</li>
+<li>전지에는 ＋극과 －극이 있고, 전기가 한쪽에서 나와 다른 쪽으로 돌아와야 불이 켜져요.</li>
+<li>스위치는 전기가 지나가는 길을 이었다 끊었다 하는 문이에요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>손전등을 열어 전지가 어느 방향으로 들어 있는지 보고, 전지를 거꾸로 넣으면 어떻게 되는지 어른과 함께 확인해요.</li>
+<li>건전지 두 개를 직렬로 이으면 전구가 더 밝아져요. 전구가 뜨거워질 수 있으니 만지지 않아요.</li>
+<li>집 안의 전등 스위치를 하나 끄고 다른 방 불이 그대로인지 살펴보세요. 병렬로 이어져 있다는 걸 알 수 있어요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">콘센트에 무엇을 꽂거나 전선을 만지는 실험은 절대 하지 않아요. 220V 전기는 목숨이 위험해요.</p>
+</div>
+</div>
+<p class="note">게임 속 밝기는 이해하기 쉽게 단순하게 나타낸 모형이에요. 실제 전구의 밝기는 전지의 힘과 전구에 따라 달라요.</p>
+</div>
+</section>
+
 <script>
 {
 const C=[
@@ -677,7 +889,10 @@ const TABS=[['lab','실험대'],['book','기록장'],['quiz','결론 찾기'],['
 let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['','','',''],run:false,
  g:{tab:'lab',gas:'co2',pw:2,lq:2,made:{o2:0,co2:0},obs:{},qa:{},fin:['','',''],test:null},
  m:{tab:'lab',act:'find',sel:null,pred:null,res:{},preds:{},L:'N',R:'N',pairs:{},cmp:{},cpole:null,qa:{},fin:['','',''],lastPair:null},
- w:{tab:'lab',act:'temp',T:20,weigh:false,cup:'cold',obs:{},qa:{},fin:['','','']}};
+ w:{tab:'lab',act:'temp',T:20,weigh:false,cup:'cold',obs:{},qa:{},fin:['','','']},
+ li:{tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},
+ de:{tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},
+ ci:{tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']}};
 const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 let T=0,busy=false;
@@ -693,7 +908,7 @@ const finOk=()=>{const a=S.fin;return a[0]!==a[1]&&['물','공기'].includes(a[0
 
 /* ---- sound ---- */
 let AC=null;
-const ac=()=>{if(S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC};
+const ac=()=>{if(S.mute)return null;try{if(window.__sciSndOff&&window.__sciSndOff())return null}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC};
 function tone(f,d,type,v,t0,f2){
  const a=ac();if(!a)return;
  const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();
@@ -829,11 +1044,17 @@ function drawHome(){
  const magIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><g transform="translate(18 6) scale(.84)"><path d="M18 8 v42 a32 32 0 0 0 64 0 v-42 h-20 v42 a12 12 0 0 1 -24 0 v-42z" fill="#e63946"/><path d="M62 8 v20 h20 v-20z" fill="#3a6ff7"/><rect x="18" y="8" width="20" height="10" fill="#cfd6e4"/><rect x="62" y="8" width="20" height="10" fill="#cfd6e4"/></g><path d="M40 112 V96 a6 6 0 0 1 12 0 V110 a4 4 0 0 1 -8 0 V98" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/><path d="M70 114 V98 a6 6 0 0 1 12 0 V112 a4 4 0 0 1 -8 0 V100" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/></svg>`;
  const waterIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M30 40 v70 q0 8 8 8 h44 q8 0 8-8 v-70" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><rect x="33" y="74" width="54" height="41" rx="5" fill="#7cc8f0"/><rect x="40" y="62" width="20" height="18" rx="3" fill="#fff" stroke="#bfe0f5" stroke-width="2" transform="rotate(-10 50 71)"/><g stroke="#9aa6c8" stroke-width="4" fill="none" stroke-linecap="round"><path d="M48 32 q-6 -8 0 -16 q6 -8 0 -14"/><path d="M68 32 q-6 -8 0 -16 q6 -8 0 -14"/></g></svg>`;
  const lockIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".1"/><path d="M48 14 h24 v30 l26 62 a8 8 0 0 1 -8 12 h-60 a8 8 0 0 1 -8-12 l26-62z" fill="#e3e8f6" stroke="#9aa6c8" stroke-width="4"/><text x="60" y="98" text-anchor="middle" font-family="Jua,sans-serif" font-size="40" fill="#9aa6c8">?</text></svg>`;
+ const lightIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M62 22 L98 94 H26 Z" fill="#dff1ff" stroke="#1f4fd1" stroke-width="4" opacity=".95"/><path d="M40 66 q22 -20 46 -4" stroke="#ff4d4d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M45 78 q20 -16 40 -4" stroke="#ffd34d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 90 q16 -11 32 -4" stroke="#4d8bff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="22" cy="52" r="9" fill="#ffd34d"/><path d="M22 66 v10" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/></svg>`;
+ const densityIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M32 18 h56 v88 a8 8 0 0 1 -8 8 h-40 a8 8 0 0 1 -8-8z" fill="#eef4ff" stroke="#1f4fd1" stroke-width="4"/><rect x="36" y="76" width="48" height="32" fill="#e0a52a"/><rect x="36" y="58" width="48" height="18" fill="#7cc8f0"/><rect x="36" y="48" width="48" height="10" fill="#f7e58a"/><circle cx="52" cy="84" r="6" fill="#e63946"/><rect x="64" y="82" width="12" height="10" rx="2" fill="#ffffff"/><rect x="46" y="9" width="28" height="9" rx="3" fill="#9aa6c8"/></svg>`;
+ const circuitIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M26 104 H94 M26 104 V66 M94 104 V66" stroke="#1f4fd1" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="50" r="26" fill="#fff6c2" stroke="#ffd34d" stroke-width="4"/><path d="M50 60 q5 -18 10 0 q5 -18 10 0" fill="none" stroke="#ff8a00" stroke-width="3.5" stroke-linecap="round"/><rect x="50" y="74" width="20" height="9" rx="3" fill="#9aa6c8"/><rect x="72" y="96" width="30" height="16" rx="4" fill="#4dd97a" stroke="#1f4fd1" stroke-width="2"/><text x="87" y="109" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#0b3c33">＋</text></svg>`;
  $('st').innerHTML=
-  `<button class="stn" data-go="rust">${rustIcon}<b>쇠못 녹 실험</b><small>기록 ${done}/6 · 결론 ${nSolved()}/4</small><span class="tag">${done?'이어서 하기':'시작하기'}</span></button>`+
-  `<button class="stn" data-go="gas">${gasIcon}<b>여러 가지 기체</b><small>시험 ${gt}/5 · 결론 ${gSolved()}/4</small><span class="tag">${gt?'이어서 하기':'새 실험!'}</span></button>`+
-  `<button class="stn" data-go="water">${waterIcon}<b>물의 상태 변화</b><small>시험 ${wDone()}/8 · 결론 ${wSolved()}/4</small><span class="tag">${wDone()?'이어서 하기':'새 실험!'}</span></button>`+
-  `<button class="stn" data-go="mag">${magIcon}<b>자석의 이용</b><small>시험 ${mDone()}/16 · 결론 ${mSolved()}/4</small><span class="tag">${mDone()?'이어서 하기':'새 실험!'}</span></button>`;
+  `<button class="stn" data-go="rust">${rustIcon}<span class="lv lv2">보통 · 3~4학년</span><b>쇠못 녹 실험</b><small>기록 ${done}/6 · 결론 ${nSolved()}/4</small><span class="tag">${done?'이어서 하기':'시작하기'}</span></button>`+
+  `<button class="stn" data-go="gas">${gasIcon}<span class="lv lv3">어려움 · 3~4학년</span><b>여러 가지 기체</b><small>시험 ${gt}/5 · 결론 ${gSolved()}/4</small><span class="tag">${gt?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="water">${waterIcon}<span class="lv">쉬움 · 1~2학년</span><b>물의 상태 변화</b><small>시험 ${wDone()}/8 · 결론 ${wSolved()}/4</small><span class="tag">${wDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="mag">${magIcon}<span class="lv">쉬움 · 1~2학년</span><b>자석의 이용</b><small>시험 ${mDone()}/16 · 결론 ${mSolved()}/4</small><span class="tag">${mDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="light">${lightIcon}<span class="lv lv2">보통 · 3~4학년</span><b>빛과 색</b><small>기록 ${liDone()}/8 · 결론 ${liSolved()}/4</small><span class="tag">${liDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="density">${densityIcon}<span class="lv">쉬움 · 1~2학년</span><b>밀도 탑 쌓기</b><small>기록 ${dDone()}/9 · 결론 ${dSolved()}/4</small><span class="tag">${dDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="circuit">${circuitIcon}<span class="lv lv2">보통 · 3~4학년</span><b>전구 켜기</b><small>기록 ${ciDone()}/5 · 결론 ${ciSolved()}/4</small><span class="tag">${ciDone()?'이어서 하기':'새 실험!'}</span></button>`;
 }
 
 /* ---------- rust lab ---------- */
@@ -1501,14 +1722,456 @@ function wTemp(v){
  $('wTv').textContent=v+' °C';$('wnote').textContent='온도 막대를 왼쪽으로 밀면 얼고, 오른쪽으로 밀면 끓어요.';
 }
 
+/* ================= 빛과 색 ================= */
+const LACTS=[['mix','빛 합치기'],['prism','프리즘 무지개']];
+const LCOL=[['R','빨강','#ff4d4d'],['G','초록','#4dd97a'],['B','파랑','#4d8bff']];
+const LIW=['빨강','초록','파랑','노랑','하얀색','검정'];
+const LBASE={R:'빨간색',G:'초록색',B:'파란색',RG:'노란색',RB:'분홍(자홍)색',GB:'하늘(청록)색',RGB:'하얀색'};
+const LQ=[
+ {need:['l-RG'],q:'빨간 빛과 초록 빛을 겹치면 무슨 색이 될까요?',o:['노란색','보라색','하얀색'],a:0,why:'빨간 빛과 초록 빛을 겹쳤더니 노란색이 되었어요. 물감을 섞을 때와 달리 빛은 섞을수록 밝아져요.'},
+ {need:['l-RB'],q:'빨간 빛과 파란 빛을 겹치면 무슨 색이 될까요?',o:['분홍(자홍)색','초록색','노란색'],a:0,why:'빨강과 파랑을 겹치면 분홍(자홍)색이 되었어요. 초록 빛이 없으니 노란색도 초록색도 되지 않아요.'},
+ {need:['l-RGB'],q:'빨강·초록·파랑 빛을 모두 겹치면 어떻게 될까요?',o:['검정색이 된다','하얀색이 된다','갈색이 된다'],a:1,why:'세 가지 빛을 모두 겹치면 하얀색이 되었어요. 햇빛도 이 세 가지 빛이 섞여 있어서 하얗게 보여요.'},
+ {need:['l-prism'],q:'프리즘에 햇빛을 비추면 왜 무지개가 생길까요?',o:['프리즘 속에 색이 들어 있어서','빛이 색깔마다 꺾이는 정도가 달라서','프리즘이 빛을 밝게 만들어서'],a:1,why:'하얀 햇빛 속의 여러 색이 프리즘을 지나며 색깔마다 조금씩 다른 각도로 꺾여서 색깔별로 갈라져 보여요.'}
+];
+const liSolved=()=>LQ.filter((q,i)=>(S.li.qa[i]||[]).includes(q.a)).length;
+const liFinOk=()=>{const a=S.li.fin;return ['빨강','초록','파랑'].every(x=>a.slice(0,3).includes(x))&&new Set(a.slice(0,3)).size===3&&a[3]==='하얀색'};
+const liDone=()=>Object.keys(S.li.obs).length;
+const LNAMES={'l-R':'빨강 빛만','l-G':'초록 빛만','l-B':'파랑 빛만','l-RG':'빨강+초록','l-RB':'빨강+파랑','l-GB':'초록+파랑','l-RGB':'세 가지 빛','l-prism':'프리즘'};
+const LCHIP={'l-R':'#ff4d4d','l-G':'#4dd97a','l-B':'#4d8bff','l-RG':'#ffe14d','l-RB':'#ff6fd8','l-GB':'#5fd8e6','l-RGB':'#ffffff'};
+
+function liName(R,G,B){
+ const v=[R,G,B],on=v.map(x=>x>=70),off=v.map(x=>x<=20);
+ const k=['R','G','B'].filter((c,i)=>on[i]).join('');
+ if(!k) return off.every(Boolean)?'빛이 없어요':'어둑한 빛';
+ if(!off.every((o,i)=>on[i]||o)) return '여러 색이 섞인 빛';
+ return LBASE[k]||'여러 색이 섞인 빛';
+}
+function liCheck(){
+ const l=S.li,v=[l.R,l.G,l.B],on=v.map(x=>x>=70),off=v.map(x=>x<=20);
+ const k=['R','G','B'].filter((c,i)=>on[i]).join('');
+ if(!k||!off.every((o,i)=>on[i]||o)) return;
+ const key='l-'+k;
+ if(!l.obs[key]){l.obs[key]=1;sfx('right')}
+}
+function liDrawMix(){
+ const cv=$('liMixC');if(!cv||!cv.getContext)return;
+ const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=S.li;
+ ctx.globalCompositeOperation='source-over';
+ ctx.fillStyle='#0a1020';ctx.fillRect(0,0,W,H);
+ const cxs={R:W*.36,G:W*.64,B:W*.5},cys={R:H*.38,G:H*.38,B:H*.66},r=W*.19;
+ ctx.globalCompositeOperation='lighter';
+ [['R','255,45,45'],['G','45,212,79'],['B','45,107,255']].forEach(function(p){
+  const k=p[0],c=p[1],v=Math.max(0,Math.min(1,L[k]/100));
+  if(v<=0.01)return;
+  const g=ctx.createRadialGradient(cxs[k],cys[k],r*.1,cxs[k],cys[k],r);
+  g.addColorStop(0,'rgba('+c+','+v.toFixed(2)+')');
+  g.addColorStop(.7,'rgba('+c+','+(v*.92).toFixed(2)+')');
+  g.addColorStop(1,'rgba('+c+',0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cxs[k],cys[k],r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalCompositeOperation='source-over';
+ ctx.font='700 27px Jua, sans-serif';ctx.textAlign='center';
+ ctx.fillStyle='rgba(255,255,255,.82)';
+ ctx.fillText('빨강 '+L.R+'%',cxs.R,H*.1);
+ ctx.fillText('초록 '+L.G+'%',cxs.G,H*.1);
+ ctx.fillText('파랑 '+L.B+'%',cxs.B,H*.955);
+}
+function liPrismSVG(ang){
+ const ok=ang>=32&&ang<=68;
+ const cols=['#ff3b3b','#ff9a2e','#ffe14d','#4dd97a','#43b7ff','#5a5cff','#b45cff'];
+ let s=`<svg viewBox="0 0 320 254" role="img" aria-label="프리즘을 지나는 빛">`;
+ s+=`<rect x="4" y="4" width="312" height="246" rx="16" fill="#0a1020"/>`;
+ s+=`<g transform="translate(16 120)"><rect width="44" height="26" rx="6" fill="#cfd6e4"/><rect x="36" y="3" width="11" height="20" rx="3" fill="#ffd34d"/></g>`;
+ s+=`<rect x="120" y="128" width="70" height="10" rx="5" fill="#fff" opacity=".22"/>`;
+ s+=`<path d="M60 133 L152 133" stroke="#ffffff" stroke-width="8" opacity=".9" stroke-linecap="round"/>`;
+ s+=`<rect x="284" y="30" width="16" height="196" rx="4" fill="#f4f7ff"/>`;
+ if(ok){
+  cols.forEach((c,i)=>{
+   const y=52+i*27;
+   s+=`<path d="M186 150 L284 ${y}" stroke="${c}" stroke-width="5" opacity=".9"/>`;
+   s+=`<rect x="284" y="${y-11}" width="16" height="22" fill="${c}"/>`;
+  });
+  s+=`<circle cx="152" cy="133" r="7" fill="#fff" opacity=".9"/>`;
+ }else{
+  s+=`<path d="M152 133 L284 146" stroke="#ffffff" stroke-width="6" opacity=".55"/>`;
+  s+=`<circle cx="284" cy="146" r="7" fill="#fff" opacity=".7"/>`;
+ }
+ s+=`<path d="M158 62 L216 170 L100 170 Z" fill="#cfe9ff" opacity=".32" stroke="#dff4ff" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<text x="160" y="196" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="${ok?'#ffd34d':'#9aa6c8'}">${ok?'무지개가 생겼어요!':'빛이 그대로 지나가요'}</text>`;
+ s+=`<text x="160" y="232" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#dfe7ff">각도 ${ang}°</text>`;
+ return s+`</svg>`;
+}
+function liRefresh(){
+ const l=S.li;
+ if($('liMixC')) liDrawMix();
+ if($('liSw')) $('liSw').style.background=`rgb(${Math.round(l.R*2.55)},${Math.round(l.G*2.55)},${Math.round(l.B*2.55)})`;
+ if($('liNm')) $('liNm').textContent=liName(l.R,l.G,l.B);
+ LCOL.forEach(([k])=>{const e=$('liV-'+k);if(e)e.textContent=l[k]+'%'});
+ if($('liPrBox')) $('liPrBox').innerHTML=liPrismSVG(l.prism);
+ if($('liPaV')) $('liPaV').textContent=l.prism+'°';
+ if($('liPrNote')) $('liPrNote').textContent=l.obs['l-prism']?'프리즘이 햇빛을 일곱 가지 색으로 나눴어요.':'각도 막대를 움직여 무지개가 생기는 각도를 찾아보세요.';
+}
+function drawLightLab(){
+ const l=S.li;
+ $('lseg').innerHTML=LACTS.map(([k,t])=>`<button data-lact="${k}" class="${l.act===k?'on':''}">${t}</button>`).join('');
+ let h='',msg='';
+ if(l.act==='mix'){
+  h=`<div class="glab">
+  <div class="gbox"><h3>빛 켜기</h3>
+  <div class="lset">${LCOL.map(([k,n,c])=>`<div class="lrow" style="--c:${c}"><b>${n}</b><input type="range" min="0" max="100" step="5" value="${l[k]}" data-lr="${k}" aria-label="${n} 빛 세기"><i id="liV-${k}">${l[k]}%</i></div>`).join('')}</div>
+  <div class="lres"><i id="liSw" style="background:rgb(${Math.round(l.R*2.55)},${Math.round(l.G*2.55)},${Math.round(l.B*2.55)})"></i><span>지금 이 빛은 <b id="liNm">${liName(l.R,l.G,l.B)}</b></span></div>
+  <div class="gnote">세 가지 빛을 켜고 겹쳐 보세요. 저절로 기록장에 쌓여요.</div>
+  </div>
+  <div class="gbox"><h3>겹친 빛</h3><canvas id="liMixC" class="mixcv" width="640" height="520" role="img" aria-label="세 가지 빛을 겹친 모습"></canvas></div>
+  </div>`;
+  msg='빨강·초록·파랑 빛의 세기를 막대로 조절해요. 두 가지를 겹치면 무슨 색이 될까요?';
+ }else{
+  h=`<div class="gbox" style="max-width:540px;margin:0 auto"><h3>프리즘에 빛 비추기</h3><div id="liPrBox">${liPrismSVG(l.prism)}</div>
+  <div class="lrow" style="--c:#ffd34d"><b>각도</b><input type="range" min="0" max="90" step="2" value="${l.prism}" data-lpa="1" aria-label="프리즘에 들어가는 빛의 각도"><i id="liPaV">${l.prism}°</i></div>
+  <div class="gnote" id="liPrNote">${l.obs['l-prism']?'프리즘이 햇빛을 일곱 가지 색으로 나눴어요.':'각도 막대를 움직여 무지개가 생기는 각도를 찾아보세요.'}</div></div>`;
+  msg=l.obs['l-prism']?'무지개가 생겼어요! 하얀 빛 속에 여러 색이 숨어 있었어요.':'프리즘은 빛을 색깔별로 나누는 유리 조각이에요. 각도를 맞춰 보세요.';
+ }
+ $('lact').innerHTML=h;
+ if(l.act==='mix') liDrawMix();
+ $('lmsg').textContent=msg;
+ setAv('lgav',aila(liDone()?'happy':'normal'));
+}
+function drawLightBook(){
+ const o=S.li.obs;
+ const cards=[['l-R','빨강 빛만'],['l-G','초록 빛만'],['l-B','파랑 빛만'],['l-RG','빨강+초록'],['l-RB','빨강+파랑'],['l-GB','초록+파랑'],['l-RGB','빨강+초록+파랑']];
+ $('lbook').innerHTML=`<h3 class="bh">빛을 겹치면 <small>${cards.filter(([k])=>o[k]).length}/7</small></h3>
+ <div class="lk">${cards.map(([k,n])=>`<div class="lk2 ${o[k]?'':'no'}"><i style="background:${o[k]?LCHIP[k]:'#0a1020'}"></i><b>${n}</b><span>${o[k]?'→ '+LBASE[k.slice(2)]:'아직 안 해 봄'}</span></div>`).join('')}</div>
+ <h3 class="bh">프리즘 무지개 <small>${o['l-prism']?1:0}/1</small></h3>
+ <div class="bk wbk"><div class="bc2 ${o['l-prism']?'':'no'}"><b>프리즘에 비친 햇빛</b><span>${o['l-prism']?'무지개 색 띠가 생겼어요':'아직 안 함'}</span></div></div>`;
+}
+function drawLight(){
+ const l=S.li;
+ drawTabsFor('litabs','li',l.tab,{book:`${liDone()}/8`,quiz:`${liSolved()}/4`});
+ drawLightLab();drawLightBook();
+ $('lqs').innerHTML=quizHTML(LQ,k=>!!l.obs[k],l.qa,k=>LNAMES[k]||k);
+ const n=liSolved(),f=$('lfinal');
+ if(n<LQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 빛과 색의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=LIW,a=l.fin,s=k=>sel('lf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>빛의 세 가지 색 ${s(0)}, ${s(1)}, ${s(2)}을 모두 합치면 ${s(3)}이 돼요.</p>`+
+   (liFinOk()?certHTML('빛 탐정 인증서','빛을 직접 겹쳐 보고, 프리즘의 각도를 맞춰 무지개를 만들어서 빛의 성질을 스스로 찾아냈기에 이 인증서를 드립니다.',lightChar().replace('<svg','<svg width="84" height="84"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(l.tab==='more') $('leq').innerHTML=`<h2>빛의 삼원색</h2>
+ <figure><svg viewBox="0 0 64 64" style="height:64px;width:64px" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ff4d4d"/></svg>빨간 빛</figure><span class="op">+</span>
+ <figure><svg viewBox="0 0 64 64" style="height:64px;width:64px" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#4dd97a"/></svg>초록 빛</figure><span class="op">+</span>
+ <figure><svg viewBox="0 0 64 64" style="height:64px;width:64px" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#4d8bff"/></svg>파랑 빛</figure><span class="op">=</span>
+ <figure><svg viewBox="0 0 64 64" style="height:64px;width:64px" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#ffffff"/></svg>하얀 빛</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">빛은 섞을수록 밝아져요. 물감은 섞을수록 어두워지는 것과 반대예요.</p>`;
+}
+const lightChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="무지개 반짝이"><path d="M50 8 L92 82 H8 Z" fill="#cfe9ff" stroke="#fff" stroke-width="3" opacity=".95"/><path d="M34 66 q16 -13 32 0" stroke="#ff4d4d" stroke-width="4" fill="none"/><path d="M38 74 q12 -9 24 0" stroke="#ffd34d" stroke-width="4" fill="none"/><path d="M42 81 q8 -6 16 0" stroke="#4d8bff" stroke-width="4" fill="none"/><circle cx="44" cy="45" r="3.4" fill="#141a2e"/><circle cx="58" cy="45" r="3.4" fill="#141a2e"/><path d="M46 53 q5 4 10 0" stroke="#141a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ================= 밀도 탑 ================= */
+const DLIQ=[
+ {id:'honey',n:'꿀',d:1.4,c:'#e0a52a'},
+ {id:'water',n:'물',d:1.0,c:'#7cc8f0'},
+ {id:'oil',n:'식용유',d:.9,c:'#f7e58a'}
+];
+const DOBJ=[
+ {id:'foam',n:'스티로폼',d:.06},
+ {id:'wood',n:'나무 블록',d:.6},
+ {id:'cap',n:'병뚜껑',d:.94},
+ {id:'ice',n:'얼음',d:.92},
+ {id:'egg',n:'삶은 달걀',d:1.03},
+ {id:'clip',n:'쇠 클립',d:7.8}
+];
+const DICON={
+ foam:`<rect x="5" y="7" width="20" height="17" rx="4" fill="#ffffff" stroke="#c9d2ea" stroke-width="2"/><circle cx="10" cy="12" r="1.8" fill="#dfe4ea"/><circle cx="20" cy="12" r="1.8" fill="#dfe4ea"/><circle cx="15" cy="19" r="1.8" fill="#dfe4ea"/>`,
+ wood:`<rect x="3" y="9" width="24" height="13" rx="2" fill="#c98b52" stroke="#8a5530" stroke-width="2"/><path d="M7 13 h16 M7 18 h16" stroke="#8a5530" stroke-width="1.3"/>`,
+ cap:`<circle cx="15" cy="15" r="10" fill="#e63946" stroke="#a32a33" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#ffffff" opacity=".7"/>`,
+ ice:`<rect x="5" y="6" width="20" height="18" rx="4" fill="#dff4ff" stroke="#9fd8f5" stroke-width="2"/><path d="M10 12 l6 5 l-4 7" stroke="#9fd8f5" stroke-width="1.6" fill="none"/>`,
+ egg:`<ellipse cx="15" cy="15" rx="10" ry="12" fill="#fff8ea" stroke="#e6d3b3" stroke-width="2"/><ellipse cx="15" cy="14" rx="4" ry="3" fill="#fff2cf"/>`,
+ clip:`<path d="M12 24 V9 a4 4 0 0 1 8 0 V21 a2.2 2.2 0 0 1 -4.4 0 V12" fill="none" stroke="#a5adb8" stroke-width="2.6" stroke-linecap="round"/>`
+};
+const dObjSVG=id=>`<svg viewBox="0 0 30 30" aria-hidden="true">${DICON[id]||''}</svg>`;
+const dObjShape=id=>`<g transform="translate(-15 -15)">${DICON[id]||''}</g>`;
+const dLiqIcon=id=>{const L=DLIQ.find(q=>q.id===id)||DLIQ[0];return `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 4 h14 l-2 7 v16 a4 4 0 0 1 -4 4 h-2 a4 4 0 0 1 -4-4 v-16z" fill="${L.c}" stroke="#ffffff" stroke-width="2" opacity=".95"/></svg>`};
+const dOf=id=>(DLIQ.find(q=>q.id===id)||{d:1}).d;
+const JAR={x:100,w:120,bottom:244,top:34,unit:72};
+let DP=null,DO=null;
+const DQ=[
+ {need:['liq-oil','liq-water'],q:'식용유가 물 위에 뜨는 까닭은 무엇일까요?',o:['식용유가 물보다 가벼워서(밀도가 작아서)','식용유가 따뜻해서','물이 기름을 밀어내서'],a:0,why:'식용유의 밀도는 약 0.9, 물은 1.0이에요. 밀도가 작은 액체가 위로 떠요.'},
+ {need:['liq-honey','liq-water'],q:'꿀이 맨 아래층으로 가는 까닭은 무엇일까요?',o:['꿀이 가장 진해서','꿀의 밀도가 가장 커서','꿀이 먼저 부어져서'],a:1,why:'꿀의 밀도는 약 1.4로 물이나 식용유보다 커요. 밀도가 가장 큰 액체가 맨 아래에 가라앉아요.'},
+ {need:['obj-cap','liq-oil'],q:'물에 뜨는 병뚜껑을 식용유에 넣으면 어떻게 될까요?',o:['식용유 위에 뜬다','식용유 아래로 가라앉는다','녹아 버린다'],a:1,why:'병뚜껑의 밀도(약 0.94)는 물보다 작지만 식용유(약 0.9)보다 커요. 그래서 식용유를 지나 물 위에서 멈춰요.'},
+ {need:['obj-egg','liq-honey'],q:'삶은 달걀이 물에서는 가라앉고 꿀에서는 뜨는 까닭은?',o:['꿀의 밀도가 달걀보다 커서','달걀이 꿀에서 가벼워져서','꿀이 달걀을 밀어 올려서'],a:0,why:'달걀의 밀도는 약 1.03이에요. 물(1.0)보다 커서 가라앉지만, 꿀(1.4)보다 작아서 꿀 위에 뜨는 거예요.'}
+];
+const dSolved=()=>DQ.filter((q,i)=>(S.de.qa[i]||[]).includes(q.a)).length;
+const dFinOk=()=>{const a=S.de.fin;return a[0]==='밀도'&&a[1]==='아래'&&a[2]==='작으면'&&a[3]==='크면'};
+const dDone=()=>S.de.liq.length+Object.keys(S.de.obj).length;
+const dName=k=>k.startsWith('liq-')?(DLIQ.find(q=>q.id===k.slice(4))||{n:k}).n:(DOBJ.find(q=>q.id===k.slice(4))||{n:k}).n;
+function dStack(prog){
+ const ids=S.de.liq.slice().sort((a,b)=>dOf(b)-dOf(a));
+ let y=JAR.bottom,out=[];
+ ids.forEach(id=>{
+  const L=DLIQ.find(q=>q.id===id)||DLIQ[1];
+  const f=(prog&&prog.id===id)?prog.t:1;
+  const h=JAR.unit*.96*f;
+  out.push({id,d:L.d,c:L.c,y0:y-h,y1:y,h});
+  y-=h;
+ });
+ return out;
+}
+function dRest(d,prog){
+ const st=dStack(prog);
+ for(let i=st.length-1;i>=0;i--){
+  if(st[i].d>d) return {y:st[i].y0-9,float:1,txt:(DLIQ.find(q=>q.id===st[i].id)||{n:'액체'}).n+' 위에 떠 있어요'};
+ }
+ return {y:JAR.bottom-10,float:0,txt:'바닥에 가라앉았어요'};
+}
+function dJarSVG(){
+ const st=dStack(DP);
+ let s=`<svg viewBox="0 0 320 266" role="img" aria-label="밀도 탑 유리컵">`;
+ s+=`<ellipse cx="160" cy="256" rx="84" ry="6" fill="#000" opacity=".18"/>`;
+ s+=`<defs><clipPath id="djarclip"><rect x="${JAR.x}" y="${JAR.top}" width="${JAR.w}" height="${JAR.bottom-JAR.top}" rx="14"/></clipPath></defs>`;
+ s+=`<g clip-path="url(#djarclip)">`;
+ s+=`<rect x="${JAR.x}" y="${JAR.top}" width="${JAR.w}" height="${JAR.bottom-JAR.top}" fill="#f2f7ff" opacity=".4"/>`;
+ st.forEach(l=>{
+  s+=`<rect x="${JAR.x}" y="${l.y0.toFixed(1)}" width="${JAR.w}" height="${Math.max(0,l.h).toFixed(1)}" fill="${l.c}" opacity=".92"/>`;
+  if(l.h>5) s+=`<rect x="${JAR.x}" y="${l.y0.toFixed(1)}" width="${JAR.w}" height="3" fill="#ffffff" opacity=".55"/>`;
+ });
+ DOBJ.forEach((o,i)=>{
+  if(!S.de.obj[o.id]) return;
+  const r=dRest(o.d);
+  const x=120+(i%3)*30;
+  s+=`<g transform="translate(${x} ${r.y.toFixed(1)})">${dObjShape(o.id)}</g>`;
+ });
+ if(DO){
+  const o=DOBJ.find(q=>q.id===DO.id),r=dRest(o.d),e=1-Math.pow(1-DO.t,3);
+  const y=(JAR.top-16)+(r.y-(JAR.top-16))*e;
+  const x=120+(DOBJ.indexOf(o)%3)*30;
+  s+=`<g transform="translate(${x} ${y.toFixed(1)})">${dObjShape(o.id)}</g>`;
+ }
+ s+=`</g>`;
+ if(DP){
+  const L=DLIQ.find(q=>q.id===DP.id)||DLIQ[1];
+  const topY=st.length?Math.min.apply(null,st.map(l=>l.y0)):JAR.bottom-20;
+  s+=`<g transform="translate(126 22) rotate(-28)"><rect x="-15" y="-6" width="30" height="34" rx="6" fill="${L.c}" stroke="#ffffff" stroke-width="2"/><rect x="-6" y="-16" width="12" height="11" rx="3" fill="${L.c}" stroke="#ffffff" stroke-width="2"/></g>`;
+  s+=`<path d="M150 44 L160 ${topY.toFixed(1)}" stroke="${L.c}" stroke-width="8" stroke-linecap="round" opacity=".9"/>`;
+ }
+ s+=`<rect x="${JAR.x}" y="${JAR.top}" width="${JAR.w}" height="${JAR.bottom-JAR.top}" rx="14" fill="url(#glass)" stroke="#ffffff" stroke-width="3"/>`;
+ s+=`<rect x="${JAR.x+7}" y="${JAR.top+10}" width="9" height="${JAR.bottom-JAR.top-24}" rx="4" fill="#ffffff" opacity=".45"/>`;
+ s+=`<text x="${JAR.x+JAR.w/2}" y="24" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#dfe7ff">${st.length?st.length+'가지 액체':'빈 컵'}</text>`;
+ return s+`</svg>`;
+}
+function drawDensityLab(){
+ const d=S.de;
+ $('dliq').innerHTML=DLIQ.map(L=>`<button data-liq="${L.id}" class="${d.liq.includes(L.id)?'on':''}" ${(d.liq.includes(L.id)||DP||DO)?'disabled':''}>${dLiqIcon(L.id)}<span>${L.n}</span></button>`).join('');
+ $('dobj').innerHTML=DOBJ.map(o=>{
+  const tested=!!d.obj[o.id],r=tested?dRest(o.d):null;
+  const badge=tested?`<em class="${r.float?'f':'s'}">${r.float?'뜸':'가라앉음'}</em>`:'';
+  return `<button data-dobj="${o.id}" ${(DP||DO)?'disabled':''}>${dObjSVG(o.id)}<span>${o.n}</span>${badge}</button>`;
+ }).join('');
+ $('djar').innerHTML=dJarSVG();
+ const n=d.liq.length,objs=Object.keys(d.obj).length;
+ let note;
+ if(!n) note='아직 컵이 비었어요.';
+ else note=dStack(null).map((l,i)=>`${i===0?'맨 아래':i===1?'가운데':'맨 위'} ${(DLIQ.find(q=>q.id===l.id)||{n:''}).n}`).join(' · ');
+ $('djarNote').textContent=note;
+ let msg;
+ if(!n) msg='액체를 하나씩 부어 보세요. 어떤 액체가 맨 아래로 갈까요?';
+ else if(objs===0) msg='층이 생겼어요! 이제 물체를 떨어뜨려 어디에 멈추는지 보세요.';
+ else if(objs<DOBJ.length) msg='물체마다 멈추는 자리가 달라요. 그 자리에서 물체와 액체의 밀도가 비슷해져요.';
+ else msg='여섯 가지 물체를 모두 넣었어요! 액체를 더 부으면 물체가 어떻게 될까요? 직접 해 봐요.';
+ $('dmsg').textContent=msg;
+ setAv('dgav',aila(objs===DOBJ.length?'happy':'normal'));
+}
+function drawDensityBook(){
+ const d=S.de,st=dStack(null);
+ const liq=d.liq.length?st.map((l,i)=>`<div class="bc2"><b>${(DLIQ.find(q=>q.id===l.id)||{n:''}).n}</b><span>${i===0?'맨 아래':i===1?'가운데':'맨 위'} · 밀도 ${l.d}</span></div>`).join(''):'<div class="bc2 no"><b>아직 부은 액체가 없어요</b><span>실험대에서 부어 보세요</span></div>';
+ const objs=DOBJ.map(o=>{
+  const tested=!!d.obj[o.id],r=dRest(o.d);
+  return `<div class="bc2 ${tested?'':'no'}"><b>${o.n}</b><span>${tested?r.txt:'아직 안 넣어 봄'}</span></div>`;
+ }).join('');
+ $('dbook').innerHTML=`<h3 class="bh">액체 층 <small>${d.liq.length}/3</small></h3><div class="bk wbk">${liq}</div>
+ <h3 class="bh">물체가 멈춘 곳 <small>${Object.keys(d.obj).length}/6</small></h3><div class="bk wbk">${objs}</div>`;
+}
+function drawDensity(){
+ const d=S.de;
+ drawTabsFor('dttabs','dt',d.tab,{book:`${dDone()}/9`,quiz:`${dSolved()}/4`});
+ drawDensityLab();drawDensityBook();
+ $('dqs').innerHTML=quizHTML(DQ,k=>k.startsWith('liq-')?d.liq.includes(k.slice(4)):!!d.obj[k.slice(4)],d.qa,dName);
+ const n=dSolved(),f=$('dfinal');
+ if(n<DQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 밀도의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['밀도','무게','색깔','아래','위','작으면','크면'],a=d.fin,s=k=>sel('df',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>액체는 ${s(0)}가 큰 것이 ${s(1)}로 가라앉아요. 물체는 액체보다 밀도가 ${s(2)} 뜨고, ${s(3)} 가라앉아요.</p>`+
+   (dFinOk()?certHTML('밀도 탐정 인증서','액체를 직접 부어 층을 만들고, 물체를 떨어뜨려 멈추는 자리를 관찰해서 밀도의 성질을 스스로 찾아냈기에 이 인증서를 드립니다.',densityChar().replace('<svg','<svg width="82" height="82"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(d.tab==='more') $('deq').innerHTML=`<h2>가벼운 액체는 위로</h2>
+ <figure><svg viewBox="0 0 90 110" style="height:96px;width:78px" aria-hidden="true"><rect x="18" y="16" width="54" height="82" rx="8" fill="#eef4ff" stroke="#ffffff" stroke-width="3"/><rect x="21" y="70" width="48" height="25" fill="#e0a52a"/><rect x="21" y="46" width="48" height="24" fill="#7cc8f0"/><rect x="21" y="32" width="48" height="14" fill="#f7e58a"/></svg>꿀·물·식용유 탑</figure><span class="op">=</span>
+ <figure><svg viewBox="0 0 60 60" style="height:56px;width:56px" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#e0a52a"/></svg>밀도가 큰 꿀</figure><span class="op">↓</span>
+ <figure><svg viewBox="0 0 60 60" style="height:56px;width:56px" aria-hidden="true"><circle cx="30" cy="30" r="16" fill="#f7e58a"/></svg>밀도가 작은 기름</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">밀도가 큰 액체는 아래로, 작은 액체는 위로 자리를 잡아요.</p>`;
+}
+const densityChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="층층이"><path d="M24 16 h52 v66 a8 8 0 0 1 -8 8 h-36 a8 8 0 0 1 -8-8z" fill="#eef4ff" stroke="#ffffff" stroke-width="3"/><rect x="27" y="60" width="46" height="30" fill="#e0a52a"/><rect x="27" y="46" width="46" height="14" fill="#7cc8f0"/><rect x="27" y="36" width="46" height="10" fill="#f7e58a"/><circle cx="42" cy="26" r="3.2" fill="#141a2e"/><circle cx="58" cy="26" r="3.2" fill="#141a2e"/><path d="M44 33 q6 4 12 0" stroke="#141a2e" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="43" y="8" width="14" height="8" rx="2" fill="#9aa6c8"/></svg>`;
+
+/* ================= 전구 회로 ================= */
+const CMODE=[['series','직렬'],['parallel','병렬']];
+const CQ=[
+ {need:['c-ser-on'],q:'직렬로 이은 전구 두 개는 왜 어두울까요?',o:['전지가 약해서','전기가 한 길로 지나가며 두 전구가 나눠 쓰기 때문','전구가 작아서'],a:1,why:'직렬에서는 전기가 한 길로만 지나가요. 두 전구가 전기의 힘을 나눠 쓰기 때문에 하나씩 쓸 때보다 어두워요.'},
+ {need:['c-ser-off'],q:'직렬 회로에서 스위치 하나를 끄면 어떻게 될까요?',o:['다른 전구만 켜진다','두 전구가 모두 꺼진다','두 전구가 더 밝아진다'],a:1,why:'직렬은 전기가 지나가는 길이 하나예요. 그 길이 끊기면 전기가 흐르지 못해서 두 전구가 모두 꺼져요.'},
+ {need:['c-par-off'],q:'병렬 회로에서 전구 하나를 끄면 다른 전구는 어떻게 될까요?',o:['그대로 켜져 있다','함께 꺼진다','더 어두워진다'],a:0,why:'병렬은 전구마다 지나가는 길이 따로 있어요. 한 길을 끊어도 다른 길로 전기가 계속 흘러서 다른 전구는 그대로 켜져요.'},
+ {need:['c-bat2'],q:'전지를 하나 더 이으면 전구는 어떻게 될까요?',o:['더 밝아진다','더 어두워진다','아무 변화가 없다'],a:0,why:'전지를 직렬로 더 이으면 전기의 힘이 세져서 전구가 더 밝아져요. 손전등에 전지를 두 개 넣는 까닭이에요.'}
+];
+const ciSolved=()=>CQ.filter((q,i)=>(S.ci.qa[i]||[]).includes(q.a)).length;
+const ciFinOk=()=>{const a=S.ci.fin;return a[0]==='한 길'&&a[1]==='어두워지고'&&a[2]==='모두'&&a[3]==='여러 갈래'&&a[4]==='그대로'};
+const ciDone=()=>Object.keys(S.ci.obs).length;
+const CNAMES={'c-ser-on':'직렬 · 둘 다 켬','c-ser-off':'직렬 · 하나 끔','c-par-on':'병렬 · 둘 다 켬','c-par-off':'병렬 · 하나 끔','c-bat2':'전지 2개'};
+function ciState(){
+ const c=S.ci;
+ if(c.mode==='series'){
+  const on=c.s1&&c.s2;
+  return {ser:true,on:on,b1:on?1:0,b2:on?1:0,br:on?(c.bat===2?.8:.45):0};
+ }
+ const br=c.bat===2?1.25:1;
+ return {ser:false,on:c.s1||c.s2,b1:c.s1?br:0,b2:c.s2?br:0,br:br};
+}
+function ciRec(){
+ const c=S.ci;
+ let key=null;
+ if(c.mode==='series') key=(c.s1&&c.s2)?'c-ser-on':'c-ser-off';
+ else key=(c.s1&&c.s2)?'c-par-on':(c.s1!==c.s2?'c-par-off':null);
+ if(key&&!c.obs[key]){c.obs[key]=1;sfx('right')}
+ const st=ciState();
+ if(c.bat===2&&(st.b1>0||st.b2>0)&&!c.obs['c-bat2']){c.obs['c-bat2']=1;sfx('right')}
+}
+function ciBulb(x,y,br){
+ const on=br>0;
+ let s='';
+ if(on) s+=`<circle cx="${x}" cy="${y}" r="${28+Math.min(br,1.3)*10}" fill="url(#cglow)" opacity="${Math.min(.95,.35+br*.5).toFixed(2)}"/>`;
+ s+=`<circle cx="${x}" cy="${y}" r="16" fill="${on?'#fff6c2':'#26304f'}" stroke="${on?'#ffd34d':'#8c98bb'}" stroke-width="2.5"/>`;
+ s+=`<path d="M${x-7} ${y+7} q3.5 -14 7 0 q3.5 -14 7 0" fill="none" stroke="${on?'#ff8a00':'#5a6588'}" stroke-width="2" stroke-linecap="round"/>`;
+ s+=`<rect x="${x-7}" y="${y+13}" width="14" height="8" rx="2" fill="#9aa6c8"/>`;
+ return s;
+}
+function ciSwitch(x,y,closed){
+ const lev=closed?`M${x} ${y+11} L${x} ${y-11}`:`M${x} ${y+11} L${x+17} ${y-9}`;
+ return `<rect x="${x-12}" y="${y-17}" width="24" height="34" rx="6" fill="#101a38"/>`+
+  `<circle cx="${x}" cy="${y-11}" r="3.4" fill="#dfe7ff"/><circle cx="${x}" cy="${y+11}" r="3.4" fill="#dfe7ff"/>`+
+  `<path d="${lev}" stroke="${closed?'#ffd34d':'#ff8a00'}" stroke-width="4.5" stroke-linecap="round"/>`;
+}
+function ciBatt(x,y,n){
+ const w=n===2?90:60,x0=x-w/2;
+ let s=`<rect x="${x0}" y="${y-14}" width="${w}" height="28" rx="6" fill="#22304f" stroke="#c9d2ea" stroke-width="2.5"/>`;
+ if(n===2) s+=`<line x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}" stroke="#c9d2ea" stroke-width="2"/>`;
+ s+=`<rect x="${x0+w-9}" y="${y-8}" width="5" height="16" rx="2" fill="#ffd34d"/>`;
+ s+=`<text x="${x0+11}" y="${y+6}" font-family="Jua,sans-serif" font-size="15" fill="#dfe7ff">＋</text>`;
+ s+=`<text x="${x0+w-23}" y="${y+6}" font-family="Jua,sans-serif" font-size="15" fill="#dfe7ff">−</text>`;
+ s+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" fill="#9aa6c8">전지 ${n}개</text>`;
+ return s;
+}
+function ciSVG(){
+ const c=S.ci,st=ciState(),ser=c.mode==='series';
+ let s=`<svg viewBox="0 0 320 250" role="img" aria-label="${ser?'직렬':'병렬'} 회로">`;
+ s+=`<defs><radialGradient id="cglow"><stop offset="0" stop-color="#fff8c9" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd34d" stop-opacity=".5"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient></defs>`;
+ s+=`<rect x="4" y="4" width="312" height="242" rx="16" fill="#101a38"/>`;
+ const wire=(d,fl)=>{
+  let w=`<path d="${d}" fill="none" stroke="#c9d2ea" stroke-width="7" stroke-linecap="round"/>`;
+  if(fl) w+=`<path d="${d}" fill="none" stroke="#ffd34d" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 11"><animate attributeName="stroke-dashoffset" values="0;-36" dur=".7s" repeatCount="indefinite"/></path>`;
+  return w;
+ };
+ if(ser){
+  s+=wire('M190 212 L296 212 L296 52 L24 52 L24 212 L130 212',st.on);
+  s+=ciBulb(92,52,st.b1)+ciBulb(228,52,st.b2);
+  s+=ciSwitch(24,152,c.s1)+ciSwitch(296,152,c.s2);
+ }else{
+  s+=wire('M24 212 L296 212',st.on);
+  s+=wire('M24 212 L24 52',st.b1>0);
+  s+=wire('M296 212 L296 52',st.b2>0);
+  s+=wire('M24 52 L296 52',st.on);
+  s+=ciBulb(24,96,st.b1)+ciBulb(296,96,st.b2);
+  s+=ciSwitch(24,170,c.s1)+ciSwitch(296,170,c.s2);
+ }
+ s+=ciBatt(160,212,c.bat);
+ s+=`<text x="160" y="30" text-anchor="middle" font-family="Jua,sans-serif" font-size="17" fill="${st.on?'#ffd34d':'#9aa6c8'}">${ser?'직렬 회로':'병렬 회로'} · ${st.on?'불이 켜졌어요':'불이 꺼졌어요'}</text>`;
+ return s+`</svg>`;
+}
+function drawCircuit(){
+ const c=S.ci,st=ciState();
+ drawTabsFor('cittabs','ci',c.tab,{book:`${ciDone()}/5`,quiz:`${ciSolved()}/4`});
+ $('cseg').innerHTML=CMODE.map(([k,t])=>`<button data-cmode="${k}" class="${c.mode===k?'on':''}">${t}</button>`).join('');
+ let state;
+ if(st.ser) state=st.on?'두 전구가 모두 어둡게 켜져요':'두 전구가 모두 꺼져요';
+ else if(st.b1&&st.b2) state='두 전구가 모두 밝게 켜져요';
+ else if(st.b1||st.b2) state='한 전구만 켜져요. 다른 하나는 꺼져도 그대로예요';
+ else state='두 전구가 모두 꺼져요';
+ $('cact').innerHTML=`<div class="glab">
+ <div class="gbox"><h3>${c.mode==='series'?'직렬':'병렬'} 회로</h3>${ciSVG()}<div class="gnote">${state}</div></div>
+ <div class="gbox"><h3>스위치</h3>
+ <div class="pbtn"><button data-sw="s1" class="${c.s1?'on':''}">전구① ${c.s1?'켜짐':'꺼짐'}</button><button data-sw="s2" class="${c.s2?'on':''}">전구② ${c.s2?'켜짐':'꺼짐'}</button></div>
+ <h3 style="margin-top:14px">전지</h3>
+ <div class="pbtn"><button data-bat="1" class="${c.bat===1?'on':''}">전지 1개</button><button data-bat="2" class="${c.bat===2?'on':''}">전지 2개</button></div>
+ <div class="gnote" style="margin-top:12px">${c.mode==='series'?'직렬은 전구가 한 줄로 이어져 있어요.':'병렬은 전구마다 길이 따로 있어요.'}</div>
+ </div></div>`;
+ let msg;
+ if(c.mode==='series') msg='직렬은 전구를 한 줄로 이어요. 스위치를 하나씩 꺼 보세요. 어떤 일이 생길까요?';
+ else msg='병렬은 전구마다 전기 길이 따로 있어요. 스위치를 하나 꺼도 다른 전구는 어떻게 될까요?';
+ $('cmsg').textContent=msg;
+ setAv('cgav',aila(st.on?'happy':'normal'));
+}
+function drawCircuitBook(){
+ const o=S.ci.obs;
+ const card=(k,n,t)=>`<div class="bc2 ${o[k]?'':'no'}"><b>${n}</b><span>${o[k]?t:'아직 안 함'}</span></div>`;
+ $('cbook').innerHTML=`<h3 class="bh">직렬과 병렬 <small>${['c-ser-on','c-ser-off','c-par-on','c-par-off'].filter(k=>o[k]).length}/4</small></h3>
+ <div class="bk wbk">${card('c-ser-on','직렬 · 둘 다 켬','두 전구가 어둡게 켜져요')}${card('c-ser-off','직렬 · 하나 끔','두 전구가 모두 꺼져요')}${card('c-par-on','병렬 · 둘 다 켬','두 전구가 밝게 켜져요')}${card('c-par-off','병렬 · 하나 끔','다른 전구는 그대로 켜져요')}</div>
+ <h3 class="bh">전지의 수 <small>${o['c-bat2']?1:0}/1</small></h3>
+ <div class="bk wbk">${card('c-bat2','전지 2개','전구가 더 밝아져요')}</div>`;
+}
+function drawCircuitQuiz(){
+ const c=S.ci;
+ $('cqs').innerHTML=quizHTML(CQ,k=>!!c.obs[k],c.qa,k=>CNAMES[k]||k);
+ const n=ciSolved(),f=$('cfinal');
+ if(n<CQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 직렬과 병렬의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['한 길','여러 갈래','어두워지고','밝아지고','모두','하나만','그대로'],a=c.fin,s=k=>sel('cf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>직렬은 전기가 ${s(0)}로 지나가서 전구가 ${s(1)}, 하나가 끊기면 ${s(2)} 꺼져요. 병렬은 전기가 지나갈 길이 ${s(3)} 있어서 하나를 꺼도 다른 전구는 ${s(4)} 켜져요.</p>`+
+   (ciFinOk()?certHTML('전기 탐정 인증서','회로를 직접 바꾸고 스위치를 켜고 끄면서 직렬과 병렬의 성질을 스스로 찾아냈기에 이 인증서를 드립니다.',bulbChar().replace('<svg','<svg width="80" height="80"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(c.tab==='more') $('ceq').innerHTML=`<h2>전기가 도는 길</h2>
+ <figure><svg viewBox="0 0 90 54" style="height:52px;width:auto" aria-hidden="true"><rect x="6" y="16" width="52" height="22" rx="5" fill="#22304f" stroke="#c9d2ea" stroke-width="2"/><rect x="52" y="21" width="5" height="12" rx="2" fill="#ffd34d"/><text x="16" y="31" font-family="Jua,sans-serif" font-size="13" fill="#dfe7ff">＋</text></svg>전지</figure><span class="op">+</span>
+ <figure><svg viewBox="0 0 70 54" style="height:52px;width:auto" aria-hidden="true"><path d="M6 44 H64" stroke="#c9d2ea" stroke-width="6" stroke-linecap="round"/><circle cx="35" cy="20" r="13" fill="#fff6c2" stroke="#ffd34d" stroke-width="2.5"/><path d="M30 26 q5 -12 10 0" stroke="#ff8a00" stroke-width="2" fill="none"/></svg>전구</figure><span class="op">=</span>
+ <figure><svg viewBox="0 0 70 54" style="height:52px;width:auto" aria-hidden="true"><path d="M8 44 H62 M8 14 H62 M8 14 V44 M62 14 V44" stroke="#ffd34d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="35" cy="14" r="9" fill="#fff6c2" stroke="#ffd34d" stroke-width="2"/></svg>불이 켜져요</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">전기가 한쪽에서 나와 다른 쪽으로 돌아오는 길이 이어져야 불이 켜져요.</p>`;
+}
+const bulbChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="또롱이"><circle cx="50" cy="40" r="30" fill="#fff3b0" stroke="#ffd34d" stroke-width="3"/><path d="M40 63 h20 v8 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4-4z" fill="#9aa6c8"/><path d="M43 60 q3.5 -12 7 0 q3.5 -12 7 0" fill="none" stroke="#ff8a00" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="38" r="3.4" fill="#141a2e"/><circle cx="60" cy="38" r="3.4" fill="#141a2e"/><path d="M43 48 q7 6 14 0" stroke="#141a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ---- 새 실험 조작 ---- */
+function pourLiq(id){
+ if(DP||DO||S.de.liq.includes(id)) return;
+ S.de.liq.push(id);
+ DP={id:id,t:0};
+ sfx('bubble');
+ animate(1500,t=>{DP.t=t;if($('djar'))$('djar').innerHTML=dJarSVG()},()=>{
+  DP=null;sfx('pop');draw();save();
+ });
+}
+function dropObj(id){
+ const o=DOBJ.find(q=>q.id===id);
+ if(!o||DO||DP) return;
+ DO={id:id,t:0};
+ sfx('tick');
+ animate(950,t=>{DO.t=t;if($('djar'))$('djar').innerHTML=dJarSVG()},()=>{
+  const r=dRest(o.d);
+  DO=null;S.de.obj[id]=1;sfx(r.float?'pop':'clink');draw();save();
+ });
+}
+
 /* ---------- shared ---------- */
 function draw(){
  $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';$('water').hidden=S.view!=='water';
+ $('light').hidden=S.view!=='light';$('density').hidden=S.view!=='density';$('circuit').hidden=S.view!=='circuit';
  document.querySelectorAll('.mute').forEach(b=>b.innerHTML=muteIcon());
  if(S.view==='home') drawHome();
  else if(S.view==='rust') drawRust();
  else if(S.view==='mag') drawMag();
  else if(S.view==='water') drawWater();
+ else if(S.view==='light') drawLight();
+ else if(S.view==='density') drawDensity();
+ else if(S.view==='circuit'){drawCircuit();drawCircuitBook();drawCircuitQuiz()}
  else drawGas();
 }
 function go(v){
@@ -1522,13 +2185,20 @@ document.addEventListener('click',e=>{
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
  if(ds.mute){S.mute=!S.mute;if(!S.mute)sfx('tab')}
- else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
  else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
  else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
  else if(t.id==='wevap'){wRun('evap');return}
  else if(t.id==='wcond'){wRun('cond');return}
  else if(ds.cup){S.w.cup=ds.cup;sfx('tab')}
  else if(ds.mact){S.m.act=ds.mact;sfx('tab')}
+ else if(ds.lact){S.li.act=ds.lact;sfx('tab')}
+ else if(ds.cmode){S.ci.mode=ds.cmode;ciRec();sfx('tab')}
+ else if(ds.sw){S.ci[ds.sw]=!S.ci[ds.sw];ciRec();sfx('tick')}
+ else if(ds.bat){S.ci.bat=+ds.bat;ciRec();sfx('tab')}
+ else if(ds.liq){pourLiq(ds.liq);return}
+ else if(ds.dobj){dropObj(ds.dobj);return}
+ else if(t.id==='dclear'){if(!DP&&!DO){S.de.liq=[];S.de.obj={};sfx('out')}}
  else if(ds.obj){S.m.sel=ds.obj;S.m.pred=null;sfx('pop')}
  else if(ds.mpred!=null){S.m.pred=+ds.mpred;sfx('tick')}
  else if(t.id==='mtest'){magTest();return}
@@ -1539,7 +2209,7 @@ document.addEventListener('click',e=>{
  else if(ds.add){if(S.slots.length<4&&!S.slots.some(s=>s.id===ds.add)){S.slots.push({id:ds.add,p:null});newIdx=S.slots.length-1;sfx('pop')}}
  else if(ds.rm!=null){S.slots.splice(+ds.rm,1);sfx('out')}
  else if(ds.q!=null){
-  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:Q;
+  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:v==='light'?S.li.qa:v==='density'?S.de.qa:v==='circuit'?S.ci.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:v==='light'?LQ:v==='density'?DQ:v==='circuit'?CQ:Q;
   st[i]=st[i]||[];if(!st[i].includes(k)){st[i].push(k);sfx(k===QQ[i].a?'right':'wrong')}
  }
  else if(t.id==='go'){runTo(DAYS);return}
@@ -1559,18 +2229,23 @@ document.addEventListener('change',e=>{
  else if(t.dataset.wf!=null){const was=wFinOk();S.w.fin[+t.dataset.wf]=t.value;sfx(!was&&wFinOk()?'fanfare':'tab');drawWater();save();const el=$('wf'+t.dataset.wf);if(el)el.focus()}
  else if(t.dataset.wT!=null||t.id==='wT'){save();drawWater()}
  else if(t.dataset.mf!=null){const was=mFinOk();S.m.fin[+t.dataset.mf]=t.value;sfx(!was&&mFinOk()?'fanfare':'tab');drawMag();save();const el=$('mf'+t.dataset.mf);if(el)el.focus()}
+ else if(t.dataset.lf!=null){const was=liFinOk();S.li.fin[+t.dataset.lf]=t.value;sfx(!was&&liFinOk()?'fanfare':'tab');drawLight();save();const el=$('lf'+t.dataset.lf);if(el)el.focus()}
+ else if(t.dataset.df!=null){const was=dFinOk();S.de.fin[+t.dataset.df]=t.value;sfx(!was&&dFinOk()?'fanfare':'tab');drawDensity();save();const el=$('df'+t.dataset.df);if(el)el.focus()}
+ else if(t.dataset.cf!=null){const was=ciFinOk();S.ci.fin[+t.dataset.cf]=t.value;sfx(!was&&ciFinOk()?'fanfare':'tab');draw();save();const el=$('cf'+t.dataset.cf);if(el)el.focus()}
  else if(t.dataset.rng!=null) save();
 });
 let lastTick=0;
 document.addEventListener('input',e=>{
  const t=e.target;if(t.id==='wT'){wTemp(+t.value);return}
+ if(t.dataset.lr){S.li[t.dataset.lr]=+t.value;liCheck();liRefresh();drawTabsFor('litabs','li',S.li.tab,{book:`${liDone()}/8`,quiz:`${liSolved()}/4`});save();return}
+ if(t.dataset.lpa){S.li.prism=+t.value;const v=+t.value;if(v>=32&&v<=68&&!S.li.obs['l-prism']){S.li.obs['l-prism']=1;sfx('right')}liRefresh();drawTabsFor('litabs','li',S.li.tab,{book:`${liDone()}/8`,quiz:`${liSolved()}/4`});save();return}
  if(t.dataset.rng==null) return;
  const i=+t.dataset.rng,v=+t.value;
  S.slots[i].p=v;$('rv'+i).textContent=v+'%';
  if(Math.abs(v-lastTick)>=5){lastTick=v;sfx('tick')}
  drawCtrl();
 });
-const VIEWS=['rust','gas','mag','water'];
+const VIEWS=['rust','gas','mag','water','light','density','circuit'];
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v!==S.view&&!busy){S.view=v;draw()}});
 
 function start(d){
@@ -1580,6 +2255,9 @@ function start(d){
  const defG=S.g,defM=S.m,defW=S.w;
  if(src) S=Object.assign(S,src);
  S.g=Object.assign({},defG,S.g||{});S.m=Object.assign({},defM,S.m||{});S.w=Object.assign({},defW,S.w||{});
+ S.li=Object.assign({tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},S.li||{});
+ S.de=Object.assign({tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},S.de||{});
+ S.ci=Object.assign({tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']},S.ci||{});
  S.run=false;T=S.day;
  if(!S.v2){S.slots.forEach(s=>{if(s.p!=null&&s.p<=2)s.p=[3,25,75][s.p]});S.v2=1}
  const h=location.hash.slice(1);
@@ -1596,6 +2274,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 // 배경음악: 처음 손가락으로 누를 때 시작하고, 화면을 벗어나면 멈춘다.
 const BGM_KEY='science_lab_bgm';
 let bgmOn=true;
+window.__sciSndOff=()=>!bgmOn;
 try{bgmOn=localStorage.getItem(BGM_KEY)!='0'}catch(e){}
 const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=.25;bgm.preload='auto';
 const bgmPlay=()=>{if(!bgmOn)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
