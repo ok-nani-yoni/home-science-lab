@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리집 과학실험실</title>
-<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용 세 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 쇠못 녹 실험에서는 조건을 바꿔 7일 동안 녹스는 모습을 애니메이션으로 관찰하고 원인을 배웁니다. 여러 가지 기체 실험에서는 산소와 이산화탄소를 만들어 향불, 석회수, 계단 촛불로 성질을 시험합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
+<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화 네 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 쇠못 녹 실험에서는 조건을 바꿔 7일 동안 녹스는 모습을 애니메이션으로 관찰하고 원인을 배웁니다. 여러 가지 기체 실험에서는 산소와 이산화탄소를 만들어 향불, 석회수, 계단 촛불로 성질을 시험합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -156,7 +156,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .guide .av{width:56px;height:56px}
 .hometop{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}
 .hometop h1,.hometop p{text-shadow:0 2px 10px rgba(10,30,100,.55)}
-#gav,#sav,#ggav,#mgav{flex:none;display:flex}
+#gav,#sav,#ggav,#mgav,#wgav{flex:none;display:flex}
 .homechars{display:flex;align-items:flex-end;gap:4px;flex:none}
 .homechars svg{height:clamp(100px,18vh,160px);width:auto}
 .homechars .sm{height:clamp(56px,10vh,92px)}
@@ -294,6 +294,19 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .bc2 span{font-weight:700;font-size:15px;text-align:right}
 .bc2 span.r{color:#3a6ff7}.bc2 span.a{color:#e63946}
 .bc2.no{border-style:dashed}.bc2.no span{color:var(--soft);font-weight:400}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}
+.trow label{font-size:15px}.trow label b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:#ffd34d;display:inline-block;min-width:4.2em;font-variant-numeric:tabular-nums}
+.trow input{flex:1 1 200px;-webkit-appearance:none;appearance:none;height:30px;background:transparent}
+.trow input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#bfe9ff,#7cc8f0 40%,#ffb41f 80%,#e63946)}
+.trow input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#bfe9ff,#7cc8f0 40%,#ffb41f 80%,#e63946)}
+.trow input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid #1f4fd1}
+.trow input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #1f4fd1}
+.stn2{font-family:Jua,sans-serif;font-size:17px;background:#fff;color:#1f4fd1;border-radius:99px;padding:3px 12px}
+.pbtn button.on{background:#fff;color:#1f4fd1;border-color:#fff;font-weight:700}
+@keyframes bb{to{transform:translateY(-86px);opacity:.1}}.bb{animation:bb 1.2s linear infinite}
+@keyframes stm{from{transform:translateY(0);opacity:.8}to{transform:translateY(-26px);opacity:0}}.stm{animation:stm 2s linear infinite}
+.wbk .bc2{flex-direction:column;align-items:flex-start;gap:4px}.wbk .bc2 span{text-align:left;color:var(--rust)}.wbk .bc2.no span{color:var(--soft)}
+.st{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -312,7 +325,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <section id="home">
 <svg id="room" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect width="1200" height="800" fill="url(#wallg)"/>
-<g transform="translate(70 150)">
+<g transform="translate(70 210)">
 <rect x="-10" y="-10" width="300" height="250" rx="14" fill="#f4f7ff"/>
 <rect width="280" height="230" rx="8" fill="url(#sky)"/>
 <circle cx="210" cy="60" r="30" fill="#ffd34d"/>
@@ -320,7 +333,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <path d="M0 200 q70-50 140-10 q70 40 140 0 v40 h-280z" fill="#6fcf8a"/>
 <rect x="135" y="0" width="10" height="230" fill="#f4f7ff"/><rect x="0" y="110" width="280" height="10" fill="#f4f7ff"/>
 </g>
-<g class="poster" transform="translate(420 120)">
+<g class="poster" transform="translate(420 200)">
 <rect width="180" height="230" rx="8" fill="#fff"/>
 <rect x="14" y="14" width="152" height="40" rx="6" fill="#d4561c"/>
 <text x="90" y="42" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="#fff">안전 약속</text>
@@ -564,6 +577,62 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <p class="note">게임 속 모습은 실제 실험을 바탕으로 쉽게 바꾼 모형이에요. 음료수 캔은 알루미늄 캔을 기준으로 했어요.</p>
 </div>
 </section>
+<section id="water" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>물의 상태 변화</h1><button class="mute" data-mute="1" aria-label="소리 켜기 끄기"></button></div>
+<div class="wrap tabs" id="wtabs"></div>
+</div>
+
+<div class="wrap pane" id="w-lab">
+<div class="scene">
+<div class="guide"><span id="wgav"></span><p id="wmsg"></p></div>
+<div class="seg" id="wseg"></div>
+<div id="wact" style="padding-bottom:16px"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 물을 끓이는 실험은 꼭 어른이 불을 다뤄요. 뜨거운 김에 손을 대지 않아요.</p>
+</div>
+
+<div class="wrap pane" id="w-book" hidden>
+<div class="book">
+<h2>물 관찰 기록장</h2>
+<p>시험한 결과가 여기에 정리돼요.</p>
+<div id="wbook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="w-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 시험을 해 보면 질문이 열려요.</p>
+<div class="qs" id="wqs"></div>
+<div class="final" id="wfinal"></div>
+</div>
+
+<div class="wrap pane" id="w-more" hidden>
+<div class="eq" id="weq"></div>
+<div class="more">
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>작은 플라스틱 병에 물을 가득 채우고 뚜껑을 연 채 냉동실에 넣어요. 다음 날 얼음이 병 위로 볼록 올라왔는지 봐요.</li>
+<li>같은 크기 접시 두 개에 물을 조금씩 붓고, 하나는 햇빛에, 하나는 그늘에 두어요. 어느 쪽 물이 먼저 없어지나요?</li>
+<li>컵에 얼음물을 담고 10분 기다려요. 컵 바깥쪽에 맺힌 물방울을 손가락으로 만져 봐요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">유리병은 얼면 깨질 수 있으니 꼭 플라스틱 병을 써요. 물 끓이기는 어른이 해요.</p>
+</div>
+<div>
+<h2>생활 속의 물의 상태 변화</h2>
+<ul>
+<li>겨울에 수도관이 터지는 건 관 속 물이 얼면서 부피가 늘어나기 때문이에요.</li>
+<li>젖은 빨래가 마르는 건 물이 증발해서 수증기가 되어 공기 중으로 날아가기 때문이에요.</li>
+<li>추운 날 안경이나 창문이 뿌옇게 되는 건 공기 속 수증기가 차가운 유리에 닿아 응결하기 때문이에요.</li>
+<li>아침 풀잎에 맺힌 이슬도 밤사이 차가워진 풀잎에 수증기가 응결한 거예요.</li>
+</ul>
+</div>
+</div>
+<p class="note">게임 속 숫자와 모습은 실제 실험을 바탕으로 쉽게 바꾼 모형이에요.</p>
+</div>
+</section>
 
 <script>
 {
@@ -593,7 +662,8 @@ const TABS=[['lab','실험대'],['book','기록장'],['quiz','결론 찾기'],['
 
 let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['','','',''],run:false,
  g:{tab:'lab',gas:'co2',pw:2,lq:2,made:{o2:0,co2:0},obs:{},qa:{},fin:['','',''],test:null},
- m:{tab:'lab',act:'find',sel:null,pred:null,res:{},preds:{},L:'N',R:'N',pairs:{},cmp:{},cpole:null,qa:{},fin:['','',''],lastPair:null}};
+ m:{tab:'lab',act:'find',sel:null,pred:null,res:{},preds:{},L:'N',R:'N',pairs:{},cmp:{},cpole:null,qa:{},fin:['','',''],lastPair:null},
+ w:{tab:'lab',act:'temp',T:20,weigh:false,cup:'cold',obs:{},qa:{},fin:['','','']}};
 const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 let T=0,busy=false;
@@ -743,10 +813,12 @@ function drawHome(){
  const rustIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M42 10 v86 a18 18 0 0 0 36 0 v-86" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><path d="M44 62 h32 v34 a16 16 0 0 1 -32 0z" fill="#7cc8f0"/><rect x="50" y="22" width="20" height="6" rx="2" fill="#8a929c"/><path d="M57 28 h6 v66 l-3 10 l-3-10z" fill="#a8461b"/><circle cx="60" cy="60" r="3" fill="#7a2c0e"/><circle cx="59" cy="74" r="3.5" fill="#7a2c0e"/><circle cx="61" cy="86" r="2.5" fill="#7a2c0e"/><rect x="36" y="6" width="48" height="8" rx="4" fill="#1f4fd1"/></svg>`;
  const gasIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><ellipse cx="60" cy="26" rx="20" ry="22" fill="#ffb41f"/><path d="M56 46 h8 v8 h-8z" fill="#e09a10"/><path d="M50 54 h20 v14 l26 44 a6 6 0 0 1 -5 9 h-62 a6 6 0 0 1 -5-9 l26-44z" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><path d="M38 92 h44 l12 20 a5 5 0 0 1 -4 7 h-60 a5 5 0 0 1 -4-7z" fill="#f6efc4"/><g fill="#fff" stroke="#c9d2ea"><circle cx="52" cy="88" r="5"/><circle cx="64" cy="84" r="6"/><circle cx="72" cy="92" r="4"/><circle cx="58" cy="78" r="4"/></g></svg>`;
  const magIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><g transform="translate(18 6) scale(.84)"><path d="M18 8 v42 a32 32 0 0 0 64 0 v-42 h-20 v42 a12 12 0 0 1 -24 0 v-42z" fill="#e63946"/><path d="M62 8 v20 h20 v-20z" fill="#3a6ff7"/><rect x="18" y="8" width="20" height="10" fill="#cfd6e4"/><rect x="62" y="8" width="20" height="10" fill="#cfd6e4"/></g><path d="M40 112 V96 a6 6 0 0 1 12 0 V110 a4 4 0 0 1 -8 0 V98" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/><path d="M70 114 V98 a6 6 0 0 1 12 0 V112 a4 4 0 0 1 -8 0 V100" fill="none" stroke="#8a929c" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+ const waterIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M30 40 v70 q0 8 8 8 h44 q8 0 8-8 v-70" fill="#e8f3ff" stroke="#1f4fd1" stroke-width="4"/><rect x="33" y="74" width="54" height="41" rx="5" fill="#7cc8f0"/><rect x="40" y="62" width="20" height="18" rx="3" fill="#fff" stroke="#bfe0f5" stroke-width="2" transform="rotate(-10 50 71)"/><g stroke="#9aa6c8" stroke-width="4" fill="none" stroke-linecap="round"><path d="M48 32 q-6 -8 0 -16 q6 -8 0 -14"/><path d="M68 32 q-6 -8 0 -16 q6 -8 0 -14"/></g></svg>`;
  const lockIcon=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="44" ry="7" fill="#000" opacity=".1"/><path d="M48 14 h24 v30 l26 62 a8 8 0 0 1 -8 12 h-60 a8 8 0 0 1 -8-12 l26-62z" fill="#e3e8f6" stroke="#9aa6c8" stroke-width="4"/><text x="60" y="98" text-anchor="middle" font-family="Jua,sans-serif" font-size="40" fill="#9aa6c8">?</text></svg>`;
  $('st').innerHTML=
   `<button class="stn" data-go="rust">${rustIcon}<b>쇠못 녹 실험</b><small>기록 ${done}/6 · 결론 ${nSolved()}/4</small><span class="tag">${done?'이어서 하기':'시작하기'}</span></button>`+
   `<button class="stn" data-go="gas">${gasIcon}<b>여러 가지 기체</b><small>시험 ${gt}/5 · 결론 ${gSolved()}/4</small><span class="tag">${gt?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="water">${waterIcon}<b>물의 상태 변화</b><small>시험 ${wDone()}/8 · 결론 ${wSolved()}/4</small><span class="tag">${wDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="mag">${magIcon}<b>자석의 이용</b><small>시험 ${mDone()}/16 · 결론 ${mSolved()}/4</small><span class="tag">${mDone()?'이어서 하기':'새 실험!'}</span></button>`;
 }
 
@@ -1254,13 +1326,175 @@ function magCmp(p){
 SFX.clink=()=>{tone(1800,.12,'triangle',.15);tone(2600,.2,'sine',.08,.03)};
 SFX.boing=()=>tone(180,.45,'sine',.2,0,420);
 
+/* ---------- water ---------- */
+const WACTS=[['temp','얼리고 끓이기'],['evap','증발과 끓음'],['cond','차가운 컵']];
+const WQ=[
+ {need:['freeze'],q:'물이 얼면 부피는 어떻게 될까요?',o:['줄어든다','늘어난다','그대로다'],a:1,why:'물 100 mL가 얼었더니 얼음 높이가 약 109 mL 눈금까지 올라왔어요. 물이 얼면 부피가 늘어나요.'},
+ {need:['w-ice','w-water'],q:'물이 얼음이 되면 무게는 어떻게 될까요?',o:['늘어난다','줄어든다','변하지 않는다'],a:2,why:'물일 때도 얼음일 때도 저울은 100 g이었어요. 부피는 변해도 무게는 그대로예요.'},
+ {need:['evap','boilfast'],q:'증발과 끓음은 무엇이 다를까요?',o:['증발은 물 표면에서 천천히, 끓음은 물속에서도 빠르게 수증기가 된다','둘은 완전히 똑같다','끓음은 물이 얼음이 되는 것이다'],a:0,why:'햇빛 아래 접시의 물은 표면에서 조금씩 줄었고, 끓는 냄비는 물속에서 기포가 생기며 빠르게 줄었어요. 둘 다 물이 수증기로 변하는 거예요.'},
+ {need:['c-cold','c-warm'],q:'차가운 컵 겉에 맺힌 물방울은 어디에서 왔을까요?',o:['컵 속의 물이 새어 나왔다','공기 속 수증기가 차가운 컵에 닿아 물이 되었다','얼음이 컵을 뚫고 나왔다'],a:1,why:'따뜻한 물 컵 겉에는 물방울이 생기지 않았어요. 컵이 차가울 때만 공기 속 수증기가 물방울로 변해요. 이것을 응결이라고 해요.'}
+];
+const WOBS={freeze:'물이 얼음이 되면서 높이가 100 mL에서 약 109 mL로 올라갔어요.',boil:'100 °C가 되자 물속에서 기포가 보글보글 생기고 김이 올라왔어요.','w-ice':'얼음일 때 무게: 100 g','w-water':'물일 때 무게: 100 g',evap:'햇빛 아래 접시의 물이 표면에서 조금씩 줄었어요. 기포는 없었어요.',boilfast:'끓는 냄비의 물은 물속에서 기포가 생기며 빠르게 줄었어요.','c-cold':'얼음물 컵 겉에 물방울이 송골송골 맺혔어요.','c-warm':'따뜻한 물 컵 겉에는 물방울이 생기지 않았어요.'};
+const wHave=k=>!!S.w.obs[k];
+const wSolved=()=>WQ.filter((q,i)=>(S.w.qa[i]||[]).includes(q.a)).length;
+const wFinOk=()=>{const a=S.w.fin;return a[0]==='부피'&&a[1]==='무게'&&a[2]==='응결'};
+const wDone=()=>Object.keys(S.w.obs).length;
+let WP=null;
+const iceChar=()=>`<svg viewBox="0 0 80 80" role="img" aria-label="얼음 꽁이"><path d="M14 22 l26-12 l26 12 v32 l-26 14 l-26-14z" fill="#dff4ff" stroke="#fff" stroke-width="3"/><path d="M14 22 l26 12 l26-12 M40 34 v34" stroke="#bfe0f5" stroke-width="2" fill="none"/><circle cx="31" cy="46" r="3" fill="#141a2e"/><circle cx="49" cy="46" r="3" fill="#141a2e"/><path d="M34 55 q6 5 12 0" stroke="#141a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="26" cy="52" r="3" fill="#ff9fae" opacity=".6"/><circle cx="54" cy="52" r="3" fill="#ff9fae" opacity=".6"/></svg>`;
+const wState=T=>T<=0?'ice':T>=100?'boil':'water';
+
+function beakerSVG(T,weigh){
+ const st=wState(T),top=st==='ice'?116:140;
+ let s=`<svg viewBox="0 -30 300 300" role="img" aria-label="비커 속 물, ${T}도">`;
+ // thermometer
+ const th=Math.max(0,Math.min(1,(T+20)/130));
+ s+=`<rect x="28" y="30" width="16" height="190" rx="8" fill="#fff"/><circle cx="36" cy="228" r="14" fill="#e63946"/><rect x="32" y="${214-th*176}" width="8" height="${th*176+14}" rx="4" fill="#e63946"/>`;
+ [[-20,214],[0,187],[50,119],[100,52]].forEach(([v,y])=>{s+=`<line x1="46" y1="${y}" x2="54" y2="${y}" stroke="#fff" stroke-width="2"/><text x="58" y="${y+4}" font-size="11" fill="#fff">${v}</text>`});
+ // heater / frost
+ if(T>=60) s+=`<g transform="translate(150 252)">${flame(-18,0,.8)}${flame(0,0,1)}${flame(18,0,.8)}</g>`;
+ if(st==='ice') s+=`<g stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"><path d="M244 60 v24 M232 66 l24 12 M232 78 l24 -12"/><path d="M262 100 v16 M254 104 l16 8 M254 112 l16 -8"/></g>`;
+ // contents
+ s+=`<defs><clipPath id="bk"><path d="M93 40 v170 q0 12 12 12 h90 q12 0 12-12 v-170z"/></clipPath></defs><g clip-path="url(#bk)">`;
+ if(st==='ice'){
+  s+=`<rect x="90" y="${top}" width="120" height="110" fill="#e8f6ff"/><path d="M90 ${top} l40 20 l30 -12 l50 18" stroke="#bfe0f5" stroke-width="3" fill="none"/><path d="M120 170 l20 30 M170 150 l-14 40" stroke="#cfe8f8" stroke-width="2"/><rect x="100" y="${top+6}" width="14" height="90" rx="7" fill="#fff" opacity=".6"/>`;
+ } else {
+  s+=`<rect x="90" y="${top}" width="120" height="110" fill="#7cc8f0" opacity=".75"/><rect x="90" y="${top}" width="120" height="3" fill="#fff" opacity=".7"/>`;
+  if(st==='boil') for(let k=0;k<14;k++) s+=`<circle class="bb" style="animation-delay:-${(k*.37)%1.2}s" cx="${102+(k*41)%96}" cy="${190+(k*17)%30}" r="${2.5+(k%3)}" fill="#fff" opacity=".85"/>`;
+ }
+ s+=`</g><path d="M93 36 v174 q0 12 12 12 h90 q12 0 12-12 v-174" fill="url(#glass)" stroke="#fff" stroke-width="3"/>`;
+ // scale marks
+ [[100,140],[110,116]].forEach(([v,y])=>{s+=`<line x1="196" y1="${y}" x2="207" y2="${y}" stroke="#fff" stroke-width="2"/><text x="214" y="${y+4}" font-size="12" fill="#fff">${v} mL</text>`});
+ if(st==='boil') for(let k=0;k<5;k++) s+=`<path class="stm" style="animation-delay:-${k*.4}s" d="M${115+k*18} 34 q-8 -12 0 -22 q8 -10 0 -20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`;
+ // weighing scale
+ if(weigh) s+=`<rect x="80" y="226" width="140" height="12" rx="4" fill="#cfd6e4"/><rect x="110" y="238" width="80" height="26" rx="6" fill="#141a2e"/><text x="150" y="257" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#5bd1b5">100 g</text>`;
+ return s+'</svg>';
+}
+
+function evapSVG(t){
+ let s=`<svg viewBox="0 0 300 210" role="img" aria-label="증발과 끓음 비교">`;
+ // left: dish in sun
+ s+=`<circle cx="40" cy="36" r="18" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4;return `<line x1="${40+Math.cos(a)*24}" y1="${36+Math.sin(a)*24}" x2="${40+Math.cos(a)*30}" y2="${36+Math.sin(a)*30}"/>`}).join('')}</g>`;
+ s+=`<ellipse cx="80" cy="160" rx="62" ry="16" fill="#fff"/><ellipse cx="80" cy="156" rx="${48*(1-.35*t)}" ry="${10*(1-.35*t)}" fill="#7cc8f0"/>`;
+ if(t>0&&t<1) for(let k=0;k<4;k++){const ph=(t*3+k*.25)%1;s+=`<path d="M${60+k*13} ${150-ph*50} q-4 -6 0 -12" stroke="#fff" stroke-width="2" fill="none" opacity="${.5*(1-ph)}"/>`}
+ s+=`<text x="80" y="198" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#fff">햇빛 아래 접시</text>`;
+ // right: pot on stove
+ const lv=96+t*30;
+ s+=`<defs><clipPath id="pot"><rect x="172" y="70" width="100" height="80" rx="6"/></clipPath></defs>`;
+ s+=`<g clip-path="url(#pot)"><rect x="172" y="${lv}" width="100" height="80" fill="#7cc8f0"/>`;
+ if(t>0&&t<1) for(let k=0;k<16;k++){const ph=(t*6+k*.13)%1;s+=`<circle cx="${180+(k*23)%86}" cy="${148-ph*(148-lv)}" r="${2+(k%3)}" fill="#fff"/>`}
+ s+=`</g><rect x="172" y="70" width="100" height="80" rx="6" fill="none" stroke="#cfd6e4" stroke-width="5"/><rect x="160" y="72" width="14" height="6" rx="3" fill="#cfd6e4"/><rect x="270" y="72" width="14" height="6" rx="3" fill="#cfd6e4"/>`;
+ s+=`<rect x="176" y="152" width="92" height="10" rx="3" fill="#4a5375"/>${flame(198,170,.7)}${flame(222,170,.9)}${flame(246,170,.7)}`;
+ if(t>0&&t<1) for(let k=0;k<5;k++){const ph=(t*4+k*.2)%1;s+=`<path d="M${186+k*18} ${66-ph*46} q-8 -10 0 -20" stroke="#fff" stroke-width="4" fill="none" opacity="${.8*(1-ph)}" stroke-linecap="round"/>`}
+ s+=`<text x="222" y="198" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#fff">끓는 냄비</text>`;
+ return s+'</svg>';
+}
+
+function condSVG(cup,t){
+ const cold=cup==='cold';
+ let s=`<svg viewBox="0 0 300 230" role="img" aria-label="${cold?'얼음물':'따뜻한 물'} 컵">`;
+ s+=`<ellipse cx="150" cy="212" rx="80" ry="7" fill="#000" opacity=".15"/>`;
+ s+=`<path d="M100 60 l10 145 q1 8 9 8 h62 q8 0 9-8 l10-145z" fill="${cold?'#9fd8f5':'#ffd9a8'}" opacity=".75"/>`;
+ if(cold) s+=`<rect x="118" y="78" width="24" height="22" rx="4" fill="#fff" opacity=".85" transform="rotate(-12 130 89)"/><rect x="150" y="90" width="22" height="20" rx="4" fill="#fff" opacity=".85" transform="rotate(10 161 100)"/>`;
+ s+=`<path d="M96 50 l13 155 q1 10 11 10 h60 q10 0 11-10 l13-155" fill="url(#glass)" stroke="#fff" stroke-width="3"/>`;
+ // vapour dots in air
+ for(let k=0;k<14;k++){
+  const bx=30+(k*53)%240,by=40+(k*37)%150;
+  if(cold&&t>0){const p=Math.min(1,t*1.4+(k%4)*.05);const tx=bx<150?100:200;const x=bx+(tx-bx)*p*.85,y=by;if(p<.95)s+=`<circle cx="${x.toFixed(1)}" cy="${y}" r="2.5" fill="#fff" opacity=".6"/>`}
+  else if(!(cold&&t>0)) s+=`<circle cx="${bx+Math.sin(t*6+k)*4}" cy="${by}" r="2.5" fill="#fff" opacity=".5"/>`;
+ }
+ if(cold){
+  const n=Math.floor(28*t);
+  for(let k=0;k<n;k++){const side=k%2,yy=70+(k*41)%130,x=side?204-yy*.07:96+yy*.07;const drip=t>.75&&k%5===0;s+=`<ellipse cx="${x.toFixed(1)}" cy="${yy+(drip?(t-.75)*60:0)}" rx="3.2" ry="${drip?6:4}" fill="#e8f6ff" stroke="#7cc8f0" stroke-width="1"/>`}
+ } else if(t>0) for(let k=0;k<3;k++){const ph=(t*3+k*.33)%1;s+=`<path d="M${130+k*20} ${48-ph*30} q-6 -8 0 -16" stroke="#fff" stroke-width="3" fill="none" opacity="${.7*(1-ph)}"/>`}
+ s+=`<text x="150" y="30" text-anchor="middle" font-size="13" fill="#dfe7ff">하얀 점 = 공기 속 수증기</text>`;
+ return s+'</svg>';
+}
+
+function drawWaterLab(){
+ const w=S.w;
+ $('wseg').innerHTML=WACTS.map(([k,t])=>`<button data-wact="${k}" class="${w.act===k?'on':''}" ${WP?'disabled':''}>${t}</button>`).join('');
+ let h='',msg='';
+ if(w.act==='temp'){
+  const st=wState(w.T),name={ice:'고체: 얼음',water:'액체: 물',boil:'액체가 기체(수증기)로: 끓음'}[st];
+  h=`<div class="gbox" id="beak">${beakerSVG(w.T,w.weigh)}
+  <div class="trow"><label for="wT">온도 <b id="wTv">${w.T} °C</b></label><input type="range" id="wT" min="-20" max="110" value="${w.T}" aria-label="온도"><span class="stn2" id="wst">${name}</span></div>
+  <button class="btn" id="wweigh">저울에 올려 무게 재기</button>
+  <div class="gnote" id="wnote">${w.weigh?`${st==='ice'?'얼음':'물'}의 무게는 100 g이에요.`:'온도 막대를 왼쪽으로 밀면 얼고, 오른쪽으로 밀면 끓어요.'}</div></div>`;
+  msg=st==='ice'?'꽁꽁 얼었어요! 얼음 윗면이 몇 mL 눈금까지 올라왔는지 보세요.':st==='boil'?'100 °C! 물속에서 기포가 생기고 김이 올라와요.':'온도를 0 °C 아래로 내려서 얼려 보고, 100 °C까지 올려서 끓여 보세요. 저울로 무게도 재 봐요.';
+ } else if(w.act==='evap'){
+  const done=w.obs.evap;
+  h=`<div class="gbox">${evapSVG(WP?WP.t:(done?1:0))}<button class="btn" id="wevap" ${WP?'disabled':''}>${done?'다시 보기':'시간을 흘려 보기'}</button>
+  <div class="gnote">${done?'접시 물은 표면에서 천천히 줄었어요(증발). 냄비 물은 물속에서도 기포가 생기며 빠르게 줄었어요(끓음).':'햇빛 아래 접시와 끓는 냄비 중 어느 물이 더 빨리 줄어들까요?'}</div></div>`;
+  msg=WP?'두 그릇의 물을 잘 살펴봐요. 어디에서 기포가 생기나요?':'접시 물과 냄비 물을 같은 시간 동안 지켜봐요.';
+ } else {
+  const key='c-'+w.cup;
+  h=`<div class="gbox"><div class="pbtn" style="margin:0 0 8px"><button data-cup="cold" class="${w.cup==='cold'?'on':''}" ${WP?'disabled':''}>얼음물 컵</button><button data-cup="warm" class="${w.cup==='warm'?'on':''}" ${WP?'disabled':''}>따뜻한 물 컵</button></div>
+  ${condSVG(w.cup,WP?WP.t:(w.obs[key]?1:0))}<button class="btn" id="wcond" ${WP?'disabled':''}>10분 기다리기</button>
+  <div class="gnote">${w.obs[key]?WOBS[key]:'컵 바깥쪽을 잘 보세요. 어떤 변화가 생길까요?'}</div></div>`;
+  msg=WP?'컵 바깥쪽을 잘 보세요...':'얼음물 컵과 따뜻한 물 컵을 하나씩 골라 10분 기다려 봐요.';
+ }
+ $('wact').innerHTML=h;
+ $('wmsg').textContent=msg;
+ setAv('wgav',aila(WP?'wow':wDone()?'happy':'normal'));
+}
+
+function drawWaterBook(){
+ const o=S.w.obs,card=(k,n)=>`<div class="bc2 ${o[k]?'':'no'}"><b>${n}</b><span>${o[k]?WOBS[k]:'아직 안 함'}</span></div>`;
+ $('wbook').innerHTML=`<h3 class="bh">얼리고 끓이기 <small>${['freeze','boil','w-water','w-ice'].filter(k=>o[k]).length}/4</small></h3><div class="bk wbk">${card('freeze','물이 얼 때 부피')}${card('w-water','물의 무게')}${card('w-ice','얼음의 무게')}${card('boil','물이 끓을 때')}</div>
+ <h3 class="bh">증발과 끓음 <small>${['evap','boilfast'].filter(k=>o[k]).length}/2</small></h3><div class="bk wbk">${card('evap','햇빛 아래 접시')}${card('boilfast','끓는 냄비')}</div>
+ <h3 class="bh">차가운 컵 <small>${['c-cold','c-warm'].filter(k=>o[k]).length}/2</small></h3><div class="bk wbk">${card('c-cold','얼음물 컵')}${card('c-warm','따뜻한 물 컵')}</div>`;
+}
+
+function drawWater(){
+ const w=S.w;
+ drawTabsFor('wtabs','w',w.tab,{book:`${wDone()}/8`,quiz:`${wSolved()}/4`});
+ drawWaterLab();drawWaterBook();
+ const nm=k=>({freeze:'물 얼리기',boil:'물 끓이기','w-ice':'얼음 무게','w-water':'물 무게',evap:'접시 물',boilfast:'끓는 냄비','c-cold':'얼음물 컵','c-warm':'따뜻한 물 컵'})[k];
+ $('wqs').innerHTML=quizHTML(WQ,wHave,w.qa,nm);
+ const n=wSolved(),f=$('wfinal');
+ if(n<WQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 물의 상태 변화를 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['부피','무게','응결','증발','얼음','수증기'],a=w.fin,s=k=>sel('wf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>물은 얼면 ${s(0)} 가 늘어나지만 ${s(1)} 는 그대로예요. 물이 수증기로 변하는 것은 증발과 끓음이고, 수증기가 물로 변하는 것은 ${s(2)} 이에요.</p>`+
+  (wFinOk()?certHTML('물 탐정 인증서','물을 얼리고, 끓이고, 차가운 컵을 관찰해서 물의 상태 변화를 스스로 찾아냈기에 이 인증서를 드립니다.',iceChar().replace('<svg','<svg width="76" height="76"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(w.tab==='more') $('weq').innerHTML=`<h2>물의 세 가지 모습</h2><figure>${iceChar()}얼음 (고체)</figure><span class="op">⇄</span><figure>${drop()}물 (액체)</figure><span class="op">⇄</span><figure><svg viewBox="0 0 80 80" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M22 70 q-10 -14 0 -28 q10 -14 0 -28"/><path d="M40 70 q-10 -14 0 -28 q10 -14 0 -28"/><path d="M58 70 q-10 -14 0 -28 q10 -14 0 -28"/></g></svg>수증기 (기체)</figure><p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">얼음 → 물: 녹음 · 물 → 얼음: 얼음 · 물 → 수증기: 증발과 끓음 · 수증기 → 물: 응결</p>`;
+}
+
+function wRun(kind){
+ const w=S.w;if(WP)return;
+ WP={t:0};busy=true;drawWaterLab();
+ const svgOf=t=>kind==='evap'?evapSVG(t):condSVG(w.cup,t);
+ if(kind==='evap')sfx('bubble');else if(w.cup==='cold')sfx('tick');
+ animate(kind==='evap'?3200:3000,t=>{WP.t=t;const sv=document.querySelector('#wact .gbox>svg');if(sv)sv.outerHTML=svgOf(t)},()=>{
+  WP=null;busy=false;
+  const keys=kind==='evap'?['evap','boilfast']:['c-'+w.cup];
+  let first=false;keys.forEach(k=>{if(!w.obs[k]){first=true;w.obs[k]=1}});
+  sfx(first?'right':'pop');draw();save();
+ });
+}
+function wTemp(v){
+ const w=S.w,before=wState(w.T);w.T=v;w.weigh=false;const st=wState(v);
+ if(st!==before){
+  if(st==='ice'){sfx('clink');if(!w.obs.freeze){w.obs.freeze=1;sfx('right')}}
+  else if(st==='boil'){sfx('bubble');if(!w.obs.boil){w.obs.boil=1}}
+  else sfx('tick');
+  const b=$('beak');if(b){b.querySelector('svg').outerHTML=beakerSVG(w.T,false)}
+  $('wmsg').textContent=st==='ice'?'꽁꽁 얼었어요! 얼음 윗면이 몇 mL 눈금까지 올라왔는지 보세요.':st==='boil'?'100 °C! 물속에서 기포가 생기고 김이 올라와요.':'온도를 0 °C 아래로 내려서 얼려 보고, 100 °C까지 올려서 끓여 보세요. 저울로 무게도 재 봐요.';
+  $('wst').textContent={ice:'고체: 얼음',water:'액체: 물',boil:'액체가 기체(수증기)로: 끓음'}[st];
+  drawTabsFor('wtabs','w',w.tab,{book:`${wDone()}/8`,quiz:`${wSolved()}/4`});
+ } else {const b=$('beak');if(b)b.querySelector('svg').outerHTML=beakerSVG(w.T,false)}
+ $('wTv').textContent=v+' °C';$('wnote').textContent='온도 막대를 왼쪽으로 밀면 얼고, 오른쪽으로 밀면 끓어요.';
+}
+
 /* ---------- shared ---------- */
 function draw(){
- $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';
+ $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';$('water').hidden=S.view!=='water';
  document.querySelectorAll('.mute').forEach(b=>b.innerHTML=muteIcon());
  if(S.view==='home') drawHome();
  else if(S.view==='rust') drawRust();
  else if(S.view==='mag') drawMag();
+ else if(S.view==='water') drawWater();
  else drawGas();
 }
 function go(v){
@@ -1274,7 +1508,12 @@ document.addEventListener('click',e=>{
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
  if(ds.mute){S.mute=!S.mute;if(!S.mute)sfx('tab')}
- else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
+ else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
+ else if(t.id==='wevap'){wRun('evap');return}
+ else if(t.id==='wcond'){wRun('cond');return}
+ else if(ds.cup){S.w.cup=ds.cup;sfx('tab')}
  else if(ds.mact){S.m.act=ds.mact;sfx('tab')}
  else if(ds.obj){S.m.sel=ds.obj;S.m.pred=null;sfx('pop')}
  else if(ds.mpred!=null){S.m.pred=+ds.mpred;sfx('tick')}
@@ -1286,7 +1525,7 @@ document.addEventListener('click',e=>{
  else if(ds.add){if(S.slots.length<4&&!S.slots.some(s=>s.id===ds.add)){S.slots.push({id:ds.add,p:null});newIdx=S.slots.length-1;sfx('pop')}}
  else if(ds.rm!=null){S.slots.splice(+ds.rm,1);sfx('out')}
  else if(ds.q!=null){
-  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:Q;
+  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:Q;
   st[i]=st[i]||[];if(!st[i].includes(k)){st[i].push(k);sfx(k===QQ[i].a?'right':'wrong')}
  }
  else if(t.id==='go'){runTo(DAYS);return}
@@ -1303,27 +1542,30 @@ document.addEventListener('change',e=>{
  const t=e.target;
  if(t.dataset.f!=null){const was=finOk();S.fin[+t.dataset.f]=t.value;sfx(!was&&finOk()?'fanfare':'tab');drawQs();save();const el=$('f'+t.dataset.f);if(el)el.focus()}
  else if(t.dataset.gf!=null){const was=gFinOk();S.g.fin[+t.dataset.gf]=t.value;sfx(!was&&gFinOk()?'fanfare':'tab');drawGas();save();const el=$('gf'+t.dataset.gf);if(el)el.focus()}
+ else if(t.dataset.wf!=null){const was=wFinOk();S.w.fin[+t.dataset.wf]=t.value;sfx(!was&&wFinOk()?'fanfare':'tab');drawWater();save();const el=$('wf'+t.dataset.wf);if(el)el.focus()}
+ else if(t.dataset.wT!=null||t.id==='wT'){save();drawWater()}
  else if(t.dataset.mf!=null){const was=mFinOk();S.m.fin[+t.dataset.mf]=t.value;sfx(!was&&mFinOk()?'fanfare':'tab');drawMag();save();const el=$('mf'+t.dataset.mf);if(el)el.focus()}
  else if(t.dataset.rng!=null) save();
 });
 let lastTick=0;
 document.addEventListener('input',e=>{
- const t=e.target;if(t.dataset.rng==null) return;
+ const t=e.target;if(t.id==='wT'){wTemp(+t.value);return}
+ if(t.dataset.rng==null) return;
  const i=+t.dataset.rng,v=+t.value;
  S.slots[i].p=v;$('rv'+i).textContent=v+'%';
  if(Math.abs(v-lastTick)>=5){lastTick=v;sfx('tick')}
  drawCtrl();
 });
-const VIEWS=['rust','gas','mag'];
+const VIEWS=['rust','gas','mag','water'];
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v!==S.view&&!busy){S.view=v;draw()}});
 
 function start(d){
  let saved=null;
  try{saved=JSON.parse(localStorage.getItem('rustlab1'))}catch(e){}
  const src=(d&&d.slots)?d:saved;
- const defG=S.g,defM=S.m;
+ const defG=S.g,defM=S.m,defW=S.w;
  if(src) S=Object.assign(S,src);
- S.g=Object.assign({},defG,S.g||{});S.m=Object.assign({},defM,S.m||{});
+ S.g=Object.assign({},defG,S.g||{});S.m=Object.assign({},defM,S.m||{});S.w=Object.assign({},defW,S.w||{});
  S.run=false;T=S.day;
  if(!S.v2){S.slots.forEach(s=>{if(s.p!=null&&s.p<=2)s.p=[3,25,75][s.p]});S.v2=1}
  const h=location.hash.slice(1);
