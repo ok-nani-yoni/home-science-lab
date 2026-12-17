@@ -1,0 +1,26 @@
+{
+  "name": "우리집 과학실험실",
+  "short_name": "과학실험실",
+  "description": "초등 과학 실험 게임 모음 - 쇠못 녹, 여러 가지 기체, 물의 상태 변화, 자석의 이용",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4fd1",
+  "icons": [
+    {
+      "src": "icons/icon-192.png?v=20261217",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png?v=20261217",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
