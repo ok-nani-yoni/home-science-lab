@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121814 · 자매 캐릭터·실험 아이콘·안내 아일라 크기 확대, 배경음악 3곡 순차 재생, 앱 버전 v2.3 -->
+<!-- build 2026121815 · 배경음악 3곡을 무작위 순서로 재생(시작 곡 무작위·직전 곡은 건너뜀), 앱 버전 v2.3.1 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121814">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121814">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121814">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121814">
-<link rel="manifest" href="manifest.webmanifest?v=2026121814">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121815">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121815">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121815">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121815">
+<link rel="manifest" href="manifest.webmanifest?v=2026121815">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -467,7 +467,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.3</p></div>
+<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.3.1</p></div>
 </section>
 
 <section id="rust" hidden>
@@ -2549,9 +2549,9 @@ const readBgmVol=()=>{
 let bgmVol=readBgmVol();
 const bgmOn=()=>bgmVol>0;
 window.__sciSndOff=()=>!bgmOn();// 배경음악이 꺼져 있는지(참고용)
-const BGM_LIST=['./bgm.mp3','./bgm2.mp3','./bgm3.mp3'];// 3곡을 차례로 이어서 재생(1→2→3→1)
-let bgmIdx=0;
-const bgm=new Audio(BGM_LIST[0]);bgm.loop=false;bgm.preload='auto';bgm.volume=bgmVol;
+const BGM_LIST=['./bgm.mp3','./bgm2.mp3','./bgm3.mp3'];// 열 때 시작 곡을 무작위로 고르고, 한 곡이 끝나면 방금 곡을 뺀 나머지 두 곡 중 하나를 무작위로 골라 이어서 재생
+let bgmIdx=Math.floor(Math.random()*BGM_LIST.length);
+const bgm=new Audio(BGM_LIST[bgmIdx]);bgm.loop=false;bgm.preload='auto';bgm.volume=bgmVol;
 // 아이폰 사파리는 <audio>.volume 값을 무시한다: 그런 기기에서는 Web Audio gain으로 음량을 조절한다
 let BAC=null,BGAIN=null,bgmGainOn=location.search.indexOf('sciGain=1')>=0;
 try{bgm.volume=bgmVol;if(Math.abs(bgm.volume-bgmVol)>.02)bgmGainOn=true}catch(e){bgmGainOn=true}
@@ -2575,8 +2575,8 @@ const bgmApply=gesture=>{
 };
 const bgmSave=()=>{try{localStorage.setItem(BGM_VK,String(bgmVol));localStorage.setItem(BGM_KEY,bgmOn()?'1':'0')}catch(e){}};
 const bgmPlay=gesture=>{if(!bgmOn())return;bgmApply(gesture);const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
-// 곡이 끝나면 다음 곡으로 넘어간다. 같은 <audio> 요소의 src만 바꾸므로 Web Audio(gain) 연결도 그대로 이어진다.
-const bgmNext=()=>{bgmIdx=(bgmIdx+1)%BGM_LIST.length;bgm.loop=false;bgm.setAttribute('src',BGM_LIST[bgmIdx]);try{bgm.load()}catch(e){}bgmApply(false);const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
+// 곡이 끝나면 방금 곡은 빼고 나머지 두 곡 중 하나를 무작위로 골라 다음 곡을 튼다. 같은 <audio> 요소의 src만 바꾸므로 Web Audio(gain) 연결도 그대로 이어진다.
+const bgmNext=()=>{bgmIdx=(bgmIdx+1+Math.floor(Math.random()*(BGM_LIST.length-1)))%BGM_LIST.length;bgm.loop=false;bgm.setAttribute('src',BGM_LIST[bgmIdx]);try{bgm.load()}catch(e){}bgmApply(false);const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 bgm.addEventListener('ended',bgmNext);
 const setBgm=v=>{
  if(!(isFinite(v)&&v>=0&&v<=1))return;
