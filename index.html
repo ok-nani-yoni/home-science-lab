@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121819 · 병렬 회로 그림을 두 갈래 길로 바로잡음(전구 켜기 회로), 앱 버전 v2.3.5 -->
+<!-- build 2026121820 · 프리즘 회전·굴절 광선·무지개 연출 개선(빛과 색), 앱 버전 v2.3.6 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121819">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121819">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121819">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121819">
-<link rel="manifest" href="manifest.webmanifest?v=2026121819">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121820">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121820">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121820">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121820">
+<link rel="manifest" href="manifest.webmanifest?v=2026121820">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -705,7 +705,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.3.5</p></div>
+<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.3.6</p></div>
 </section>
 
 <section id="rust" hidden>
@@ -2287,26 +2287,79 @@ function liDrawMix(){
 function liPrismSVG(ang){
  const ok=ang>=32&&ang<=68;
  const cols=['#ff3b3b','#ff9a2e','#ffe14d','#4dd97a','#43b7ff','#5a5cff','#b45cff'];
- let s=`<svg viewBox="0 0 320 254" role="img" aria-label="프리즘을 지나는 빛">`;
- s+=`<rect x="4" y="4" width="312" height="246" rx="16" fill="#0a1020"/>`;
- s+=`<g transform="translate(16 120)"><rect width="44" height="26" rx="6" fill="#cfd6e4"/><rect x="36" y="3" width="11" height="20" rx="3" fill="#ffd34d"/></g>`;
- s+=`<rect x="120" y="128" width="70" height="10" rx="5" fill="#fff" opacity=".22"/>`;
- s+=`<path d="M60 133 L152 133" stroke="#ffffff" stroke-width="8" opacity=".9" stroke-linecap="round"/>`;
- s+=`<rect x="284" y="30" width="16" height="196" rx="4" fill="#f4f7ff"/>`;
- if(ok){
-  cols.forEach((c,i)=>{
-   const y=52+i*27;
-   s+=`<path d="M186 150 L284 ${y}" stroke="${c}" stroke-width="5" opacity=".9"/>`;
-   s+=`<rect x="284" y="${y-11}" width="16" height="22" fill="${c}"/>`;
-  });
-  s+=`<circle cx="152" cy="133" r="7" fill="#fff" opacity=".9"/>`;
- }else{
-  s+=`<path d="M152 133 L284 146" stroke="#ffffff" stroke-width="6" opacity=".55"/>`;
-  s+=`<circle cx="284" cy="146" r="7" fill="#fff" opacity=".7"/>`;
- }
- s+=`<path d="M158 62 L216 170 L100 170 Z" fill="#cfe9ff" opacity=".32" stroke="#dff4ff" stroke-width="3" stroke-linejoin="round"/>`;
- s+=`<text x="160" y="196" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="${ok?'#ffd34d':'#9aa6c8'}">${ok?'무지개가 생겼어요!':'빛이 그대로 지나가요'}</text>`;
- s+=`<text x="160" y="232" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#dfe7ff">각도 ${ang}°</text>`;
+ // 프리즘: 중심(158,130)을 기준으로 각도에 따라 회전하는 정삼각형
+ const CX=150,CY=112,R=56,rot=(ang-38)*Math.PI/180;
+ const P=[0,1,2].map(k=>{const t=-Math.PI/2+k*2*Math.PI/3+rot;return [CX+R*Math.cos(t),CY+R*Math.sin(t)]});
+ // 무지개 판정 구간(32~68°)에 가까울수록 1, 멀어지면 0 — 색이 갈라지는 정도
+ const f=ok?1:Math.max(0,1-Math.min(Math.abs(ang-32),Math.abs(ang-68))/12);
+ const BOX=[8,8,312,246],SCR=284,BY=112,N0=1.33;
+ const hitSeg=(o,d,a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9)return null;
+  const t=((a[0]-o[0])*ey-(a[1]-o[1])*ex)/den,u=((a[0]-o[0])*d[1]-(a[1]-o[1])*d[0])/den;return t>1e-6&&u>=0&&u<=1?t:null};
+ const firstHit=(o,d,skip)=>{let best=null;for(let k=0;k<3;k++){if(k===skip)continue;const t=hitSeg(o,d,P[k],P[(k+1)%3]);if(t!=null&&(!best||t<best.t))best={t,k}}return best};
+ const normal=k=>{const a=P[k],b=P[(k+1)%3],nx=b[1]-a[1],ny=-(b[0]-a[0]),l=Math.hypot(nx,ny),mx=(a[0]+b[0])/2-CX,my=(a[1]+b[1])/2-CY;return (nx*mx+ny*my)>0?[nx/l,ny/l]:[-nx/l,-ny/l]}; // 바깥쪽
+ const refr=(d,nrm,n1,n2)=>{let c=-(d[0]*nrm[0]+d[1]*nrm[1]),N=nrm;if(c<0){N=[-nrm[0],-nrm[1]];c=-c}
+  const r=n1/n2,k=1-r*r*(1-c*c);if(k<0)return null;const q=r*c-Math.sqrt(k);return [r*d[0]+q*N[0],r*d[1]+q*N[1]]};
+ const refl=(d,nrm)=>{const c=d[0]*nrm[0]+d[1]*nrm[1];return [d[0]-2*c*nrm[0],d[1]-2*c*nrm[1]]};
+ const toEdge=(o,d)=>{let t=1e9;if(d[0]>1e-9)t=Math.min(t,(Math.min(SCR,BOX[2])-o[0])/d[0]);if(d[0]<-1e-9)t=Math.min(t,(BOX[0]-o[0])/d[0]);
+  if(d[1]>1e-9)t=Math.min(t,(BOX[3]-o[1])/d[1]);if(d[1]<-1e-9)t=Math.min(t,(BOX[1]-o[1])/d[1]);return [o[0]+d[0]*t,o[1]+d[1]*t]};
+ // 빛 한 줄기를 따라간다: 손전등 → 프리즘 안(꺾임, 필요하면 안에서 반사) → 밖으로
+ const trace=n=>{
+  const o=[60,BY],d=[1,0],h=firstHit(o,d,-1);
+  if(!h) return {pts:[o,toEdge(o,d)],out:d};
+  let p=[o[0]+d[0]*h.t,o[1]+d[1]*h.t],dd=refr(d,normal(h.k),1,n)||refl(d,normal(h.k)),k=h.k;
+  const pts=[o,p];
+  for(let b=0;b<4;b++){
+   const g=firstHit(p,dd,k); if(!g) break;
+   const q=[p[0]+dd[0]*g.t,p[1]+dd[1]*g.t],nn=normal(g.k),out=refr(dd,nn,n,1);
+   pts.push(q);
+   if(out){const e=toEdge(q,out);pts.push(e);return {pts,out}}
+   p=q;dd=refl(dd,nn);k=g.k;
+  }
+  return {pts,out:dd};
+ };
+ let s=`<svg viewBox="0 0 320 254" role="img" aria-label="프리즘을 지나는 빛, 각도 ${ang}도">`;
+ s+=`<defs><linearGradient id="pgGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f6ff" stop-opacity=".55"/><stop offset=".45" stop-color="#9fd3ff" stop-opacity=".18"/><stop offset="1" stop-color="#5aa0e6" stop-opacity=".35"/></linearGradient>`+
+  `<radialGradient id="pgBg" cx=".45" cy=".45" r=".75"><stop offset="0" stop-color="#16213f"/><stop offset="1" stop-color="#070b17"/></radialGradient>`+
+  `<linearGradient id="pgTorch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2fa"/><stop offset="1" stop-color="#9aa6c8"/></linearGradient>`+
+  `<filter id="pgGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>`;
+ s+=`<rect x="4" y="4" width="312" height="246" rx="16" fill="url(#pgBg)"/>`;
+ // 스크린(흰 종이판)
+ s+=`<rect x="${SCR-2}" y="28" width="20" height="200" rx="5" fill="#2a3557"/><rect x="${SCR}" y="30" width="16" height="196" rx="4" fill="#eef2fb"/>`;
+ // 손전등
+ s+=`<g transform="translate(14 ${BY-14})"><rect x="0" y="4" width="34" height="20" rx="5" fill="url(#pgTorch)"/><rect x="6" y="7" width="8" height="5" rx="2" fill="#e63946"/><path d="M34 2 L46 -1 L46 29 L34 26 Z" fill="#cfd6e4"/><rect x="44" y="0" width="5" height="28" rx="2" fill="#ffe58a"/></g>`;
+ const pathD=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ const W=trace(N0);
+ // 흰 빛: 손전등에서 프리즘까지는 늘 하얗고, 판정 구간에서 멀수록 밖으로 나가는 빛도 하얗다
+ s+=`<path d="${pathD(W.pts.slice(0,2))}" stroke="#fff6c8" stroke-width="14" opacity=".35" filter="url(#pgGlow)" fill="none"/>`;
+ s+=`<path d="${pathD(W.pts.slice(0,2))}" stroke="#ffffff" stroke-width="6" opacity=".95" stroke-linecap="round" fill="none"/>`;
+ if(f<1) s+=`<path d="${pathD(W.pts.slice(1))}" stroke="#ffffff" stroke-width="6" opacity="${(.6*(1-f)).toFixed(2)}" stroke-linejoin="round" fill="none"/>`;
+ // 색깔마다 꺾이는 정도(굴절률)를 조금씩 다르게: 빨강이 가장 덜, 보라가 가장 많이 꺾인다
+ if(f>0) cols.forEach((c,i)=>{
+  const T=trace(N0+(i-3)*.035*f),e=T.pts[T.pts.length-1];
+  const d=pathD(T.pts.slice(1));
+  s+=`<path d="${d}" stroke="${c}" stroke-width="${(5+4*f).toFixed(1)}" opacity="${(.35*f).toFixed(2)}" filter="url(#pgGlow)" stroke-linejoin="round" fill="none"/>`;
+  s+=`<path d="${d}" stroke="${c}" stroke-width="${(1.6+1.8*f).toFixed(1)}" opacity="${(.95*f).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
+  if(Math.abs(e[0]-SCR)<.5&&e[1]>30&&e[1]<226){
+   s+=`<ellipse cx="${SCR+8}" cy="${e[1].toFixed(1)}" rx="12" ry="9" fill="${c}" opacity="${(.45*f).toFixed(2)}" filter="url(#pgGlow)"/>`;
+   s+=`<rect x="${SCR}" y="${(e[1]-5).toFixed(1)}" width="16" height="10" rx="2" fill="${c}" opacity="${f.toFixed(2)}"/>`;
+  }
+ });
+ const we=W.pts[W.pts.length-1];
+ if(f<1&&Math.abs(we[0]-SCR)<.5&&we[1]>30&&we[1]<226) s+=`<circle cx="${SCR}" cy="${we[1].toFixed(1)}" r="7" fill="#fff" opacity="${(.75*(1-f)).toFixed(2)}"/>`;
+ s+=`<circle cx="${W.pts[1][0].toFixed(1)}" cy="${W.pts[1][1].toFixed(1)}" r="6" fill="#fff" opacity=".85"/>`;
+ // 프리즘(빛 위에 반투명 유리로 덮는다)
+ const C=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],ins=(p,k)=>[C[0]+(p[0]-C[0])*k,C[1]+(p[1]-C[1])*k];
+ s+=`<path d="${pathD(P)} Z" transform="translate(3 5)" fill="#000" opacity=".28" filter="url(#pgGlow)"/>`;
+ s+=`<path d="${pathD(P)} Z" fill="url(#pgGlass)" stroke="#e6f6ff" stroke-width="2.4" stroke-linejoin="round"/>`;
+ s+=`<path d="${pathD(P.map(p=>ins(p,.78)))} Z" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.2" stroke-linejoin="round"/>`;
+ // 유리 반짝임: 꼭짓점 근처 빗면 하이라이트
+ const a0=P[0],a2=P[2],h1=[a0[0]+(a2[0]-a0[0])*.18,a0[1]+(a2[1]-a0[1])*.18],h2=[a0[0]+(a2[0]-a0[0])*.55,a0[1]+(a2[1]-a0[1])*.55];
+ const hi=p=>[p[0]+(C[0]-p[0])*.14,p[1]+(C[1]-p[1])*.14];
+ s+=`<path d="${pathD([hi(h1),hi(h2)])}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+ s+=`<circle cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="2.2" fill="#ffffff" opacity=".35"/>`;
+ const msg=ok?'무지개가 생겼어요!':f>0?'색이 조금씩 갈라지기 시작해요':'빛이 하얗게 지나가요';
+ s+=`<text x="20" y="30" font-family="Jua,sans-serif" font-size="15" fill="${ok?'#ffd34d':'#9aa6c8'}">${msg}</text>`;
+ s+=`<text x="20" y="236" font-family="Jua,sans-serif" font-size="14" fill="#dfe7ff">각도 ${ang}°</text>`;
  return s+`</svg>`;
 }
 function liRefresh(){
