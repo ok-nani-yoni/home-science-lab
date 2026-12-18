@@ -2430,7 +2430,7 @@ const setBgm=v=>{
  bgmVol=v;bgmApply();bgmSave();bgmSync();
  if(bgmOn()){bgmWoke=false;bgmPlay()}else bgm.pause();
 };
-window.__sciBgm={vol:()=>bgmVol,set:v=>setBgm(v),prev:()=>bgmPrev,gainOn:()=>bgmGainOn,gain:()=>BGAIN?BGAIN.gain.value:null};
+window.__sciBgm={vol:()=>bgmVol,set:v=>setBgm(v),prev:()=>bgmPrev,gainOn:()=>bgmGainOn,gain:()=>BGAIN?BGAIN.gain.value:null,pos:()=>bgm.currentTime,playing:()=>!bgm.paused&&bgm.currentTime>0,ctx:()=>BAC?BAC.state:null};
 const bgmToggle=()=>{if(bgmOn()&&bgm.paused){bgmWoke=false;bgmPlay();return}setBgm(bgmOn()?0:(bgmPrev||.55))};
 const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();bgmToggle()});bgmBtns.push(b);return b};
 document.querySelectorAll('.topright').forEach(h=>h.insertBefore(bgmMake(),h.firstChild));
