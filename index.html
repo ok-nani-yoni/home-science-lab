@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121821 · 실험실·기록장·안전 약속 하단 플로팅 독 추가, 앱 버전 v2.4 -->
+<!-- build 2026121822 · 홈 상단 중복 설정 버튼 제거(하단 독 설정 탭 유지), 앱 버전 v2.4.1 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121820">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121820">
@@ -199,7 +199,6 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 @media(max-width:1150px){.poster{display:none}}
 @media(max-width:980px){.hometop{flex-wrap:wrap}.homechars{width:100%;margin:2px auto 0}.homechars svg{height:clamp(190px,31vw,242px)}}
 @media(max-width:620px){.poster{display:none}.hometop{padding-top:calc(64px + env(safe-area-inset-top,0px))}.homechars svg{height:clamp(170px,48.5vw,232px)}}
-.topright{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(4vw,16px);z-index:2;display:flex;align-items:center;gap:8px}
 .eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--wall);color:#fff;border-radius:22px;padding:20px;margin-bottom:20px}
 .eq figure{margin:0;text-align:center;font-family:Jua,sans-serif;font-size:17px}
 .eq figure svg{height:90px;width:auto;display:block;margin:0 auto 4px}
@@ -747,13 +746,12 @@ body.hasdock .dview{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))
 <g fill="#6a3f1f"><rect x="40" y="620" width="340" height="150" rx="8"/><rect x="430" y="620" width="340" height="150" rx="8"/><rect x="820" y="620" width="340" height="150" rx="8"/></g>
 <g fill="#c98b52"><rect x="190" y="640" width="40" height="8" rx="4"/><rect x="580" y="640" width="40" height="8" rx="4"/><rect x="970" y="640" width="40" height="8" rx="4"/></g>
 </svg>
-<div class="topright"></div>
 <div class="wrap hometop">
 <div><h1>우리집 과학실험실</h1>
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.4</p></div>
+<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.4.1</p></div>
 </section>
 
 <section id="rust" hidden>
@@ -1416,7 +1414,6 @@ const setClose=()=>{const m=$('setbg');if(!m)return;m.hidden=true;document.body.
 const openSet=()=>{const m=$('setbg');if(!m)return;refreshSoundUI();m.hidden=false;document.body.style.overflow='hidden';const b=m.querySelector('.sheetbox');if(b)b.scrollTop=0};
 const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const gearMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.innerHTML=GEAR;b.setAttribute('aria-label','설정');b.title='설정';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openSet()});return b};
-document.querySelectorAll('.topright').forEach(h=>h.appendChild(gearMake()));
 document.querySelectorAll('.bar .wrap').forEach(h=>{if(h.querySelector('.back'))h.appendChild(gearMake())});
 $('setclose')?.addEventListener('click',setClose);
 $('setbg')?.addEventListener('click',e=>{if(e.target===$('setbg'))setClose()});
@@ -2857,7 +2854,7 @@ $('dock').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  e.stopPropagation();
  const k=b.dataset.dock;
- if(k==='set'){const g=document.querySelector('#home .topright .bgmt');if(g)g.click();return}
+ if(k==='set'){openSet();return}
  if(k==='today'){dockToday();return}
  if(k===S.view){window.scrollTo({top:0,behavior:'smooth'});return}
  go(k);
