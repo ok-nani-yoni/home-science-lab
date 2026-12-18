@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121822 · 홈 상단 중복 설정 버튼 제거(하단 독 설정 탭 유지), 앱 버전 v2.4.1 -->
+<!-- build 2026121823 · 홈 화면 한 화면 고정 + 실험 카드 가로 스냅 캐러셀(인디케이터 점 7개), 앱 버전 v2.5 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121820">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121820">
@@ -42,22 +42,32 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 [hidden]{display:none!important}
 
-#home{position:relative;min-height:100%;overflow:hidden;background:#1f4fd1;color:#fff;display:flex;flex-direction:column}
+#home{position:relative;height:100dvh;min-height:0;overflow:hidden;background:#1f4fd1;color:#fff;display:flex;flex-direction:column}
+html.homeon,html.homeon body{height:100dvh;overflow:hidden}
 #room{position:absolute;inset:0;width:100%;height:100%}
 .hometop{position:relative;padding-top:calc(clamp(24px,5vh,56px) + env(safe-area-inset-top,0px));width:100%}
 .hometop p{color:#e3eaff;font-size:17px}
-.stations{position:relative;margin-top:auto;padding-bottom:clamp(24px,7vh,64px);width:100%}
+/* 홈 화면: 한 화면(100dvh) 고정 + 가운데 실험 카드 가로 스냅 캐러셀 */
+.stations{position:relative;flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 /* 앱 버전 표기: 홈 맨 아래 작고 은은하게 */
-.ver{position:relative;margin:16px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.02em;text-shadow:0 1px 6px rgba(10,30,100,.45)}
-.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end}
-.stn{border:0;background:#fff;color:#141a2e;border-radius:20px 20px 8px 8px;padding:11px 8px 10px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;transition:transform .15s}
+.ver{position:relative;margin:6px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.8);letter-spacing:.02em;text-shadow:0 1px 6px rgba(10,30,100,.45)}
+.st{--cw:min(66vw,300px);display:flex;align-items:stretch;gap:14px;width:100%;flex:1 1 auto;min-height:0;max-height:332px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px calc((100% - var(--cw))/2) 16px}
+.st::-webkit-scrollbar{display:none}
+.stn{flex:0 0 var(--cw);width:var(--cw);border:0;background:#fff;color:#141a2e;border-radius:24px 24px 12px 12px;padding:12px 10px 10px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:44px;scroll-snap-align:center;scroll-snap-stop:always;transform:scale(.93);opacity:.8;transition:transform .22s ease,opacity .22s ease}
+.stn.cur{transform:none;opacity:1;box-shadow:0 10px 0 rgba(0,0,0,.24),0 12px 26px rgba(8,24,80,.3)}
 .stn:hover:not(:disabled){transform:translateY(-6px)}
-.stn svg{width:min(100%,120px);height:auto;flex:none;overflow:visible}
-.stn b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(15px,1.9vw,20px);line-height:1.15;min-height:2.4em;display:flex;align-items:center;justify-content:center;word-break:keep-all}
-.stn small{font-size:12px;color:#4a5375;line-height:1.35}
-.stn .tag{background:var(--rust);color:#fff;border-radius:99px;padding:2px 11px;font-size:13px;font-weight:700}
+.stn svg{width:min(100%,112px);height:auto;max-height:112px;flex:0 1 auto;min-height:0;overflow:visible}
+.stn b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(17px,2vw,20px);line-height:1.15;min-height:2.2em;display:flex;align-items:center;justify-content:center;word-break:keep-all}
+.stn small{font-size:12.5px;color:#4a5375;line-height:1.35}
+.stn .tag{background:var(--rust);color:#fff;border-radius:99px;padding:2px 12px;font-size:13.5px;font-weight:700}
 .stn:disabled{background:rgba(255,255,255,.75);cursor:default}
 .stn:disabled .tag{background:#9aa6c8}
+/* 현재 실험 위치 점 인디케이터 */
+.stdots{position:relative;display:flex;justify-content:center;align-items:center;flex:none;align-self:center;padding:0 8px;border-radius:99px;background:#1b2f6e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 2px 8px rgba(8,20,60,.25)}
+.stdots button{all:unset;box-sizing:border-box;width:26px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stdots button::before{content:"";display:block;width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .22s,background .22s}
+.stdots button.on::before{width:22px;background:#fff}
+.stdots button:focus-visible{outline:3px solid #ffb41f;outline-offset:1px;border-radius:8px}
 
 .bar{background:var(--wall);color:#fff;position:sticky;top:0;z-index:5}
 .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:8px}
@@ -369,9 +379,6 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 @keyframes bb{to{transform:translateY(-86px);opacity:.1}}.bb{animation:bb 1.2s linear infinite}
 @keyframes stm{from{transform:translateY(0);opacity:.8}to{transform:translateY(-26px);opacity:0}}.stm{animation:stm 2s linear infinite}
 .wbk .bc2{flex-direction:column;align-items:flex-start;gap:4px}.wbk .bc2 span{text-align:left;color:var(--rust)}.wbk .bc2.no span{color:var(--soft)}
-.st{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-@media(max-width:1100px){.st{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:620px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .stn .lv{flex:none;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;color:#fff;background:#2f9e63;line-height:1.5;white-space:nowrap}
 .stn .lv2{background:#e08a1e}
@@ -649,7 +656,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 
 
 /* ---------- 하단 플로팅 독 (실험실·기록장·안전 약속에서만 보임, 개별 실험 화면에서는 숨김) ---------- */
-body.hasdock #home .stations{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body.hasdock #home .stations{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 body.hasdock .dview{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;width:min(calc(100% - 24px),520px);height:66px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px;border-radius:33px;background:light-dark(rgba(255,255,255,.86),rgba(22,32,70,.86));-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid light-dark(rgba(255,255,255,.95),rgba(120,150,255,.22));box-shadow:0 10px 30px rgba(10,30,100,.22),0 2px 6px rgba(10,30,100,.1);animation:dockIn .42s cubic-bezier(.34,1.56,.64,1)}
 .dock[hidden]{display:none}
@@ -695,6 +702,22 @@ body.hasdock .dview{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))
 .sexp b{font-family:Jua,sans-serif;font-weight:400;font-size:17px;display:block}
 .sexp p{margin:0;font-size:14.5px;color:var(--soft)}
 .dview h2.sh{font-size:22px;margin:4px 0 10px}
+/* 짧은 화면(예: 375x667)에서도 홈 카드가 온전히 보이도록 위·아래 여백을 줄인다 */
+@media(max-height:740px){
+.hometop{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.hometop h1{font-size:27px}
+.hometop p{font-size:14px;margin:.1em 0 .2em}
+.homechars{margin-top:0}
+.homechars svg{height:clamp(110px,34vw,160px)}
+.stations{gap:2px}
+body.hasdock #home .stations{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.stn{padding:10px 8px 8px}
+.stn b{font-size:16px;min-height:2.1em}
+.stn small{font-size:11.5px}
+.stn .tag{font-size:12.5px;padding:2px 11px}
+.stdots button{height:26px}
+.ver{margin-top:2px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -751,7 +774,7 @@ body.hasdock .dview{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.4.1</p></div>
+<div class="stations"><div class="st" id="st" role="group" aria-label="실험 고르기"></div><div class="stdots" id="stdots" role="group" aria-label="실험 위치"></div><p class="ver">앱 버전 v2.5</p></div>
 </section>
 
 <section id="rust" hidden>
@@ -1609,6 +1632,42 @@ const EXPICON={
   `<circle cx="14" cy="86" r="3" fill="#eb5f52" stroke-width="1.8"/><circle cx="86" cy="86" r="3" fill="#3ea8ea" stroke-width="1.8"/>`+
  `</g></svg>`
 };
+/* ---------- 홈 실험 카드 가로 스냅 캐러셀 ---------- */
+let homeIdx=0,homeRaf=0,homeTarget=null,homeTT=0;
+function homeMark(i){
+ homeIdx=i;
+ const st=$('st');if(!st)return;
+ st.querySelectorAll('.stn').forEach((el,k)=>el.classList.toggle('cur',k===i));
+ const dots=$('stdots');if(dots)dots.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+}
+function homeGo(i,smooth){
+ const st=$('st');if(!st)return;
+ const cards=st.querySelectorAll('.stn');if(!cards.length)return;
+ i=Math.max(0,Math.min(cards.length-1,i));
+ const c=cards[i];
+ homeMark(i);
+ if(smooth){homeTarget=i;clearTimeout(homeTT);homeTT=setTimeout(()=>{homeTarget=null;homeSync()},900)}
+ const left=st.scrollLeft+c.getBoundingClientRect().left-st.getBoundingClientRect().left-(st.clientWidth-c.offsetWidth)/2;
+ try{st.scrollTo({left,behavior:smooth?'smooth':'auto'})}catch(e){st.scrollLeft=left}
+}
+function homeSync(){
+ const st=$('st');if(!st)return;
+ const cards=st.querySelectorAll('.stn');if(!cards.length)return;
+ const sr=st.getBoundingClientRect(),mid=sr.left+st.clientWidth/2;
+ let best=0,bd=1e9;
+ cards.forEach((c,k)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=k}});
+ if(homeTarget!=null){if(best===homeTarget)homeTarget=null;else return}
+ if(best!==homeIdx)homeMark(best);
+}
+function homeRender(){
+ const st=$('st'),dots=$('stdots');if(!st)return;
+ const cards=[...st.querySelectorAll('.stn')];
+ homeIdx=Math.max(0,Math.min(homeIdx,cards.length-1));
+ if(dots)dots.innerHTML=cards.map((c,k)=>{const n=c.querySelector('b')?c.querySelector('b').textContent:'실험';return `<button type="button" data-cd="${k}" aria-label="${k+1}번째 실험: ${n}"${k===homeIdx?' class="on" aria-current="true"':''}></button>`}).join('');
+ homeGo(homeIdx,false);
+}
+$('st').addEventListener('scroll',()=>{if(homeRaf)return;homeRaf=requestAnimationFrame(()=>{homeRaf=0;homeSync()})},{passive:true});
+window.addEventListener('resize',()=>{if(S.view==='home')homeGo(homeIdx,false)});
 function drawHome(){
  const done=Object.keys(S.nb).length,g=S.g,gt=Object.keys(g.obs).length;
  const hc=$('homechars');if(!hc.dataset.k){hc.innerHTML=heroSisters();hc.dataset.k='1'}
@@ -1620,6 +1679,7 @@ function drawHome(){
   `<button class="stn" data-go="light">${EXPICON.light}<span class="lv lv2">보통 · 3~4학년</span><b>빛과 색</b><small>기록 ${liDone()}/8 · 결론 ${liSolved()}/4</small><span class="tag">${liDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="density">${EXPICON.density}<span class="lv">쉬움 · 1~2학년</span><b>밀도 탑 쌓기</b><small>기록 ${dDone()}/9 · 결론 ${dSolved()}/4</small><span class="tag">${dDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="circuit">${EXPICON.circuit}<span class="lv lv2">보통 · 3~4학년</span><b>전구 켜기</b><small>기록 ${ciDone()}/5 · 결론 ${ciSolved()}/4</small><span class="tag">${ciDone()?'이어서 하기':'새 실험!'}</span></button>`;
+ homeRender();
 }
 
 
@@ -2799,6 +2859,7 @@ function draw(){
  $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';$('water').hidden=S.view!=='water';
  $('light').hidden=S.view!=='light';$('density').hidden=S.view!=='density';$('circuit').hidden=S.view!=='circuit';
  $('records').hidden=S.view!=='records';$('safety').hidden=S.view!=='safety';
+ document.documentElement.classList.toggle('homeon',S.view==='home');
  dockSync();
  if(S.view==='home') drawHome();
  else if(S.view==='records') drawRecords();
@@ -2892,6 +2953,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t||t.disabled) return;
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
+ else if(ds.cd!=null){homeGo(+ds.cd,true);sfx('tab');return}
  else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
  else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
  else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
