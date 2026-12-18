@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121810 · 설정 시트(배경음악·효과음 음량, 기록 저장/불러오기/지우기), 상단은 ⚙️ 하나만 -->
+<!-- build 2026121811 · 설정 시트(배경음악·효과음 음량, 기록 저장/불러오기/지우기), 상단은 ⚙️ 하나만 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121810">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121810">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121810">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121810">
-<link rel="manifest" href="manifest.webmanifest?v=2026121810">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121811">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121811">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121811">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121811">
+<link rel="manifest" href="manifest.webmanifest?v=2026121811">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -160,6 +160,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .mini-l span{color:#ffd34d;font-weight:700}
 .bgmt{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:40px;min-height:40px;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1;flex:none;-webkit-tap-highlight-color:transparent}
 .bgmt.off{opacity:.6;filter:grayscale(1)}
+.bgmt svg{width:22px;height:22px;display:block}
 @media(max-width:430px){.bar .wrap{gap:8px}.bar h1{font-size:20px}}
 /* ---- 설정 시트(라이트 테마 고정) ---- */
 .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,18,54,.55);color-scheme:light;color:#141a2e}
@@ -1023,7 +1024,8 @@ function setSfxVol(v,preview){
 }
 const setClose=()=>{const m=$('setbg');if(!m)return;m.hidden=true;document.body.style.overflow=''};
 const openSet=()=>{const m=$('setbg');if(!m)return;refreshSoundUI();m.hidden=false;document.body.style.overflow='hidden';const b=m.querySelector('.sheetbox');if(b)b.scrollTop=0};
-const gearMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.textContent='⚙️';b.setAttribute('aria-label','설정');b.title='설정';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openSet()});return b};
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+const gearMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.innerHTML=GEAR;b.setAttribute('aria-label','설정');b.title='설정';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openSet()});return b};
 document.querySelectorAll('.topright').forEach(h=>h.appendChild(gearMake()));
 document.querySelectorAll('.bar .wrap').forEach(h=>{if(h.querySelector('.back'))h.appendChild(gearMake())});
 $('setclose')?.addEventListener('click',setClose);
