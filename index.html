@@ -170,22 +170,22 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 @keyframes sheetup{from{transform:translateY(28px);opacity:.5}}
 .sheethd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .sheethd h2{font-size:23px;color:#141a2e}
-.x{border:0;background:#eef1fa;color:#141a2e;width:40px;height:40px;border-radius:50%;font-size:17px;line-height:1;flex:none}
-.sets{border-top:1px solid #e3e8f5;padding-top:14px;margin-top:14px}
-.sets h3{font-size:18px;color:#1f4fd1;margin-bottom:10px}
-.row{background:#f5f7ff;border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.rowh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
-.rowh b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#141a2e}
-.rowh .cur{font-size:13.5px;color:#4a5375}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.chips button{border:2px solid #d5dcf2;background:#fff;color:#4a5375;border-radius:12px;min-height:44px;font-size:15px;font-weight:700;padding:0 2px}
-.chips button.on{border-color:#1f4fd1;background:#1f4fd1;color:#fff;box-shadow:0 3px 0 rgba(31,79,209,.22)}
-.hint{font-size:13.5px;color:#4a5375;margin:4px 0 0;line-height:1.5}
-.btns{display:grid;gap:8px}
-.btns button,.rst{border:0;border-radius:14px;min-height:48px;padding:0 14px;font-size:15.5px;font-weight:700;background:#eaf0ff;color:#1c3aa8;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.danger{margin-top:12px;border-top:1px dashed #e3e8f5;padding-top:12px}
+.sx{border:0;background:#eef1fa;color:#141a2e;width:40px;height:40px;border-radius:50%;font-size:17px;line-height:1;flex:none}
+.ssets{border-top:1px solid #e3e8f5;padding-top:14px;margin-top:14px}
+.ssets h3{font-size:18px;color:#1f4fd1;margin-bottom:10px}
+.srow{background:#f5f7ff;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.srowh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.srowh b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#141a2e}
+.srowh .cur{font-size:13.5px;color:#4a5375}
+.schips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.schips button{border:2px solid #d5dcf2;background:#fff;color:#4a5375;border-radius:12px;min-height:44px;font-size:15px;font-weight:700;padding:0 2px}
+.schips button.on{border-color:#1f4fd1;background:#1f4fd1;color:#fff;box-shadow:0 3px 0 rgba(31,79,209,.22)}
+.shint{font-size:13.5px;color:#4a5375;margin:4px 0 0;line-height:1.5}
+.sbtns{display:grid;gap:8px}
+.sbtns button,.rst{border:0;border-radius:14px;min-height:48px;padding:0 14px;font-size:15.5px;font-weight:700;background:#eaf0ff;color:#1c3aa8;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.sdanger{margin-top:12px;border-top:1px dashed #e3e8f5;padding-top:12px}
 .rst{background:#fff1ee;color:#b3361a}
-.foot{font-size:12.5px;color:#7a83a0;margin:14px 0 0;line-height:1.5}
+.sfoot{font-size:12.5px;color:#7a83a0;margin:14px 0 0;line-height:1.5}
 .say{display:flex;gap:10px;align-items:center;background:#ffe9dc;color:#5a1d08;border-radius:16px;padding:8px 14px;margin:-6px 0 14px}
 .say svg{flex:none;width:52px;height:52px}
 .say p{margin:0;font-size:15px}
@@ -886,30 +886,30 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 
 <div class="sheet" id="setbg" hidden>
 <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="settitle">
-<div class="sheethd"><h2 id="settitle">⚙️ 설정</h2><button type="button" class="x" id="setclose" aria-label="설정 닫기">✕</button></div>
-<section class="sets">
+<div class="sheethd"><h2 id="settitle">⚙️ 설정</h2><button type="button" class="sx" id="setclose" aria-label="설정 닫기">✕</button></div>
+<section class="ssets">
 <h3>소리 &amp; 음량</h3>
-<div class="row">
-<div class="rowh"><b>배경음악</b><span class="cur" id="bgmcur">작게</span></div>
-<div class="chips" id="bgmchips" role="group" aria-label="배경음악 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
+<div class="srow">
+<div class="srowh"><b>배경음악</b><span class="cur" id="bgmcur">작게</span></div>
+<div class="schips" id="bgmchips" role="group" aria-label="배경음악 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
 </div>
-<div class="row">
-<div class="rowh"><b>효과음</b><span class="cur" id="sfxcur">보통</span></div>
-<div class="chips" id="sfxchips" role="group" aria-label="효과음 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
-<p class="hint">실험을 할 때 나는 소리예요. 단계를 고르면 그 소리로 한 번 들려줘요.</p>
+<div class="srow">
+<div class="srowh"><b>효과음</b><span class="cur" id="sfxcur">보통</span></div>
+<div class="schips" id="sfxchips" role="group" aria-label="효과음 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
+<p class="shint">실험을 할 때 나는 소리예요. 단계를 고르면 그 소리로 한 번 들려줘요.</p>
 </div>
 </section>
-<section class="sets">
+<section class="ssets">
 <h3>실험 기록</h3>
-<div class="btns">
+<div class="sbtns">
 <button type="button" id="bksave">💾 기록 파일로 저장</button>
 <button type="button" id="bkload">📂 기록 파일 불러오기</button>
 </div>
 <input type="file" id="bkfile" accept="application/json,.json" hidden>
-<p class="hint" id="bkinfo">실험 진행과 기록장 내용이 이 기기에 저장돼 있어요.</p>
-<div class="danger"><button type="button" class="rst" id="bkreset">🗑 기록 모두 지우기</button></div>
+<p class="shint" id="bkinfo">실험 진행과 기록장 내용이 이 기기에 저장돼 있어요.</p>
+<div class="sdanger"><button type="button" class="rst" id="bkreset">🗑 기록 모두 지우기</button></div>
 </section>
-<p class="foot">기록은 이 브라우저에만 저장돼요. 홈 화면 아이콘을 지우면 기록도 함께 지워질 수 있어요.</p>
+<p class="sfoot">기록은 이 브라우저에만 저장돼요. 홈 화면 아이콘을 지우면 기록도 함께 지워질 수 있어요.</p>
 </div>
 </div>
 
