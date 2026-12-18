@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121800 · 7 experiments added: light, density, circuit -->
+<!-- build 2026121809 · 설정 시트(배경음악·효과음 음량, 기록 저장/불러오기/지우기) -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121800">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121800">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121800">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121800">
-<link rel="manifest" href="manifest.webmanifest?v=2026121800">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121809">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121809">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121809">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121809">
+<link rel="manifest" href="manifest.webmanifest?v=2026121809">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -162,6 +162,30 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .mute svg{width:22px;height:22px}
 .bgmt{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;min-width:40px;min-height:40px;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1;flex:none;-webkit-tap-highlight-color:transparent}
 .bgmt.off{opacity:.6;filter:grayscale(1)}
+@media(max-width:620px){.mute{font-size:0;min-width:40px;width:40px;padding:0;gap:0}}
+/* ---- 설정 시트(라이트 테마 고정) ---- */
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,18,54,.55);color-scheme:light;color:#141a2e}
+.sheetbox{background:#fff;width:100%;max-width:440px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetup .22s ease-out}
+@media(min-width:560px){.sheet{align-items:center;padding:24px}.sheetbox{border-radius:22px;max-height:86vh}}
+@keyframes sheetup{from{transform:translateY(28px);opacity:.5}}
+.sheethd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sheethd h2{font-size:23px;color:#141a2e}
+.x{border:0;background:#eef1fa;color:#141a2e;width:40px;height:40px;border-radius:50%;font-size:17px;line-height:1;flex:none}
+.sets{border-top:1px solid #e3e8f5;padding-top:14px;margin-top:14px}
+.sets h3{font-size:18px;color:#1f4fd1;margin-bottom:10px}
+.row{background:#f5f7ff;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rowh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.rowh b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#141a2e}
+.rowh .cur{font-size:13.5px;color:#4a5375}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips button{border:2px solid #d5dcf2;background:#fff;color:#4a5375;border-radius:12px;min-height:44px;font-size:15px;font-weight:700;padding:0 2px}
+.chips button.on{border-color:#1f4fd1;background:#1f4fd1;color:#fff;box-shadow:0 3px 0 rgba(31,79,209,.22)}
+.hint{font-size:13.5px;color:#4a5375;margin:4px 0 0;line-height:1.5}
+.btns{display:grid;gap:8px}
+.btns button,.rst{border:0;border-radius:14px;min-height:48px;padding:0 14px;font-size:15.5px;font-weight:700;background:#eaf0ff;color:#1c3aa8;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.danger{margin-top:12px;border-top:1px dashed #e3e8f5;padding-top:12px}
+.rst{background:#fff1ee;color:#b3361a}
+.foot{font-size:12.5px;color:#7a83a0;margin:14px 0 0;line-height:1.5}
 .say{display:flex;gap:10px;align-items:center;background:#ffe9dc;color:#5a1d08;border-radius:16px;padding:8px 14px;margin:-6px 0 14px}
 .say svg{flex:none;width:52px;height:52px}
 .say p{margin:0;font-size:15px}
@@ -860,6 +884,35 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 </div>
 </section>
 
+<div class="sheet" id="setbg" hidden>
+<div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="settitle">
+<div class="sheethd"><h2 id="settitle">⚙️ 설정</h2><button type="button" class="x" id="setclose" aria-label="설정 닫기">✕</button></div>
+<section class="sets">
+<h3>소리 &amp; 음량</h3>
+<div class="row">
+<div class="rowh"><b>배경음악</b><span class="cur" id="bgmcur">작게</span></div>
+<div class="chips" id="bgmchips" role="group" aria-label="배경음악 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
+</div>
+<div class="row">
+<div class="rowh"><b>효과음</b><span class="cur" id="sfxcur">보통</span></div>
+<div class="chips" id="sfxchips" role="group" aria-label="효과음 음량"><button type="button" data-lv="0" aria-pressed="false">끔</button><button type="button" data-lv="1" aria-pressed="false">작게</button><button type="button" data-lv="2" aria-pressed="false">보통</button><button type="button" data-lv="3" aria-pressed="false">크게</button></div>
+<p class="hint">실험을 할 때 나는 소리예요. 단계를 고르면 그 소리로 한 번 들려줘요.</p>
+</div>
+</section>
+<section class="sets">
+<h3>실험 기록</h3>
+<div class="btns">
+<button type="button" id="bksave">💾 기록 파일로 저장</button>
+<button type="button" id="bkload">📂 기록 파일 불러오기</button>
+</div>
+<input type="file" id="bkfile" accept="application/json,.json" hidden>
+<p class="hint" id="bkinfo">실험 진행과 기록장 내용이 이 기기에 저장돼 있어요.</p>
+<div class="danger"><button type="button" class="rst" id="bkreset">🗑 기록 모두 지우기</button></div>
+</section>
+<p class="foot">기록은 이 브라우저에만 저장돼요. 홈 화면 아이콘을 지우면 기록도 함께 지워질 수 있어요.</p>
+</div>
+</div>
+
 <script>
 {
 const C=[
@@ -893,9 +946,19 @@ let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['',
  li:{tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},
  de:{tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},
  ci:{tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']}};
+const SD=JSON.parse(JSON.stringify(S));/* 기본값(기록 초기화용) */
 const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 let T=0,busy=false;
+
+/* ---- 음량 설정: 배경음악·효과음 4단계 ---- */
+const VOL=[0,.25,.55,1], VOLN=['끔','작게','보통','크게'];
+const SVK='science_lab_sfx_vol', SPK='science_lab_sfx_prev';
+const volRead=(k,d)=>{let v=NaN;try{v=parseFloat(localStorage.getItem(k))}catch(e){}return isFinite(v)&&v>=0&&v<=1?v:d};
+let sfxVol=volRead(SVK,-1);
+if(sfxVol<0){let m=false;try{m=!!JSON.parse(localStorage.getItem('rustlab1')||'{}').mute}catch(e){}sfxVol=m?0:.55}
+let sfxPrev=volRead(SPK,.55)||.55;
+const sfxVolSave=()=>{try{localStorage.setItem(SVK,String(sfxVol));localStorage.setItem(SPK,String(sfxPrev))}catch(e){}};
 
 const rawR=(c,d)=>Math.min(100,c.r*d*(1+d*.05));
 const rust=(c,d)=>Math.round(rawR(c,d));
@@ -907,14 +970,14 @@ const hit=(sl,p)=>sl.p!=null&&Math.abs(sl.p-p)<=NEAR;
 const finOk=()=>{const a=S.fin;return a[0]!==a[1]&&['물','공기'].includes(a[0])&&['물','공기'].includes(a[1])&&a[2]==='소금'&&a[3]==='기름'};
 
 /* ---- sound ---- */
-let AC=null;
-const ac=()=>{if(S.mute)return null;try{if(window.__sciSndOff&&window.__sciSndOff())return null}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC};
+let AC=null,MG=null;
+const ac=()=>{if(sfxVol<=0||S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!MG){MG=AC.createGain();MG.connect(AC.destination)}MG.gain.value=sfxVol}catch(e){return null}return AC};
 function tone(f,d,type,v,t0,f2){
  const a=ac();if(!a)return;
  const t=a.currentTime+(t0||0),o=a.createOscillator(),g=a.createGain();
  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
- o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03);
+ o.connect(g);g.connect(MG||a.destination);o.start(t);o.stop(t+d+.03);
 }
 const SFX={
  pop:()=>tone(480,.13,'sine',.22,0,920),
@@ -945,7 +1008,64 @@ function nogs(m){
 const drop=()=>`<svg viewBox="0 0 64 80" role="img" aria-label="물방울 또르"><path d="M32 4 q24 32 24 48 a24 24 0 0 1 -48 0 q0-16 24-48z" fill="#5bb8f5"/><ellipse cx="22" cy="44" rx="5" ry="9" fill="#fff" opacity=".5"/><circle cx="25" cy="54" r="3.5" fill="#141a2e"/><circle cx="39" cy="54" r="3.5" fill="#141a2e"/><path d="M26 63 q6 6 12 0" stroke="#141a2e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 const oxy=()=>`<svg viewBox="0 0 80 70" role="img" aria-label="산소 산이"><circle cx="28" cy="38" r="24" fill="#bfe9ff" stroke="#fff" stroke-width="3"/><circle cx="54" cy="30" r="20" fill="#dff4ff" stroke="#fff" stroke-width="3"/><circle cx="22" cy="38" r="3.5" fill="#141a2e"/><circle cx="35" cy="38" r="3.5" fill="#141a2e"/><path d="M23 47 q6 6 12 0" stroke="#141a2e" stroke-width="3" fill="none" stroke-linecap="round"/><text x="54" y="36" text-anchor="middle" font-family="Jua,sans-serif" font-size="16" fill="#1f4fd1">O₂</text></svg>`;
 const nailc=()=>`<svg viewBox="0 0 40 90" role="img" aria-label="쇠못"><rect x="6" y="4" width="28" height="9" rx="3" fill="url(#steel)"/><path d="M16 13 h8 v58 l-4 14 l-4-14z" fill="url(#steel)"/><circle cx="18" cy="30" r="1.8" fill="#141a2e"/><circle cx="22.5" cy="30" r="1.8" fill="#141a2e"/><path d="M17.5 35 q2.5 3 5 0" stroke="#141a2e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-const muteIcon=()=>S.mute?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>소리 꺼짐`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>소리 켜짐`;
+const sfxMuted=()=>sfxVol<=0;
+const muteIcon=()=>sfxMuted()?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>소리 꺼짐`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>소리 켜짐`;
+
+/* ---- ⚙️ 설정 시트 ---- */
+const soundChips=(el,i)=>{if(!el)return;el.querySelectorAll('button').forEach(b=>{const on=+b.dataset.lv===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})};
+const sfxIdx=()=>VOL.findIndex(v=>Math.abs(v-sfxVol)<1e-6);
+function refreshSoundUI(){
+ const si=sfxIdx();soundChips($('sfxchips'),si);if($('sfxcur'))$('sfxcur').textContent=VOLN[Math.max(0,si)];
+ let bv=-1;try{bv=window.__sciBgm?window.__sciBgm.vol():volRead('science_lab_bgm_vol',-1)}catch(e){}
+ const bi=VOL.findIndex(v=>Math.abs(v-bv)<1e-6);soundChips($('bgmchips'),bi);if($('bgmcur'))$('bgmcur').textContent=bi<0?'작게':VOLN[bi];
+ document.querySelectorAll('.mute').forEach(b=>{b.innerHTML=muteIcon();const l=sfxMuted()?'소리 켜기':'소리 끄기';b.setAttribute('aria-label',l);b.title=l});
+}
+function setSfxVol(v,preview){
+ if(v>0)sfxPrev=v;
+ sfxVol=v;S.mute=sfxVol<=0;sfxVolSave();refreshSoundUI();
+ if(preview&&v>0)sfx('pop');
+}
+const setClose=()=>{const m=$('setbg');if(!m)return;m.hidden=true;document.body.style.overflow=''};
+const openSet=()=>{const m=$('setbg');if(!m)return;refreshSoundUI();m.hidden=false;document.body.style.overflow='hidden';const b=m.querySelector('.sheetbox');if(b)b.scrollTop=0};
+const gearMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.textContent='⚙️';b.setAttribute('aria-label','설정');b.title='설정';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openSet()});return b};
+document.querySelectorAll('.topright').forEach(h=>{const m=h.querySelector('.mute');h.insertBefore(gearMake(),m||null)});
+document.querySelectorAll('.bar .wrap').forEach(h=>{const m=h.querySelector('.mute');if(m)h.insertBefore(gearMake(),m)});
+$('setclose')?.addEventListener('click',setClose);
+$('setbg')?.addEventListener('click',e=>{if(e.target===$('setbg'))setClose()});
+document.addEventListener('keydown',e=>{const m=$('setbg');if(e.key==='Escape'&&m&&!m.hidden)setClose()});
+$('bgmchips')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=VOL[+b.dataset.lv];if(window.__sciBgm)window.__sciBgm.set(v);refreshSoundUI()});
+$('sfxchips')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSfxVol(VOL[+b.dataset.lv],true)});
+const bkName=()=>{const d=new Date(),p=n=>('0'+n).slice(-2);return `과학실험실-기록-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`};
+$('bksave')?.addEventListener('click',()=>{
+ const name=bkName();
+ try{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  if($('bkinfo'))$('bkinfo').textContent='기록 파일을 저장했어요 · '+name;
+ }catch(e){if($('bkinfo'))$('bkinfo').textContent='저장하지 못했어요. 브라우저가 파일 저장을 막았어요.'}
+});
+$('bkload')?.addEventListener('click',()=>{const f=$('bkfile');if(f)f.click()});
+$('bkfile')?.addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  let obj=null;try{obj=JSON.parse(String(rd.result))}catch(err){}
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)){if($('bkinfo'))$('bkinfo').textContent='이 파일은 실험 기록 파일이 아니에요.';return}
+  if(!confirm('불러온 기록으로 바꿀까요?\n지금 기록은 사라져요.'))return;
+  try{localStorage.setItem('rustlab1',JSON.stringify(obj))}catch(err){}
+  start(obj);save();refreshSoundUI();
+  if($('bkinfo'))$('bkinfo').textContent='기록을 불러왔어요.';
+  setTimeout(setClose,700);
+ };
+ rd.onerror=()=>{if($('bkinfo'))$('bkinfo').textContent='파일을 읽지 못했어요.'};
+ rd.readAsText(f);
+});
+$('bkreset')?.addEventListener('click',()=>{
+ if(!confirm('실험 기록을 모두 지울까요?\n되돌릴 수 없어요.'))return;
+ S=JSON.parse(JSON.stringify(SD));S.mute=sfxVol<=0;save();draw();window.scrollTo(0,0);
+ if($('bkinfo'))$('bkinfo').textContent='기록을 모두 지웠어요.';
+});
 
 function spots(seed,wl){
  let s=seed*9301+49297,a=[];
@@ -2184,7 +2304,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t||t.disabled) return;
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
- if(ds.mute){S.mute=!S.mute;if(!S.mute)sfx('tab')}
+ if(ds.mute){setSfxVol(sfxVol>0?0:(sfxPrev||.55),sfxVol<=0);return}
  else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
  else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
  else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
@@ -2267,26 +2387,58 @@ function start(d){
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-
+S.mute=sfxVol<=0;sfxVolSave();refreshSoundUI();
 }
 </script>
 <script>{
 // 배경음악: 처음 손가락으로 누를 때 시작하고, 화면을 벗어나면 멈춘다.
-const BGM_KEY='science_lab_bgm';
-let bgmOn=true;
-window.__sciSndOff=()=>!bgmOn;
-try{bgmOn=localStorage.getItem(BGM_KEY)!='0'}catch(e){}
-const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=.25;bgm.preload='auto';
-const bgmPlay=()=>{if(!bgmOn)return;const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
+const BGM_KEY='science_lab_bgm', BGM_VK='science_lab_bgm_vol';
+const readBgmVol=()=>{
+ try{const v=parseFloat(localStorage.getItem(BGM_VK));if(isFinite(v)&&v>=0&&v<=1)return v}catch(e){}
+ try{if(localStorage.getItem(BGM_KEY)==='0')return 0}catch(e){}
+ return .25;
+};
+let bgmVol=readBgmVol(), bgmPrev=bgmVol>0?bgmVol:.55;
+const bgmOn=()=>bgmVol>0;
+window.__sciSndOff=()=>!bgmOn();// 배경음악이 꺼져 있는지(참고용)
+const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.preload='auto';bgm.volume=bgmVol;
+// 아이폰 사파리는 <audio>.volume 값을 무시한다: 그런 기기에서는 Web Audio gain으로 음량을 조절한다
+let BAC=null,BGAIN=null,bgmGainOn=location.search.indexOf('sciGain=1')>=0;
+try{bgm.volume=bgmVol;if(Math.abs(bgm.volume-bgmVol)>.02)bgmGainOn=true}catch(e){bgmGainOn=true}
+const bgmGraph=()=>{
+ if(BGAIN)return BGAIN;
+ try{
+  BAC=BAC||new(window.AudioContext||window.webkitAudioContext)();
+  const src=BAC.createMediaElementSource(bgm);
+  BGAIN=BAC.createGain();BGAIN.gain.value=bgmVol;
+  src.connect(BGAIN);BGAIN.connect(BAC.destination);
+  return BGAIN;
+ }catch(e){return null}
+};
+const bgmResume=()=>{if(BAC&&BAC.state!=='running'){const p=BAC.resume();if(p&&p.catch)p.catch(()=>{})}};
+const bgmApply=()=>{
+ try{bgm.volume=bgmVol;bgm.muted=bgmVol<=0}catch(e){}
+ if(bgmGainOn){const g=bgmGraph();if(g)g.gain.value=bgmVol;bgmResume()}
+};
+const bgmSave=()=>{try{localStorage.setItem(BGM_VK,String(bgmVol));localStorage.setItem(BGM_KEY,bgmOn()?'1':'0')}catch(e){}};
+const bgmPlay=()=>{if(!bgmOn())return;bgmApply();const p=bgm.play();if(p&&p.catch)p.catch(()=>{})};
 const bgmBtns=[];
-const bgmSync=()=>bgmBtns.forEach(b=>{b.textContent=bgmOn?'🎵':'🔇';const l=bgmOn?'배경음악 끄기':'배경음악 켜기';b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',bgmOn?'true':'false');b.title=l;b.classList.toggle('off',!bgmOn)});
-const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(bgmOn&&bgm.paused){bgmWoke=false;bgmPlay();return}bgmOn=!bgmOn;try{localStorage.setItem(BGM_KEY,bgmOn?'1':'0')}catch(err){}bgmSync();if(bgmOn)bgmPlay();else bgm.pause()});bgmBtns.push(b);return b};
+const bgmSync=()=>bgmBtns.forEach(b=>{b.textContent=bgmOn()?'🎵':'🔇';const l=bgmOn()?'배경음악 끄기':'배경음악 켜기';b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',bgmOn()?'true':'false');b.title=l;b.classList.toggle('off',!bgmOn())});
+const setBgm=v=>{
+ if(!(isFinite(v)&&v>=0&&v<=1))return;
+ if(v>0)bgmPrev=v;
+ bgmVol=v;bgmApply();bgmSave();bgmSync();
+ if(bgmOn()){bgmWoke=false;bgmPlay()}else bgm.pause();
+};
+window.__sciBgm={vol:()=>bgmVol,set:v=>setBgm(v),prev:()=>bgmPrev,gainOn:()=>bgmGainOn,gain:()=>BGAIN?BGAIN.gain.value:null};
+const bgmToggle=()=>{if(bgmOn()&&bgm.paused){bgmWoke=false;bgmPlay();return}setBgm(bgmOn()?0:(bgmPrev||.55))};
+const bgmMake=()=>{const b=document.createElement('button');b.type='button';b.className='bgmt';b.setAttribute('aria-label','배경음악');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();bgmToggle()});bgmBtns.push(b);return b};
 document.querySelectorAll('.topright').forEach(h=>h.insertBefore(bgmMake(),h.firstChild));
 document.querySelectorAll('.bar .wrap').forEach(h=>{const m=h.querySelector('.mute');if(m)h.insertBefore(bgmMake(),m)});
-bgmSync();
+bgmSync();bgmSave();bgmApply();
 let bgmWoke=false;
 // 휴대폰은 손가락을 '뗄 때'만 소리를 허락한다: 재생이 실제로 시작된 뒤에만 깨운 것으로 치고, 실패하면 다음 터치에 다시 시도한다
-const bgmWake=e=>{if(bgmWoke||!bgmOn)return;const t=e&&e.target;if(t&&t.closest&&t.closest('[data-bgm],.bgmt'))return;const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
+const bgmWake=e=>{if(bgmWoke||!bgmOn())return;const t=e&&e.target;if(t&&t.closest&&t.closest('[data-bgm],.bgmt'))return;bgmApply();const p=bgm.play();if(p&&p.then)p.then(()=>{bgmWoke=true}).catch(()=>{});else bgmWoke=true};
 ['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,bgmWake,{capture:true}));
 // 열리자마자 한 번 시도: 홈 화면 앱 등 브라우저가 허락하면 터치 없이 재생, 아니면 첫 터치에서 재생
 if(document.visibilityState==='visible')bgmWake();
