@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121811 · 설정 시트(배경음악·효과음 음량, 기록 저장/불러오기/지우기), 상단은 ⚙️ 하나만 -->
+<!-- build 2026121812 · 설정 시트(배경음악·효과음 음량, 기록 저장/불러오기/지우기), 상단은 ⚙️ 하나만, 홈 아래 앱 버전 v2.1 -->
 <meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121811">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121811">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121811">
-<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121811">
-<link rel="manifest" href="manifest.webmanifest?v=2026121811">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121812">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121812">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121812">
+<link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121812">
+<link rel="manifest" href="manifest.webmanifest?v=2026121812">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,6 +47,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 .hometop{position:relative;padding-top:calc(clamp(24px,5vh,56px) + env(safe-area-inset-top,0px));width:100%}
 .hometop p{color:#e3eaff;font-size:17px}
 .stations{position:relative;margin-top:auto;padding-bottom:clamp(24px,7vh,64px);width:100%}
+/* 앱 버전 표기: 홈 맨 아래 작고 은은하게 */
+.ver{position:relative;margin:16px 0 0;text-align:center;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.02em;text-shadow:0 1px 6px rgba(10,30,100,.45)}
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);align-items:end}
 .stn{border:0;background:#fff;color:#141a2e;border-radius:20px 20px 8px 8px;padding:11px 8px 10px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;transition:transform .15s}
 .stn:hover:not(:disabled){transform:translateY(-6px)}
@@ -439,7 +441,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffb41f;outline-offs
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="wrap stations"><div class="st" id="st"></div></div>
+<div class="wrap stations"><div class="st" id="st"></div><p class="ver">앱 버전 v2.1</p></div>
 </section>
 
 <section id="rust" hidden>
