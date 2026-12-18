@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121823 · 홈 화면 한 화면 고정 + 실험 카드 가로 스냅 캐러셀(인디케이터 점 7개), 앱 버전 v2.5 -->
-<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로 일곱 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
+<!-- build 2026121824 · 홈 화면 한 화면 고정 + 실험 카드 가로 스냅 캐러셀(인디케이터 점 8개), 앱 버전 v2.6 -->
+<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로, 화산 폭발 실험 여덟 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 화산 폭발 실험에서는 베이킹소다·식초·주방세제·식용색소의 양을 고르고, 산성 식초와 염기성 베이킹소다가 만나 이산화탄소 기체가 생겨 거품 용암이 넘치는 모습을 관찰합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121820">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121820">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121820">
 <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121820">
-<link rel="manifest" href="manifest.webmanifest?v=2026121820">
+<link rel="manifest" href="manifest.webmanifest?v=2026121824">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -654,6 +654,74 @@ html.homeon,html.homeon body{height:100dvh;overflow:hidden}
 #cact .glab>.gbox:nth-child(2)>.gnote{grid-column:1/-1;margin-top:2px!important}
 }
 
+/* ===== 새 실험: 🌋 화산 폭발 실험 ===== */
+#vogav{flex:none;display:flex}
+#voStage svg{width:100%;height:auto;display:block;max-height:300px;margin:0 auto;border-radius:16px}
+.vctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:8px}
+.vgrp{background:rgba(255,255,255,.12);border-radius:12px;padding:5px 8px 6px;display:grid;gap:4px;align-content:space-between}
+.vl{font-size:12.5px;color:#dfe7ff;font-family:Jua,"Noto Sans KR",sans-serif;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;gap:4px}
+.vl b{font-size:13.5px;color:#ffd34d;font-weight:400}
+.vstep{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.vstep button{width:38px;height:36px;border-radius:50%;border:0;background:#fff;color:#1f4fd1;font-family:Jua,sans-serif;font-size:22px;line-height:1;padding:0}
+.vstep b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#ffd34d;min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+.vseg{display:flex;gap:3px}
+.vseg button{flex:1 1 0;min-height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;font-family:Jua,sans-serif;font-size:14px;padding:3px 2px;line-height:1.1;white-space:nowrap}
+.vseg button.on{background:#fff;color:#1f4fd1}
+.vseg button:disabled,.vstep button:disabled{opacity:.42;cursor:default}
+.vcol{display:flex;gap:5px}
+.vcol button{flex:1 1 0;height:30px;border:2px solid transparent;border-radius:9px;color:#fff;font-family:Jua,sans-serif;font-size:12.5px;font-weight:700;padding:0;line-height:1}
+.vcol button.on{border-color:#fff;box-shadow:0 0 0 2px #ffd34d}
+.vcol button:disabled{opacity:.5}
+.vpred{display:flex;align-items:center;gap:5px;margin-top:6px;flex-wrap:wrap}
+.vpred>span{font-family:Jua,sans-serif;font-size:13.5px;color:#dfe7ff;flex:none}
+.vpred button{border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:99px;padding:3px 9px;min-height:34px;font-size:12.5px;line-height:1.1}
+.vpred button.on{background:#ffd34d;color:#3a2600;border-color:#ffd34d;font-weight:700}
+.vpred button:disabled{opacity:.6}
+#voNote{transition:background .2s}
+#voNote.hit{background:#e9fff1;border:2px solid #5bd1b5}
+#voRun{margin-top:6px;min-height:46px}
+.vologs{display:grid;gap:8px;margin-top:10px}
+.volog{display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-size:13px}
+.volog .vres{margin-left:auto;font-family:Jua,sans-serif;font-size:15px;border-radius:99px;padding:2px 10px;color:#fff;background:#2f9e63;white-space:nowrap}
+.volog .vres.fizz{background:#e08a1e}.volog .vres.none{background:#8993ad}.volog .vres.lava{background:#d94a3a}
+.vchip{display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:2px 8px;background:var(--panel);font-weight:700;font-size:12.5px;white-space:nowrap}
+.vchip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.vomarks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-top:10px}
+.vomark{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.vomark b{font-family:Jua,sans-serif;font-weight:400;font-size:16px}
+.vomark span{font-size:13px;color:var(--soft);line-height:1.4}
+.vomark.no{opacity:.56;border-style:dashed}
+.vologs .none{color:var(--soft);font-size:14px}
+/* 화산 무대: 연기·반짝임 미세 모션 */
+@keyframes voDrift{0%,100%{transform:translate(0,0);opacity:.8}50%{transform:translate(3px,-4px);opacity:1}}
+.vo-dr{transform-box:fill-box;transform-origin:center;animation:voDrift 5.2s ease-in-out infinite}
+@media(max-width:620px){
+#volcano .bar .wrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
+#volcano .bar h1{font-size:21px}
+#volcano .tabs button{min-height:44px;padding:8px 13px;font-size:17px}
+#vo-lab{padding-top:8px;padding-bottom:16px}
+#vo-lab .scene{padding:6px 6px 0;border-radius:18px}
+#vo-lab .guide{gap:8px;padding:4px 10px;margin-bottom:6px;min-height:46px;border-radius:14px}
+#vogav,#vo-lab .guide .av,#vo-lab .guide svg{width:40px;height:40px}
+#vo-lab .guide p{font-size:13.5px;line-height:1.3}
+#voStage svg{max-height:218px;border-radius:12px}
+.vctrl{gap:5px 6px;margin-top:6px}
+.vgrp{padding:4px 7px 5px;border-radius:11px;gap:3px}
+.vl{font-size:11.5px}
+.vl b{font-size:12.5px}
+.vstep button{width:36px;height:34px;font-size:21px}
+.vstep b{font-size:17px;min-width:4.1em}
+.vseg button{min-height:34px;font-size:13px;border-radius:8px}
+.vcol button{height:28px;font-size:11.5px}
+.vpred{gap:4px;margin-top:5px}
+.vpred>span{font-size:12.5px}
+.vpred button{min-height:32px;font-size:11.5px;padding:2px 6px}
+#voNote{margin-top:5px!important;font-size:13px;line-height:1.35;padding:5px 9px;min-height:2.7em}
+#voRun{min-height:44px;margin-top:5px;font-size:17px}
+#vo-lab .counter{height:10px;margin-top:0}
+#vo-lab .fair{margin-top:8px;font-size:12.5px;line-height:1.45}
+}
+
 
 /* ---------- 하단 플로팅 독 (실험실·기록장·안전 약속에서만 보임, 개별 실험 화면에서는 숨김) ---------- */
 body.hasdock #home .stations{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
@@ -774,7 +842,7 @@ body.hasdock #home .stations{padding-bottom:calc(112px + env(safe-area-inset-bot
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="stations"><div class="st" id="st" role="group" aria-label="실험 고르기"></div><div class="stdots" id="stdots" role="group" aria-label="실험 위치"></div><p class="ver">앱 버전 v2.5</p></div>
+<div class="stations"><div class="st" id="st" role="group" aria-label="실험 고르기"></div><div class="stdots" id="stdots" role="group" aria-label="실험 위치"></div><p class="ver">앱 버전 v2.6</p></div>
 </section>
 
 <section id="rust" hidden>
@@ -1218,6 +1286,66 @@ body.hasdock #home .stations{padding-bottom:calc(112px + env(safe-area-inset-bot
 </div>
 </section>
 
+<section id="volcano" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>🌋 화산 폭발 실험</h1></div>
+<div class="wrap tabs" id="votabs"></div>
+</div>
+
+<div class="wrap pane" id="vo-lab">
+<div class="scene">
+<div class="guide"><span id="vogav"></span><p id="vomsg"></p></div>
+<div id="voStage"></div>
+<div class="vctrl" id="voCtrl"></div>
+<div class="vpred" id="voPred"></div>
+<div class="gnote" id="voNote"></div>
+<button class="btn" id="voRun" type="button">🌋 화산 폭발!</button>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 거품이 눈에 튀지 않게 얼굴을 가까이 대지 않아요. 실험 재료는 먹지 않고, 실험이 끝나면 비누로 손을 씻고 꼭 어른과 함께 정리해요.</p>
+</div>
+
+<div class="wrap pane" id="vo-book" hidden>
+<div class="book">
+<h2>화산 관찰 기록장</h2>
+<p>고른 재료 조합과 결과가 여기에 쌓여요. 네 가지 발견을 모두 모아 보세요.</p>
+<div id="vobook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="vo-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 실험을 하면 질문이 열려요.</p>
+<div class="qs" id="voqs"></div>
+<div class="final" id="vofinal"></div>
+</div>
+
+<div class="wrap pane" id="vo-more" hidden>
+<div class="eq" id="voeq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 화산과 기체</h2>
+<ul>
+<li>빵이나 쿠키 반죽에 베이킹소다를 넣고 식초나 레몬즙 같은 산성 재료가 만나면 이산화탄소 기체가 생겨 부풀어요.</li>
+<li>베이킹파우더는 베이킹소다에 산성 가루를 섞어 둔 것이라 물만 만나도 기포가 나요.</li>
+<li>진짜 화산이 터지는 건 땅속 마그마와 가스가 좁은 길을 통해 갑자기 밀려 나오기 때문이에요. 이 실험의 거품 용암은 화산을 닮게 만든 모형이에요.</li>
+<li>소화가 안 될 때 트림이 나오는 것도 위 속 기체가 올라오는 거예요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>쟁반 위에 작은 컵을 놓고 베이킹소다를 2스푼 넣어요.</li>
+<li>주방세제 한두 방울과 식용색소를 조금 넣고 가볍게 섞어요.</li>
+<li>식초를 천천히 부으면 색깔 거품 용암이 부글부글 넘쳐요. 쟁반 밖으로 흐르지 않게 적은 양부터 시작해요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">거품이 눈에 들어가지 않게 고글을 쓰거나 거리를 두고, 재료를 먹지 않아요. 마친 뒤에는 비누로 손을 씻고 어른과 함께 정리해요.</p>
+</div>
+</div>
+<p class="note">게임 속 폭발 크기와 거품은 이해하기 쉽게 단순하게 나타낸 모형이에요. 실제 거품의 양은 컵 크기와 재료의 양에 따라 달라요.</p>
+</div>
+</section>
+
 <section id="records" class="dview" hidden>
 <div class="bar"><div class="wrap"><h1>기록장 모아보기</h1></div></div>
 <div class="wrap dbody" id="recbody"></div>
@@ -1292,7 +1420,8 @@ let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['',
  w:{tab:'lab',act:'temp',T:20,weigh:false,cup:'cold',obs:{},qa:{},fin:['','','']},
  li:{tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},
  de:{tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},
- ci:{tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']}};
+ ci:{tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']},
+ vo:{tab:'lab',bs:2,vi:1,soap:1,color:'red',pred:null,obs:{},logs:{},last:null,qa:{},fin:['','','','']}};
 const SD=JSON.parse(JSON.stringify(S));/* 기본값(기록 초기화용) */
 const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -1564,7 +1693,7 @@ const mini={
 };
 
 /* ---------- home ---------- */
-/* ---- 7개 실험 스티커 아이콘 (아일라·스텔라 과학 실험 스티커) ---- */
+/* ---- 8개 실험 스티커 아이콘 (아일라·스텔라 과학 실험 스티커) ---- */
 const EXPICON={
  rust:`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="sl-ink" stroke-width="2.4">`+
   `<path d="M 26 24 L 26 78 C 26 83, 30 86, 36 86 L 64 86 C 70 86, 74 83, 74 78 L 74 24 Z" fill="#ffffff"/>`+
@@ -1630,7 +1759,39 @@ const EXPICON={
   `<rect x="39" y="67" width="22" height="11" rx="3.5" fill="#b4bac0"/><line x1="40" y1="72.5" x2="60" y2="72.5" stroke-width="1.8"/>`+
   `<path d="M 44 78 C 44 83, 56 83, 56 78" fill="#8b9299"/>`+
   `<circle cx="14" cy="86" r="3" fill="#eb5f52" stroke-width="1.8"/><circle cx="86" cy="86" r="3" fill="#3ea8ea" stroke-width="1.8"/>`+
- `</g></svg>`
+ `</g></svg>`,
+  volcano:`<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="voIcG" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ffd35c"/><stop offset=".55" stop-color="#ff7a4d"/><stop offset="1" stop-color="#d9432f"/></radialGradient></defs><g class="sl-ink" stroke-width="2.4">`+
+  `<ellipse cx="50" cy="89" rx="39" ry="4.5" fill="#cfd9f2" stroke="none"/>`+
+  `<path d="M 11 85 L 20 82 L 25 75 L 31 71 L 33 61 L 40 55 L 42 45 L 46 40 L 45 34 Q 50 30 55 34 L 54 40 L 58 45 L 60 55 L 67 61 L 69 71 L 75 75 L 80 82 L 89 85 Z" fill="#b0683e" stroke="none"/>`+
+  `<path d="M 11 85 L 20 82 L 25 75 L 31 71 L 33 61 L 40 55 L 42 45 L 46 40 L 45 34 L 50 34 L 47 45 L 44 56 L 38 63 L 36 73 L 28 79 L 22 85 Z" fill="#8a4c2a" stroke="none"/>`+
+  `<path d="M 55 34 L 54 40 L 58 45 L 60 55 L 67 61 L 69 71 L 75 75 L 80 82 L 89 85 L 82 85 L 75 78 L 70 72 L 64 62 L 58 56 L 56 45 L 52 39 Z" fill="#de9a66" stroke="none" opacity=".9"/>`+
+  `<path d="M 50 41 L 48 52 L 52 63 L 49 75 L 53 83" fill="none" stroke="#e8b07e" stroke-width="1.7" opacity=".9"/>`+
+  `<path d="M 44 43 Q 39 54 34 66 M 57 44 Q 62 55 68 68" fill="none" stroke="#7a4020" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`+
+  `<path d="M 4 87 l 6 -5 l 7 2 l 2 5 z M 80 88 l 5 -5 l 7 2 l 2 5 z M 67 88 l 3 -3 l 4 1 l 1 3 z M 22 88 l 3 -3 l 4 1 l 1 3 z" fill="#7a4728" stroke-width="1.8"/>`+
+  `<path d="M 11 85 L 20 82 L 25 75 L 31 71 L 33 61 L 40 55 L 42 45 L 46 40 L 45 34 Q 50 30 55 34 L 54 40 L 58 45 L 60 55 L 67 61 L 69 71 L 75 75 L 80 82 L 89 85 Z" fill="none"/>`+
+  `<ellipse cx="50" cy="33" rx="14" ry="5.2" fill="#6d3c20"/>`+
+  `<path d="M 37 32.5 Q 39 27.8 50 27.8 Q 61 27.8 63 32.5" fill="none" stroke="#f7cfa6" stroke-width="1.7" opacity=".7"/>`+
+  `<ellipse cx="50" cy="33" rx="8.6" ry="3" fill="url(#voIcG)"/>`+
+  `<path d="M 44 36 C 43 42 43 48 43 54 C 43 59 37 60 37 66 C 37 72 31 72 30 77 C 29 81 26 82 24 84" fill="none" stroke="#1f1f1f" stroke-width="6.2"/>`+
+  `<path d="M 56 36 C 57 42 57 48 57 54 C 57 59 63 60 63 66 C 63 72 69 72 70 77 C 71 81 74 82 76 84" fill="none" stroke="#1f1f1f" stroke-width="6.2"/>`+
+  `<path d="M 50 37 C 48 44 52 48 50 55 C 48 62 53 66 51 73 C 50 78 52 80 51 84" fill="none" stroke="#1f1f1f" stroke-width="4.6"/>`+
+  `<path d="M 44 36 C 43 42 43 48 43 54 C 43 59 37 60 37 66 C 37 72 31 72 30 77 C 29 81 26 82 24 84" fill="none" stroke="#e63946" stroke-width="3.2"/>`+
+  `<path d="M 56 36 C 57 42 57 48 57 54 C 57 59 63 60 63 66 C 63 72 69 72 70 77 C 71 81 74 82 76 84" fill="none" stroke="#e63946" stroke-width="3.2"/>`+
+  `<path d="M 50 37 C 48 44 52 48 50 55 C 48 62 53 66 51 73 C 50 78 52 80 51 84" fill="none" stroke="#e63946" stroke-width="2.2"/>`+
+  `<path d="M 44 36 C 43 42 43 48 43 54 C 43 59 37 60 37 66 C 37 72 31 72 30 77 C 29 81 26 82 24 84" transform="translate(-.9 -.6)" fill="none" stroke="#ff9a9a" stroke-width="1.1" opacity=".95"/>`+
+  `<path d="M 56 36 C 57 42 57 48 57 54 C 57 59 63 60 63 66 C 63 72 69 72 70 77 C 71 81 74 82 76 84" transform="translate(-.9 -.6)" fill="none" stroke="#ff9a9a" stroke-width="1.1" opacity=".95"/>`+
+  `<path d="M 50 37 C 48 44 52 48 50 55 C 48 62 53 66 51 73 C 50 78 52 80 51 84" transform="translate(-.7 -.4)" fill="none" stroke="#ffc4c4" stroke-width=".9" opacity=".9"/>`+
+  `<ellipse cx="24" cy="84.4" rx="4" ry="2.5" fill="#e63946" stroke-width="1.9"/><ellipse cx="76" cy="84.4" rx="4" ry="2.5" fill="#e63946" stroke-width="1.9"/><ellipse cx="51" cy="84.4" rx="2.9" ry="1.9" fill="#e63946" stroke-width="1.7"/>`+
+  `<ellipse cx="22.6" cy="83.4" rx="1.5" ry=".8" fill="#ffcfc9" stroke="none"/><ellipse cx="74.6" cy="83.4" rx="1.5" ry=".8" fill="#ffcfc9" stroke="none"/>`+
+  `<circle cx="50" cy="19" r="4" fill="#ff8f6e"/><circle cx="43" cy="28" r="4.8" fill="#ff7a59"/><circle cx="57" cy="28" r="4.6" fill="#ff7a59"/><circle cx="50" cy="25" r="7.2" fill="#ff6f4f"/>`+
+  `<circle cx="47.8" cy="22.6" r="2.1" fill="#ffb39e" stroke="none"/><circle cx="53.4" cy="26.4" r="1.9" fill="#ffb39e" stroke="none"/><circle cx="41.4" cy="26.6" r="1.4" fill="#ffd0c2" stroke="none"/><circle cx="50.4" cy="18.6" r="1.1" fill="#ffe0d6" stroke="none"/>`+
+  `<circle cx="65" cy="22" r="2" fill="#ffd34d" stroke-width="1.4"/><circle cx="35" cy="20" r="1.7" fill="#ff9a7d" stroke-width="1.3"/>`+
+  `<path class="sl-tw1" d="M 84 20 Q 85 24 89 25 Q 85 26 84 30 Q 83 26 79 25 Q 83 24 84 20 Z" fill="#ffd34d" stroke="none"/>`+
+  `<path class="sl-tw2" d="M 16 44 Q 16.8 47 20 48 Q 16.8 49 16 52 Q 15.2 49 12 48 Q 15.2 47 16 44 Z" fill="#ffe58a" stroke="none"/>`+
+  `<circle class="sl-b1" cx="33" cy="23" r="2.8" fill="#ffd34d" stroke-width="1.5"/>`+
+  `<circle class="sl-b2" cx="67" cy="20" r="3.1" fill="#ff9a7d" stroke-width="1.5"/>`+
+  `<circle class="sl-b3" cx="50" cy="12" r="2.2" fill="#ffd34d" stroke-width="1.4"/>`+
+ `</g></svg>`,
 };
 /* ---------- 홈 실험 카드 가로 스냅 캐러셀 ---------- */
 let homeIdx=0,homeRaf=0,homeTarget=null,homeTT=0;
@@ -1678,7 +1839,8 @@ function drawHome(){
   `<button class="stn" data-go="mag">${EXPICON.mag}<span class="lv">쉬움 · 1~2학년</span><b>자석의 이용</b><small>시험 ${mDone()}/16 · 결론 ${mSolved()}/4</small><span class="tag">${mDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="light">${EXPICON.light}<span class="lv lv2">보통 · 3~4학년</span><b>빛과 색</b><small>기록 ${liDone()}/8 · 결론 ${liSolved()}/4</small><span class="tag">${liDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="density">${EXPICON.density}<span class="lv">쉬움 · 1~2학년</span><b>밀도 탑 쌓기</b><small>기록 ${dDone()}/9 · 결론 ${dSolved()}/4</small><span class="tag">${dDone()?'이어서 하기':'새 실험!'}</span></button>`+
-  `<button class="stn" data-go="circuit">${EXPICON.circuit}<span class="lv lv2">보통 · 3~4학년</span><b>전구 켜기</b><small>기록 ${ciDone()}/5 · 결론 ${ciSolved()}/4</small><span class="tag">${ciDone()?'이어서 하기':'새 실험!'}</span></button>`;
+  `<button class="stn" data-go="circuit">${EXPICON.circuit}<span class="lv lv2">보통 · 3~4학년</span><b>전구 켜기</b><small>기록 ${ciDone()}/5 · 결론 ${ciSolved()}/4</small><span class="tag">${ciDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="volcano">${EXPICON.volcano}<span class="lv">쉬움 · 1~4학년</span><b>🌋 화산 폭발 실험</b><small>기록 ${voDone()}/4 · 결론 ${voSolved()}/4</small><span class="tag">${voDone()?'이어서 하기':'새 실험!'}</span></button>`;
  homeRender();
 }
 
@@ -2833,6 +2995,477 @@ function drawCircuitQuiz(){
 }
 const bulbChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="또롱이"><circle cx="50" cy="40" r="30" fill="#fff3b0" stroke="#ffd34d" stroke-width="3"/><path d="M40 63 h20 v8 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4-4z" fill="#9aa6c8"/><path d="M43 60 q3.5 -12 7 0 q3.5 -12 7 0" fill="none" stroke="#ff8a00" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="38" r="3.4" fill="#141a2e"/><circle cx="60" cy="38" r="3.4" fill="#141a2e"/><path d="M43 48 q7 6 14 0" stroke="#141a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 
+/* ================= 🌋 화산 폭발 실험 ================= */
+const VOCOL={
+ red:{n:'빨강',c:'#e63946',d:'#a91f2d',l:'#ff9a9a',x:'#ffe6e6'},
+ orange:{n:'주황',c:'#ff8a00',d:'#c76500',l:'#ffc56b',x:'#fff0d8'},
+ purple:{n:'보라',c:'#8f4fd4',d:'#6530a4',l:'#c99cf2',x:'#f1e4ff'}
+};
+const VOVI=[['없음',0],['조금',1],['많이',2]];
+const VOPRED=[['none','아무 일도 없어요'],['fizz','부글부글 기포만'],['lava','거품 용암이 넘쳐요']];
+const VOKIND={none:'반응 없음',fizz:'부글부글 기포',lava:'거품 용암'};
+const VOD=[
+ ['v-none','반응 없음','소다나 식초가 빠지면 아무 일도 없어요'],
+ ['v-fizz','부글부글 기포','세제 없이 섞으면 기포만 잠깐 나요'],
+ ['v-lava','거품 용암','세제까지 넣으면 색깔 거품이 넘쳐요'],
+ ['v-big','가장 큰 폭발','소다 3스푼 · 식초 많이 · 세제 넣기']
+];
+const VQ=[
+ {need:['v-fizz'],q:'식초와 베이킹소다가 만나면 어떤 기체가 생길까요?',o:['산소','이산화탄소','수소'],a:1,
+  why:'식초(산성)와 베이킹소다(염기성)가 만나면 이산화탄소 기체가 보글보글 생겨요. 빵이나 쿠키를 부풀게 하는 것도 이 기체예요.'},
+ {need:['v-lava'],q:'주방세제를 넣으면 왜 거품 용암이 넘쳐흐를까요?',o:['세제가 기체를 작은 거품 속에 가둬서','세제가 새로운 기체를 만들어서','세제가 식초를 없애서'],a:0,
+  why:'세제는 이산화탄소 기체를 얇은 거품 막 속에 가둬요. 빠져나가지 못한 기체가 거품 속에 모여서 쫀쫀한 거품 용암이 돼요.'},
+ {need:['v-big'],q:'거품 용암을 가장 크게 넘치게 하려면 어떻게 할까요?',o:['베이킹소다 3스푼, 식초 많이, 주방세제 넣기','베이킹소다 1스푼, 식초 없음, 세제 빼기','식용색소만 많이 넣기'],a:0,
+  why:'베이킹소다와 식초가 많을수록 이산화탄소 기체가 많이 생겨요. 거기에 주방세제를 넣으면 기체가 거품 속에 갇혀 가장 크게 부풀어요.'},
+ {need:['v-none'],q:'식초를 넣지 않으면 왜 아무 일도 일어나지 않을까요?',o:['베이킹소다는 식초와 만나야 기체를 만들기 때문','베이킹소다가 물에 녹지 않기 때문','식용색소가 없기 때문'],a:0,
+  why:'베이킹소다는 산성인 식초를 만나야 반응해서 이산화탄소 기체를 만들어요. 식초가 없으면 혼자서는 반응하지 않아요.'}
+];
+const voDone=()=>VOD.filter(d=>S.vo.obs&&S.vo.obs[d[0]]).length;
+const voSolved=()=>VQ.filter((q,i)=>(S.vo.qa[i]||[]).includes(q.a)).length;
+const voFinOk=()=>{const a=S.vo.fin;return a[0]==='산성'&&a[1]==='염기성'&&a[2]==='이산화탄소'&&a[3]==='거품'};
+const voName=k=>(VOD.find(d=>d[0]===k)||[k,k])[1];
+let VO=null;
+const voHash=(n,seed)=>{const x=Math.sin(n*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x)};
+function voFlow(pts,f){
+ if(f<=0) return {d:'',end:pts[0]};
+ const lens=[];let tot=0;
+ for(let i=1;i<pts.length;i++){const L=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);lens.push(L);tot+=L}
+ let rem=tot*Math.min(1,f),d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`,end=pts[0];
+ for(let i=1;i<pts.length;i++){
+  if(rem<=0) break;
+  const a=pts[i-1],b=pts[i],L=lens[i-1]||1e-6,u=Math.min(1,rem/L);
+  end=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+  d+=` L${end[0].toFixed(1)} ${end[1].toFixed(1)}`;rem-=L;
+ }
+ return {d,end};
+}
+function voCurve(list,n){
+ n=n||9;
+ const out=[[list[0][0],list[0][1]]];let prev=list[0];
+ for(let i=1;i+2<list.length;i+=3){
+  const c1=list[i],c2=list[i+1],p=list[i+2];
+  for(let k=1;k<=n;k++){
+   const u=k/n,v=1-u;
+   out.push([v*v*v*prev[0]+3*v*v*u*c1[0]+3*v*u*u*c2[0]+u*u*u*p[0],
+             v*v*v*prev[1]+3*v*v*u*c1[1]+3*v*u*u*c2[1]+u*u*u*p[1]]);
+  }
+  prev=p;
+ }
+ return out;
+}
+function voSparkPath(x,y,r){
+ const q=n=>n.toFixed(1);
+ return `M${q(x)} ${q(y-r)}Q${q(x+r*.18)} ${q(y-r*.18)} ${q(x+r)} ${q(y)}Q${q(x+r*.18)} ${q(y+r*.18)} ${q(x)} ${q(y+r)}Q${q(x-r*.18)} ${q(y+r*.18)} ${q(x-r)} ${q(y)}Q${q(x-r*.18)} ${q(y-r*.18)} ${q(x)} ${q(y-r)}Z`;
+}
+function voAlong(pts,f){
+ const L=[];let tot=0;
+ for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d}
+ let rem=tot*f;
+ for(let i=0;i<L.length;i++){
+  const l=L[i]||1e-6;
+  if(rem<=l||i===L.length-1){
+   const a=pts[i],b=pts[i+1],u=Math.min(1,Math.max(0,rem/l));
+   return {x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,dx:(b[0]-a[0])/l,dy:(b[1]-a[1])/l};
+  }
+  rem-=l;
+ }
+ return {x:pts[pts.length-1][0],y:pts[pts.length-1][1],dx:0,dy:1};
+}
+function voCrater(pal,bs,vi){
+ const cy=104;
+ let s='';
+ s+=`<ellipse cx="160" cy="${cy}" rx="22.5" ry="5.8" fill="#2a1007"/>`;
+ s+=`<ellipse cx="160" cy="${cy+.6}" rx="17" ry="4" fill="url(#voCraterG)" opacity=".9"/>`;
+ s+=`<ellipse cx="160" cy="${cy+.3}" rx="9.5" ry="1.9" fill="${pal.l}" opacity=".5"/>`;
+ s+=`<path d="M 134 108 Q 160 118 186 108" fill="none" stroke="#3d1c0c" stroke-width="2.6" opacity=".5" stroke-linecap="round"/>`;
+ if(vi>0){
+  const rx=(12.5+vi*3.4),ry=3.4;
+  s+=`<ellipse cx="160" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry}" fill="${pal.c}"/>`;
+  s+=`<ellipse cx="${(160-rx*.25).toFixed(1)}" cy="${cy-.8}" rx="${(rx*.45).toFixed(1)}" ry="1.2" fill="${pal.l}" opacity=".85"/>`;
+  s+=`<ellipse cx="${(160+rx*.3).toFixed(1)}" cy="${cy+.4}" rx="${(rx*.2).toFixed(1)}" ry=".8" fill="${pal.x}" opacity=".6"/>`;
+ }
+ if(bs>0){
+  if(vi===0){
+   s+=`<ellipse cx="160" cy="${cy-1.2}" rx="${(9+bs*2.8).toFixed(1)}" ry="3.8" fill="#f5f7fd"/>`;
+   s+=`<ellipse cx="158" cy="${cy-2.4}" rx="${(5+bs*1.5).toFixed(1)}" ry="1.5" fill="#ffffff"/>`;
+   for(let k=0;k<bs+2;k++){const x=160+((k*7+bs*5)%23)-11,y=cy-3.4+((k*3)%4)*.8;s+=`<circle cx="${x}" cy="${y.toFixed(1)}" r=".9" fill="#c9d3ee"/>`}
+  }else{
+   for(let k=0;k<bs*3+2;k++){const h1=voHash(k+51,4),h2=voHash(k+71,8);const x=160+(h1*2-1)*(8+vi*2),y=cy-1+h2*2.2;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.9+h2*1).toFixed(1)}" fill="#fff" opacity=".9"/>`}
+  }
+ }
+ return s;
+}
+const VOSTREAM=[
+ {minP:1,w:1,pts:[[138,107],[128,112],[123,120],[124,134],[128,142],[118,144],[114,156],[116,166],[100,162],[100,178],[100,188],[88,188],[88,200],[88,210],[74,214],[70,224],[66,230],[60,232],[54,234]]},
+ {minP:1,w:1,pts:[[182,107],[192,112],[197,120],[196,134],[192,142],[204,144],[206,156],[204,166],[220,162],[220,178],[220,188],[232,188],[232,200],[232,210],[246,214],[248,224],[250,230],[256,232],[264,234]]},
+ {minP:1,w:.46,pts:[[152,110],[148,122],[140,126],[144,140],[146,150],[136,156],[140,170],[142,182],[134,190],[136,202],[137,212],[130,220],[132,232]]},
+ {minP:1,w:.46,pts:[[168,110],[172,122],[180,126],[176,140],[174,150],[184,156],[180,170],[178,182],[186,190],[184,202],[183,212],[190,220],[188,232]]},
+ {minP:4,w:.34,pts:[[133,108],[126,114],[122,124],[121,136],[117,144],[106,146],[104,160],[102,170],[92,174],[88,186],[84,194],[76,202],[70,214],[66,222],[62,228],[54,233]]},
+ {minP:4,w:.34,pts:[[187,108],[194,114],[199,124],[200,136],[206,144],[214,146],[216,160],[218,170],[228,174],[232,186],[236,194],[244,202],[250,214],[254,222],[258,228],[266,233]]}
+];
+const VOSTAR=[[24,34,1.5],[48,20,1],[70,42,1.2],[95,22,1],[118,46,.9],[196,30,1.1],[226,20,1],[248,52,1.4],[292,78,1],[30,74,1],[78,62,.8],[210,66,.9],[270,96,.8],[138,60,.9],[112,70,.8],[176,58,.9],[56,92,.7],[244,90,.7],[16,54,.8],[300,112,.7]];
+function voSVG(){
+ const v=S.vo,a=VO,L=v.last,anim=!!a;
+ const st=a||(L?{t:1,kind:L.kind,bs:L.bs,vi:L.vi,soap:L.soap,color:L.color,power:L.power}:null);
+ const pal=VOCOL[st?st.color:v.color]||VOCOL.red;
+ const bs=st?st.bs:v.bs,vi=st?st.vi:v.vi,kind=st?st.kind:null,t=st?st.t:0,tt=anim?t:1;
+ const aria=`화산 모형. 베이킹소다 ${bs}스푼, 식초 ${VOVI[vi][0]}, 주방세제 ${(st?st.soap:v.soap)?'넣음':'안 넣음'}${kind?' · '+VOKIND[kind]:''}`;
+ let heat=.62;
+ if(kind==='lava'){const e=1-Math.pow(1-Math.min(1,tt/.22),3);heat=.62+.38*e;}
+ else if(kind==='fizz'){const act=anim&&tt<.62?Math.sin(Math.PI*Math.min(1,tt/.62)):0;heat=.62+.3*act;}
+ else if(kind==='none') heat=.5;
+ const CAP=kind==='lava'?(anim?'거품 용암 분출!':'거품 용암'):kind==='fizz'?(anim?'부글부글 기포!':'기포가 잠잠해졌어요'):kind==='none'?(anim?'어라?':'반응 없음'):'재료를 넣고 기다려요';
+ let s=`<svg viewBox="0 0 320 268" role="img" aria-label="${aria}"><defs>`;
+ s+=`<linearGradient id="voSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16276e"/><stop offset=".45" stop-color="#273c91"/><stop offset=".76" stop-color="#3c3171"/><stop offset="1" stop-color="#181b47"/></linearGradient>`;
+ s+=`<radialGradient id="voHeatG" gradientUnits="userSpaceOnUse" cx="160" cy="118" r="132"><stop offset="0" stop-color="${pal.l}" stop-opacity=".5"/><stop offset=".42" stop-color="${pal.c}" stop-opacity=".28"/><stop offset="1" stop-color="${pal.c}" stop-opacity="0"/></radialGradient>`;
+ s+=`<radialGradient id="voRimG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${pal.l}" stop-opacity=".58"/><stop offset=".5" stop-color="${pal.c}" stop-opacity=".26"/><stop offset="1" stop-color="${pal.c}" stop-opacity="0"/></radialGradient>`;
+ s+=`<linearGradient id="voMtnG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#583320"/><stop offset=".4" stop-color="#8d5130"/><stop offset=".74" stop-color="#b96f42"/><stop offset="1" stop-color="#8a4c2a"/></linearGradient>`;
+ s+=`<radialGradient id="voCraterG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${pal.l}"/><stop offset=".4" stop-color="${pal.c}"/><stop offset="1" stop-color="#2a0f06" stop-opacity=".9"/></radialGradient>`;
+ s+=`<linearGradient id="voGroundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#273c88"/><stop offset="1" stop-color="#101c4c"/></linearGradient>`;
+ s+=`<filter id="voGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8"/></filter>`;
+ s+=`</defs>`;
+ /* ---- 밤하늘: 그라데이션·별·달·옅은 구름 ---- */
+ s+=`<rect x="3" y="3" width="314" height="262" rx="16" fill="url(#voSkyG)"/>`;
+ for(let k=0;k<30;k++){const x=10+((k*61+13)%300),y=10+((k*37+7)%130),r=k%5===0?1.5:k%3===0?1.1:.7,op=(.22+(k%4)*.16);s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#e6edff" opacity="${op.toFixed(2)}"/>`}
+ [[34,28,3.2,'sl-tw1'],[292,88,2.4,'sl-tw2'],[98,14,2.4,'sl-tw1'],[232,26,2.1,'sl-tw2']].forEach(([x,y,r,cls])=>{s+=`<path class="${cls}" fill="#fff6d6" d="${voSparkPath(x,y,r)}"/>`});
+ s+=`<circle cx="278" cy="40" r="27" fill="#ffe58a" opacity=".06"/><circle cx="278" cy="40" r="17" fill="#ffe58a" opacity=".1"/><circle cx="278" cy="40" r="10.5" fill="#ffe58a"/><circle cx="275" cy="37" r="2.6" fill="#f2cf62" opacity=".7"/><circle cx="281" cy="43" r="1.8" fill="#f2cf62" opacity=".7"/><circle cx="279" cy="35" r="1.2" fill="#f2cf62" opacity=".6"/>`;
+ s+=`<ellipse cx="236" cy="60" rx="34" ry="4" fill="#ffffff" opacity=".06"/><ellipse cx="252" cy="66" rx="22" ry="3" fill="#ffffff" opacity=".05"/><ellipse cx="52" cy="98" rx="36" ry="4" fill="#ffffff" opacity=".05"/>`;
+ /* ---- 먼 산 능선과 화산 열기 ---- */
+ s+=`<path d="M 3 214 L 34 186 L 52 202 L 74 178 L 96 204 L 118 192 L 140 212 L 180 212 L 204 190 L 228 204 L 250 180 L 274 202 L 300 182 L 317 202 L 317 240 L 3 240 Z" fill="#16245a" opacity=".85"/>`;
+ s+=`<path d="M 3 226 L 30 206 L 58 222 L 88 200 L 112 220 L 150 214 L 196 214 L 226 220 L 256 204 L 282 222 L 317 208 L 317 244 L 3 244 Z" fill="#0e1946" opacity=".9"/>`;
+ s+=`<rect x="3" y="3" width="314" height="262" rx="16" fill="url(#voHeatG)" opacity="${heat.toFixed(2)}"/>`;
+ /* ---- 바닥 지형 ---- */
+ s+=`<ellipse cx="160" cy="238" rx="148" ry="26" fill="#070d26" opacity=".62"/>`;
+ s+=`<ellipse cx="160" cy="233" rx="126" ry="15" fill="url(#voGroundG)"/>`;
+ s+=`<path d="M 52 228 Q 104 218 160 222 Q 216 218 268 228" fill="none" stroke="#4a66c4" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>`;
+ s+=`<path d="M 36 240 l 12 -3 l 8 3 M 270 240 l 10 -4 l 6 2 M 105 246 l 10 -2 l 6 2 M 210 246 l 12 -3 l 5 2 M 150 250 l 8 -2 l 6 2" fill="none" stroke="#0c1640" stroke-width="1.4" opacity=".7" stroke-linecap="round"/>`;
+ /* ---- 화산 발치의 작은 침엽수 실루엣(크기 비교용) ---- */
+ [[16,238,1],[26,240,.78],[298,238,.95],[307,241,.72],[288,242,.6]].forEach(([x,y,k])=>{s+=`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-1" y="-3" width="2" height="5" fill="#0a1233"/><path d="M0 -24 L6 -12 L3.5 -12 L8 -3 L-8 -3 L-3.5 -12 L-6 -12 Z" fill="#0d1a45"/><path d="M0 -24 L-6 -12 L-3.5 -12 L-8 -3 L-2 -3 L0 -14 Z" fill="#1b2d6a" opacity=".7"/></g>`});
+ /* ---- 화산 몸체: 울퉁불퉁한 바위 능선 ---- */
+ const CONE='M 34 234 L 46 230 L 54 222 L 60 218 L 64 208 L 74 200 L 78 190 L 88 182 L 92 172 L 102 164 L 106 152 L 116 144 L 120 132 L 128 124 L 132 112 Q 136 104 146 104 L 160 106 L 174 104 Q 184 104 188 112 L 192 122 L 200 130 L 204 142 L 214 150 L 218 162 L 228 170 L 232 182 L 242 190 L 246 202 L 256 210 L 260 220 L 268 226 L 286 234 Q 292 238 280 239 L 40 239 Q 28 238 34 234 Z';
+ s+=`<path d="${CONE}" fill="#050b22" opacity=".34" transform="translate(4 4)"/>`;
+ s+=`<path d="${CONE}" fill="url(#voMtnG)" stroke="none"/>`;
+ s+=`<path d="M 34 234 L 46 230 L 54 222 L 60 218 L 64 208 L 74 200 L 78 190 L 88 182 L 92 172 L 102 164 L 106 152 L 116 144 L 120 132 L 128 124 L 132 112 Q 136 104 146 104 L 151 105 L 146 120 L 139 132 L 137 148 L 124 160 L 122 176 L 106 188 L 98 204 L 76 214 L 62 232 L 44 234 Z" fill="#341a0c" opacity=".45" stroke="none"/>`;
+ s+=`<path d="M 188 112 L 192 122 L 200 130 L 204 142 L 214 150 L 218 162 L 228 170 L 232 182 L 242 190 L 246 202 L 256 210 L 260 220 L 268 226 L 286 234 L 272 234 L 254 214 L 236 196 L 218 172 L 202 146 L 190 124 Z" fill="#f0ae78" opacity=".36" stroke="none"/>`;
+ s+=`<path d="M 146 120 L 152 136 L 140 152 L 146 170 L 128 184 L 126 204 L 108 218 L 100 232 L 118 234 L 130 210 L 142 194 L 148 168 L 156 148 L 152 122 Z" fill="#6e3d21" opacity=".28" stroke="none"/>`;
+ s+=`<path d="M 161 110 L 158 124 L 166 138 L 163 154 L 171 168 L 168 184 L 176 198 L 173 214 L 180 228 L 178 236" fill="none" stroke="#e09a63" stroke-width="2" opacity=".6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ s+=`<path d="M 165 112 L 162 124 L 170 138 L 167 154 L 175 168 L 172 184 L 180 198 L 177 214 L 184 228" fill="none" stroke="#4f2712" stroke-width="1.4" opacity=".42" stroke-linecap="round" stroke-linejoin="round"/>`;
+ s+=`<path d="M 146 112 Q 138 138 122 162 Q 108 186 88 212 M 176 112 Q 184 140 200 164 Q 218 190 238 214 M 156 112 Q 152 142 146 172 Q 140 198 128 226" fill="none" stroke="#4a2413" stroke-width="1.5" opacity=".4" stroke-linecap="round"/>`;
+ s+=`<path d="M 144 114 Q 136 140 120 164 Q 106 188 86 214 M 174 114 Q 182 142 198 166 Q 216 192 236 216" fill="none" stroke="#f2b27c" stroke-width="1.1" opacity=".3" stroke-linecap="round"/>`;
+ s+=`<path d="M 74 204 Q 112 194 160 198 Q 208 202 244 196 M 96 178 Q 128 168 160 172 Q 194 176 222 170 M 118 148 Q 140 142 160 144 Q 182 146 198 142" fill="none" stroke="#33180b" stroke-width="1.2" opacity=".26" stroke-linecap="round"/>`;
+ [[92,196,2.2],[112,176,1.8],[124,156,2],[140,132,1.6],[178,150,1.8],[196,176,2.1],[210,196,2.4],[226,210,1.7],[148,190,1.8],[184,214,2],[166,160,1.5]].forEach(([x,y,r],i)=>{s+=`<path d="M ${x-r} ${y} l ${(r*.7).toFixed(1)} ${(-r*.8).toFixed(1)} l ${(r*1.1).toFixed(1)} ${(r*.2).toFixed(1)} l ${(r*.4).toFixed(1)} ${(r*.8).toFixed(1)} z" fill="${i%2?'#e0a06a':'#5c3119'}" opacity="${i%2?.45:.4}" stroke="none"/>`});
+ /* ---- 디테일: 지층 띠·바위 알갱이 (화산 모양 안쪽만) ---- */
+ s+=`<defs><clipPath id="voConeClip"><path d="${CONE}"/></clipPath></defs><g clip-path="url(#voConeClip)">`;
+ for(let k=0;k<8;k++){const y=128+k*14,w=k%2;s+=`<path d="M 20 ${y} Q 90 ${y-7} 160 ${y-2} Q 230 ${y+3} 300 ${y-5}" fill="none" stroke="${w?'#f0b27c':'#3e1f0e'}" stroke-width="${w?1.4:3.2}" opacity="${w?.14:.2}" stroke-linecap="round"/>`}
+ for(let k=0;k<90;k++){const h1=voHash(k+601,3),h2=voHash(k+641,7),h3=voHash(k+681,5);const y=112+h2*124,half=(y-104)*.98+8,x=160+(h1*2-1)*half;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5+h3*1.1).toFixed(1)}" fill="${k%3?'#2e170a':'#f2bd8c'}" opacity="${k%3?.32:.28}"/>`}
+ s+=`</g>`;
+ /* ---- 디테일: 비탈의 마그마 틈 — 분출할수록 밝게 빛남 ---- */
+ const crk=kind==='lava'?Math.min(1,.45+heat*.6):kind==='fizz'?.55:kind==='none'?.22:.38;
+ ['M 120 146 l 5 8 l -4 7 l 5 9 l -3 7','M 204 152 l -5 8 l 4 8 l -6 9 l 2 6','M 98 190 l 7 6 l -3 8 l 6 7','M 226 192 l -6 7 l 3 8 l -5 7','M 148 170 l 3 7 l -3 6 l 4 8','M 182 178 l -3 7 l 3 7']
+  .forEach((d,i)=>{s+=`<path d="${d}" fill="none" stroke="#1e0b04" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`+
+   `<path d="${d}" fill="none" stroke="${pal.c}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#voGlow)" opacity="${(crk*.75).toFixed(2)}"/>`+
+   `<path d="${d}" fill="none" stroke="${pal.l}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="${crk.toFixed(2)}"/>`});
+ s+=`<path d="${CONE}" fill="none" stroke="#28150b" stroke-width="1.6" stroke-opacity=".55" stroke-linejoin="round"/>`;
+ s+=`<path d="M 34 234 L 46 230 L 54 222 L 60 218 L 64 208 L 74 200 L 78 190 L 88 182 L 92 172 L 102 164 L 106 152 L 116 144 L 120 132 L 128 124 L 132 112" fill="none" stroke="#cf9264" stroke-width="1.2" opacity=".4" stroke-linejoin="round" stroke-linecap="round"/>`;
+ s+=`<path d="M 188 113 L 192 122 L 200 130 L 204 142 L 214 150 L 218 162 L 228 170 L 232 182 L 242 190 L 246 202 L 256 210 L 260 220 L 268 226 L 286 234" fill="none" stroke="#ffd4a6" stroke-width="1.5" opacity=".5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ /* ---- 디테일: 발치에 굴러 내려온 바위들 ---- */
+ [[50,233,7.5],[63,236,5],[40,237,4],[270,233,8],[256,236,5.2],[282,237,4.2],[92,238,4],[228,239,4.4],[120,240,3],[198,240,3.2]].forEach(([x,y,r])=>{
+  s+=`<path d="M ${(x-r).toFixed(1)} ${(y+r*.35).toFixed(1)} Q ${(x-r*1.05).toFixed(1)} ${(y-r*.7).toFixed(1)} ${(x-r*.2).toFixed(1)} ${(y-r*.85).toFixed(1)} Q ${(x+r*.9).toFixed(1)} ${(y-r*.9).toFixed(1)} ${(x+r).toFixed(1)} ${(y+r*.1).toFixed(1)} Q ${(x+r*.7).toFixed(1)} ${(y+r*.5).toFixed(1)} ${x.toFixed(1)} ${(y+r*.5).toFixed(1)} Z" fill="#5a2f17" stroke="#24120a" stroke-width="1.1"/>`;
+  s+=`<path d="M ${(x-r*.7).toFixed(1)} ${(y-r*.1).toFixed(1)} Q ${(x-r*.6).toFixed(1)} ${(y-r*.65).toFixed(1)} ${(x-r*.05).toFixed(1)} ${(y-r*.68).toFixed(1)}" fill="none" stroke="#d99a68" stroke-width="${Math.max(.8,r*.22).toFixed(1)}" stroke-linecap="round" opacity=".6"/>`;
+ });
+ /* ---- 분화구: 테두리 + 안쪽 마그마 빛 ---- */
+ s+=`<ellipse cx="160" cy="107" rx="66" ry="27" fill="url(#voRimG)" opacity="${heat.toFixed(2)}"/>`;
+ s+=`<ellipse cx="160" cy="104.5" rx="31.5" ry="9.6" fill="#6d3c20"/>`;
+ s+=`<path d="M 128.5 104.5 Q 132 94.6 160 94.6 Q 188 94.6 191.5 104.5" fill="none" stroke="#f7cfa6" stroke-width="2.2" opacity=".55" stroke-linecap="round"/>`;
+ s+=`<path d="M 128 110 l 3.5 -6.5 l 5.5 2.5 l -1.5 5 z M 187 110 l -3.5 -6.2 l -5 2.2 l 1 5 z" fill="#7a4728"/>`;
+ /* ---- 디테일: 분화구 테두리의 울퉁불퉁한 바위 ---- */
+ for(let k=0;k<9;k++){const a=Math.PI*(1.06+k*.11),x=160+31.5*Math.cos(a),y=104.5+9.6*Math.sin(a),r=1.9+voHash(k+701,2)*1.8;
+  s+=`<path d="M ${(x-r).toFixed(1)} ${(y+.6).toFixed(1)} L ${(x-r*.3).toFixed(1)} ${(y-r).toFixed(1)} L ${(x+r*.7).toFixed(1)} ${(y-r*.6).toFixed(1)} L ${(x+r).toFixed(1)} ${(y+.6).toFixed(1)} Z" fill="#4a2413"/><path d="M ${(x-r*.6).toFixed(1)} ${(y-.1).toFixed(1)} L ${(x-r*.3).toFixed(1)} ${(y-r*.8).toFixed(1)}" stroke="#e0a26e" stroke-width=".9" opacity=".7"/>`}
+ /* ---- 디테일: 쉬는 동안 분화구에서 피어오르는 옅은 연기 ---- */
+ if(!kind||kind==='none'){[[158,88,7,.2],[165,74,9.5,.14],[155,58,12,.09],[163,42,14,.05]].forEach(([x,y,r,o])=>{s+=`<circle class="vo-dr" cx="${x}" cy="${y}" r="${r}" fill="#d6ddf2" fill-opacity="${o}"/>`})}
+ s+=voCrater(pal,bs,vi);
+ /* ---- 조합별 폭발 연출 ---- */
+ if(kind==='lava'){
+  const P=Math.max(1,st.power||bs*Math.max(1,vi)),pn=(P-1)/5;
+  const ease=1-Math.pow(1-Math.min(1,tt/.22),3),riseH=(15+8.4*P)*ease,rx=(19+3.1*P)*ease;
+  const flowMax=.36+.64*pn,uF=Math.min(1,Math.max(0,(tt-.07)/.84)),flowF=flowMax*(uF*(2-uF));
+  const swBase=7.2+1.5*P;
+  /* 솟아오르는 김·연기 구름 (돔 뒤) */
+  const nsm=4+Math.min(3,Math.round(pn*3));
+  for(let k=0;k<nsm;k++){
+   const h=voHash(k+9,5);
+   let ph,op;
+   if(anim){ph=(tt*(.75+.3*h)+k*.19)%1;op=Math.max(0,(1-ph)*.22);}
+   else{ph=.14+k*.15;op=Math.max(0,.155-k*.024);}
+   const sx=(anim?160:166)+(k-(nsm-1)/2)*rx*.52+Math.sin((anim?tt*6:1)+k*1.7)*5;
+   const sy=104-riseH*.74-ph*(anim?32+pn*26:24+pn*20);
+   const sr=(anim?7+ph*15:6+ph*11)+(anim?pn*4:pn*3);
+   s+=`<circle ${anim?'':'class="vo-dr"'} cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr.toFixed(1)}" fill="${k%2?pal.x:'#ffffff'}" opacity="${op.toFixed(2)}"/>`;
+  }
+  /* 굽이치는 용암 스트림 여러 갈래 (광택 하이라이트·거품 알갱이 포함) */
+  const drawFlow=(pts,sw,ff,foamN)=>{
+   if(ff<=.02) return '';
+   const pf=Math.min(1,ff),p=voFlow(pts,pf),e=p.end,d=p.d;
+   let g='';
+   g+=`<path d="${d}" fill="none" stroke="${pal.d}" stroke-width="${(sw+2.6).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+   g+=`<path d="${d}" fill="none" stroke="${pal.c}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+   g+=`<path d="${d}" fill="none" stroke="${pal.l}" stroke-width="${(sw*.46).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".8" transform="translate(${(-sw*.1).toFixed(1)} ${(-sw*.12).toFixed(1)})"/>`;
+   g+=`<path d="${d}" fill="none" stroke="${pal.x}" stroke-width="${Math.max(1.1,sw*.15).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".85" transform="translate(${(-sw*.2).toFixed(1)} ${(-sw*.2).toFixed(1)})"/>`;
+   for(let k=0;k<foamN;k++){
+    const f=.14+k*(.74/Math.max(1,foamN-1));
+    if(f>pf-.06) break;
+    const q=voAlong(pts,f),side=(k%2?1:-1),rr=sw*(.26+voHash(k+3,2)*.12);
+    const bx=q.x+(-q.dy)*side*sw*.44,by=q.y+q.dx*side*sw*.44;
+    g+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${rr.toFixed(1)}" fill="${pal.c}" stroke="${pal.d}" stroke-width="1" stroke-opacity=".7"/>`;
+    g+=`<circle cx="${(bx-rr*.28).toFixed(1)}" cy="${(by-rr*.3).toFixed(1)}" r="${(rr*.32).toFixed(1)}" fill="${pal.x}" opacity=".9"/>`;
+   }
+   const qd=voAlong(pts,pf),ang=(Math.atan2(qd.dy,qd.dx)*180/Math.PI).toFixed(1);
+   g+=`<g transform="translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${ang})">`;
+   g+=`<ellipse rx="${(sw*.8).toFixed(1)}" ry="${(sw*.6).toFixed(1)}" fill="${pal.c}" stroke="${pal.d}" stroke-width="1.8"/>`;
+   g+=`<ellipse cx="${(-sw*.16).toFixed(1)}" cy="${(-sw*.2).toFixed(1)}" rx="${(sw*.38).toFixed(1)}" ry="${(sw*.28).toFixed(1)}" fill="${pal.l}" opacity=".85"/>`;
+   g+=`<circle cx="${(-sw*.28).toFixed(1)}" cy="${(-sw*.3).toFixed(1)}" r="${(sw*.14).toFixed(1)}" fill="#fff" opacity=".9"/>`;
+   if(pf<.985){
+    g+=`<circle cx="${(sw*1.0).toFixed(1)}" cy="${(-sw*.16).toFixed(1)}" r="${(sw*.2).toFixed(1)}" fill="${pal.c}" stroke="${pal.d}" stroke-width="1.1"/>`;
+    g+=`<circle cx="${(sw*1.45).toFixed(1)}" cy="${(sw*.18).toFixed(1)}" r="${(sw*.14).toFixed(1)}" fill="${pal.l}" opacity=".9"/>`;
+   }
+   g+=`</g>`;
+   if(pf>=.985){
+    const n=pts.length,px=e[0]+(pts[n-1][0]-pts[n-2][0])*2,py=Math.min(245,e[1]+3);
+    g+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(sw*1.15).toFixed(1)}" ry="${(sw*.42).toFixed(1)}" fill="${pal.d}" opacity=".9"/>`;
+    g+=`<ellipse cx="${px.toFixed(1)}" cy="${(py-.6).toFixed(1)}" rx="${(sw*.88).toFixed(1)}" ry="${(sw*.26).toFixed(1)}" fill="${pal.c}"/>`;
+    g+=`<ellipse cx="${(px-sw*.3).toFixed(1)}" cy="${(py-1.4).toFixed(1)}" rx="${(sw*.3).toFixed(1)}" ry="${(sw*.1).toFixed(1)}" fill="${pal.l}" opacity=".8"/>`;
+   }
+   return g;
+  };
+  VOSTREAM.forEach((it,ii)=>{
+   if(P<it.minP) return;
+   const pts=voCurve(it.pts,9);
+   const f=Math.min(1,flowF*(ii<2?1:ii<4?.95:.9));
+   s+=drawFlow(pts,swBase*it.w,f,ii<2?5:3);
+  });
+  /* 부풀어 오르는 거품 돔 */
+  if(riseH>.5){
+   const wob=anim?Math.sin(tt*34)*1.2*Math.max(0,1-tt*.7):0;
+   const blobs=[[0,.28,.9],[-.6,.3,.56],[.6,.28,.58],[-.34,.64,.54],[.3,.66,.52],[0,.72,.54],[.56,.58,.38],[-.58,.6,.36]];
+   let dk='',mid='',hi='',spec='';
+   blobs.forEach(([fx,fy,fr])=>{
+    const bx=160+fx*rx,by=104-fy*riseH,br=Math.max(3,rx*fr);
+    dk+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(br+2.4).toFixed(1)}"/>`;
+    mid+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}"/>`;
+    hi+=`<circle cx="${(bx-br*.22).toFixed(1)}" cy="${(by-br*.26).toFixed(1)}" r="${(br*.56).toFixed(1)}" opacity=".82"/>`;
+    spec+=`<circle cx="${(bx-br*.36).toFixed(1)}" cy="${(by-br*.42).toFixed(1)}" r="${(br*.2).toFixed(1)}" opacity=".92"/>`;
+   });
+   s+=`<g transform="translate(${wob.toFixed(1)} 0)">`;
+   s+=`<g fill="${pal.d}">${dk}</g><g fill="${pal.c}">${mid}</g><g fill="${pal.l}">${hi}</g><g fill="#ffffff">${spec}</g>`;
+   const dcx=160,dcy=104-riseH*.46,drx=rx*.8,dry=Math.max(4,riseH*.46),nb2=6+Math.round(pn*6);
+   for(let k=0;k<nb2;k++){
+    const ang=Math.PI*1.08+((k+.5)/nb2)*Math.PI*.84;
+    const rr2=Math.sqrt(voHash(k+17,3))*.82;
+    const bx=dcx+Math.cos(ang)*drx*rr2,by=dcy+Math.sin(ang)*dry*rr2;
+    const br=1.8+voHash(k+7,9)*2.6;
+    s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}" fill="${pal.l}" stroke="${pal.d}" stroke-width=".9" stroke-opacity=".55" opacity=".9"/>`;
+    s+=`<circle cx="${(bx-br*.3).toFixed(1)}" cy="${(by-br*.32).toFixed(1)}" r="${(br*.3).toFixed(1)}" fill="#fff" opacity=".85"/>`;
+   }
+   const lipRx=7.5+P*.7,lipRy=lipRx*.58,lx1=160-rx*.9,lx2=160+rx*.9;
+   s+=`<ellipse cx="${lx1.toFixed(1)}" cy="110" rx="${lipRx.toFixed(1)}" ry="${lipRy.toFixed(1)}" fill="${pal.d}"/><ellipse cx="${lx1.toFixed(1)}" cy="109.3" rx="${(lipRx-2).toFixed(1)}" ry="${(lipRy-1.5).toFixed(1)}" fill="${pal.c}"/><ellipse cx="${(lx1-lipRx*.24).toFixed(1)}" cy="${(109.3-lipRy*.3).toFixed(1)}" rx="${(lipRx*.32).toFixed(1)}" ry="${(lipRy*.3).toFixed(1)}" fill="${pal.l}" opacity=".85"/>`;
+   s+=`<ellipse cx="${lx2.toFixed(1)}" cy="110" rx="${lipRx.toFixed(1)}" ry="${lipRy.toFixed(1)}" fill="${pal.d}"/><ellipse cx="${lx2.toFixed(1)}" cy="109.3" rx="${(lipRx-2).toFixed(1)}" ry="${(lipRy-1.5).toFixed(1)}" fill="${pal.c}"/><ellipse cx="${(lx2-lipRx*.24).toFixed(1)}" cy="${(109.3-lipRy*.3).toFixed(1)}" rx="${(lipRx*.32).toFixed(1)}" ry="${(lipRy*.3).toFixed(1)}" fill="${pal.l}" opacity=".85"/>`;
+   s+=`</g>`;
+   /* 튀어 오르는 거품 방울·물방울·반짝이 스파크 */
+   const nFly=12+Math.round(P*2.4),y0=104-riseH*.62;
+   for(let k=0;k<nFly;k++){
+    const h1=voHash(k+101,7),h2=voHash(k+131,3),h3=voHash(k+151,9);
+    const ph=anim?((tt*(1.25+.35*h3)+h2)%1):(h2*.75+.12);
+    const side=h1*2-1,up=(13+riseH*.5+pn*12)*(.6+.5*h3);
+    const px=160+side*(rx*.35+(rx*.6+18+pn*16)*ph),py=y0-up*4*ph*(1-ph)+ph*ph*(riseH*.55);
+    const fade=Math.max(0,anim?(1-Math.pow(ph,3)*.9):(1-ph*.35)),r=(2.6+h2*3.6+P*.12)*(1-ph*.3);
+    if(k%4===0) s+=`<path ${anim?'':'class="'+(k%8===0?'sl-tw1':'sl-tw2')+'"'} fill="#fff3c4" d="${voSparkPath(px,py,r*1.5)}" opacity="${(fade*.95).toFixed(2)}"/>`;
+    else{
+     s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${k%5===0?pal.x:pal.c}" stroke="${pal.d}" stroke-width="1" stroke-opacity=".6" opacity="${(fade*.95).toFixed(2)}"/>`;
+     if(k%5!==0) s+=`<circle cx="${(px-r*.3).toFixed(1)}" cy="${(py-r*.32).toFixed(1)}" r="${(r*.32).toFixed(1)}" fill="#fff" opacity="${(fade*.9).toFixed(2)}"/>`;
+    }
+   }
+   /* 결과 화면에서는 남아 있는 거품 방울이 천천히 떠오름 */
+   if(!anim){
+    const nbub=4+Math.round(pn*2);
+    for(let k=0;k<nbub;k++){
+     const h1=voHash(k+211,4),h2=voHash(k+223,6);
+     const bx=160+(h1*2-1)*(rx*.6+8),by=104-riseH-6-h2*16,br=2.4+h2*2.6;
+     s+=`<g class="sl-b${k%3+1}"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}" fill="${pal.c}" stroke="${pal.d}" stroke-width="1.1" stroke-opacity=".7"/><circle cx="${(bx-br*.3).toFixed(1)}" cy="${(by-br*.3).toFixed(1)}" r="${(br*.3).toFixed(1)}" fill="#fff" opacity=".9"/></g>`;
+    }
+   }
+  }
+ }else if(kind==='fizz'){
+  const act=anim&&tt<.62?Math.sin(Math.PI*Math.min(1,tt/.62)):0;
+  if(anim&&act>.01){
+   const spread=15+vi*5+bs*3.2,h=(30+bs*11+vi*8)*act;
+   s+=`<ellipse cx="160" cy="${(103-2.8*act).toFixed(1)}" rx="${(19+bs*2.4+vi*1.9).toFixed(1)}" ry="${(4.4+3.6*act).toFixed(1)}" fill="${pal.l}" opacity="${(.65*act).toFixed(2)}"/>`;
+   s+=`<ellipse cx="158" cy="${(101.3-2.8*act).toFixed(1)}" rx="${(11+bs*1.6).toFixed(1)}" ry="${(2+1.5*act).toFixed(1)}" fill="#ffffff" opacity="${(.6*act).toFixed(2)}"/>`;
+   for(let k=0;k<7;k++){const h1=voHash(k+281,3),h2=voHash(k+291,7);const bx=160+(h1*2-1)*(14+bs*2+vi*2)*act,by=101-h2*5*act,br=(2.6+h2*2.2)*act;s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}" fill="#fff" stroke="${pal.c}" stroke-width="1.1" stroke-opacity=".75" opacity=".9"/>`}
+   for(let k=0;k<4;k++){const ph=(tt*1.6+k*.27)%1;s+=`<circle cx="${(160+Math.sin(k*5+ph*4)*12).toFixed(1)}" cy="${(102-ph*h*.95).toFixed(1)}" r="${(7+ph*12).toFixed(1)}" fill="#ffffff" opacity="${(.15*act*(1-ph)).toFixed(2)}"/>`}
+   const nb=30;
+   for(let k=0;k<nb;k++){
+    const h1=voHash(k+301,5),h2=voHash(k+331,2),h3=voHash(k+351,8);
+    const ph=(tt*2.2+h2)%1;
+    const dx=(h1*2-1)*spread*(.5+.5*Math.sin(k*5+ph*6));
+    const bx=160+dx,by=102-ph*h,br=(1.5+h3*3.6)*(1-ph*.25),op=act*(1-ph*.8);
+    if(op>.02){
+     s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(1)}" fill="${k%4===0?pal.x:'#ffffff'}" opacity="${(op*.9).toFixed(2)}" stroke="${pal.c}" stroke-width="1" stroke-opacity=".7"/>`;
+     if(br>1.9) s+=`<circle cx="${(bx-br*.3).toFixed(1)}" cy="${(by-br*.32).toFixed(1)}" r="${(br*.28).toFixed(1)}" fill="#fff" opacity="${op.toFixed(2)}"/>`;
+     if(ph>.74) s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(br+(ph-.74)*22).toFixed(1)}" fill="none" stroke="${pal.c}" stroke-width="1.2" opacity="${(op*.8).toFixed(2)}"/>`;
+    }
+   }
+   for(let k=0;k<7;k++){
+    const h1=voHash(k+401,3),h2=voHash(k+431,7),ph=(tt*2.2+h2)%1;
+    const bx=160+(h1*2-1)*spread*1.15,by=100-ph*h*1.1;
+    s+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(1.1+h2*.9).toFixed(1)}" fill="${pal.l}" opacity="${(act*(1-ph)*.9).toFixed(2)}"/>`;
+   }
+   for(let k=0;k<4;k++){
+    const h1=voHash(k+451,2),h2=voHash(k+461,6),ph=(tt*1.8+h2)%1;
+    const bx=160+(h1*2-1)*spread,by=96-ph*h*1.05;
+    s+=`<path class="sl-tw${k%2+1}" fill="#fff3c4" d="${voSparkPath(bx,by,2.4+h1*1.6)}" opacity="${(act*(1-ph*.5)).toFixed(2)}"/>`;
+   }
+  }else if(!anim){
+   for(let k=0;k<4;k++){const h1=voHash(k+501,4),h2=voHash(k+521,2);const bx=154+h1*12,by=101-h2*4;s+=`<g class="sl-b${k%3+1}"><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(1.4+h2*1.2).toFixed(1)}" fill="#fff" stroke="${pal.c}" stroke-width=".9" stroke-opacity=".6" opacity=".85"/></g>`}
+  }else{
+   for(let k=0;k<3;k++) s+=`<circle cx="${154+k*5}" cy="101" r="${(1.3+k*.3).toFixed(1)}" fill="#fff" opacity=".8"/>`;
+  }
+ }else if(kind==='none'){
+  const bob=anim?Math.sin(tt*Math.PI*4)*2.4:0,op=anim?(.45+.55*Math.sin(Math.PI*tt)):.9;
+  s+=`<g opacity="${op.toFixed(2)}">`;
+  s+=`<circle cx="160" cy="${(64+bob).toFixed(1)}" r="21" fill="#ffffff" opacity=".13"/>`;
+  s+=`<circle cx="160" cy="${(64+bob).toFixed(1)}" r="21" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
+  s+=`<text x="160" y="${(77+bob).toFixed(1)}" text-anchor="middle" font-family="Jua,sans-serif" font-size="34" fill="#ffffff">?</text>`;
+  s+=`</g>`;
+ }
+ /* ---- 설명 캡션·테두리 ---- */
+ const capW=Math.round(CAP.length*13.4+22);
+ s+=`<rect x="11" y="10" width="${capW}" height="23" rx="11.5" fill="#07102b" opacity=".42"/>`;
+ s+=`<text x="21" y="26" font-family="Jua,sans-serif" font-size="13.5" fill="${kind==='lava'?pal.x:'#e6edff'}">${CAP}</text>`;
+ s+=`<rect x="4.2" y="4.2" width="311.6" height="259.6" rx="15" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="1.4"/>`;
+ return s+`</svg>`;
+}
+function voNoteText(){
+ const v=S.vo,L=v.last;
+ if(VO){
+  if(VO.kind==='lava') return '거품 용암이 꼭대기에서 넘쳐흘러요! 어떤 색과 크기인지 잘 보세요.';
+  if(VO.kind==='fizz') return '기포가 부글부글 올라와요. 세제가 없으면 금방 가라앉아요.';
+  return '어라? 아무 변화가 없는 것 같아요. 왜 그럴까요?';
+ }
+ if(!L){
+  let p=v.pred?`예측: ${(VOPRED.find(x=>x[0]===v.pred)||['',''])[1]}. `:'먼저 어떤 일이 생길지 예측해 보세요. ';
+  if(v.bs===0&&v.vi===0) p+='베이킹소다도 식초도 없어요. 재료를 넣어야 반응해요.';
+  else if(v.bs===0) p+='베이킹소다가 0스푼이에요. 식초만으로는 반응이 없어요.';
+  else if(v.vi===0) p+='식초가 없어요. 베이킹소다만으로는 반응이 없어요.';
+  else if(!v.soap) p+='식초와 베이킹소다만 섞으면 어떻게 될까요?';
+  else p+='주방세제까지 넣으면 어떤 거품이 넘칠까요?';
+  return p;
+ }
+ const pred=L.pred?(L.hit?' 예측 성공!':' 예측과 달랐어요.'):'';
+ if(L.kind==='none'){
+  if(L.bs===0) return '베이킹소다가 없어서 아무 일도 없었어요. 식초만으로는 기체가 생기지 않아요.'+pred;
+  return '식초가 없어서 아무 일도 없었어요. 베이킹소다는 식초와 만나야 기체를 만들어요.'+pred;
+ }
+ if(L.kind==='fizz') return '기포가 빠르게 부글부글 올라오다가 금방 가라앉았어요. 주방세제가 없으면 기포가 오래가지 못해요.'+pred;
+ if(L.power>=6) return '와! 베이킹소다와 식초가 많아 거품 용암이 꼭대기에서 크게 넘쳐흘러요.'+pred;
+ return '쫀쫀한 색깔 거품 용암이 부글부글 넘쳐흐릅니다! 재료를 더 늘리면 더 크게 넘쳐요.'+pred;
+}
+function drawVolcanoLab(){
+ const v=S.vo,busy=!!VO,pal=VOCOL[v.color]||VOCOL.red,L=v.last;
+ $('voStage').innerHTML=voSVG();
+ $('voCtrl').innerHTML=
+  `<div class="vgrp"><span class="vl">베이킹소다</span><div class="vstep"><button type="button" data-vbs="-1" aria-label="베이킹소다 한 스푼 줄이기" ${busy||v.bs<=0?'disabled':''}>−</button><b>${v.bs}스푼</b><button type="button" data-vbs="1" aria-label="베이킹소다 한 스푼 늘리기" ${busy||v.bs>=3?'disabled':''}>+</button></div></div>`+
+  `<div class="vgrp"><span class="vl">식초 <b>${VOVI[v.vi][0]}</b></span><div class="vseg">${VOVI.map(([n,i])=>`<button type="button" data-vvi="${i}" class="${v.vi===i?'on':''}" ${busy?'disabled':''}>${n}</button>`).join('')}</div></div>`+
+  `<div class="vgrp"><span class="vl">주방세제 <b>${v.soap?'넣기':'안 넣기'}</b></span><div class="vseg"><button type="button" data-vsoap="0" class="${!v.soap?'on':''}" ${busy?'disabled':''}>안 넣기</button><button type="button" data-vsoap="1" class="${v.soap?'on':''}" ${busy?'disabled':''}>넣기</button></div></div>`+
+  `<div class="vgrp"><span class="vl">식용색소 <b>${pal.n}</b></span><div class="vcol">${Object.keys(VOCOL).map(k=>`<button type="button" data-vcolor="${k}" class="${v.color===k?'on':''}" style="background:${VOCOL[k].c}" aria-label="식용색소 ${VOCOL[k].n}" ${busy?'disabled':''}>${VOCOL[k].n}</button>`).join('')}</div></div>`;
+ $('voPred').innerHTML=`<span>예측</span>`+VOPRED.map(([k,t])=>`<button type="button" data-vpred="${k}" class="${v.pred===k?'on':''}" ${busy?'disabled':''}>${t}</button>`).join('');
+ const nt=$('voNote');nt.textContent=voNoteText();nt.classList.toggle('hit',!!(L&&L.hit));
+ const rb=$('voRun');rb.disabled=busy;rb.textContent=busy?'화산 폭발 중...':'🌋 화산 폭발!';
+ let msg;
+ if(VO) msg=VO.kind==='lava'?'화산이 폭발했어요! 거품 용암이 넘쳐요!':VO.kind==='fizz'?'기포가 부글부글! 금방 가라앉을 거예요.':'어라, 아무 일도 없네요. 왜 그럴까요?';
+ else if(!L) msg='재료 양을 고르고 어떤 일이 생길지 예측해 보세요. 식초와 베이킹소다가 만나면 어떻게 될까요?';
+ else if(L.kind==='lava') msg='와! 거품 용암이 넘쳐흘러요. 산성과 염기성이 만나 기체가 생겼어요.';
+ else if(L.kind==='fizz') msg='부글부글 기포가 났다가 금방 사라졌어요. 주방세제를 넣으면 거품이 오래가요.';
+ else msg='반응이 없었어요. 베이킹소다와 식초가 둘 다 있어야 해요.';
+ $('vomsg').textContent=msg;
+ const mood=(VO?VO.kind:(L?L.kind:'none'));
+ setAv('vogav',aila(mood==='lava'?'wow':mood==='fizz'?'happy':'normal'));
+}
+function voSfx(kind,power){
+ const a=ac();if(!a) return;
+ if(kind==='none'){sfx('miss');return}
+ const vn=(d,vol,f,t0)=>{
+  const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);
+  for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+  const src=a.createBufferSource();src.buffer=b;
+  const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=.8;
+  const g=a.createGain(),t=a.currentTime+(t0||0);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  src.connect(bp);bp.connect(g);g.connect(MG);src.start(t);src.stop(t+d+.05);
+ };
+ const n=kind==='fizz'?10:16+power*2;
+ for(let k=0;k<n;k++){
+  const tt=kind==='fizz'?k*.08:k*.11, f=420+Math.random()*560+(kind==='lava'?180:0);
+  tone(f,.07+Math.random()*.05,'sine',kind==='fizz'?.06:.08,tt,f*1.8);
+ }
+ vn(kind==='fizz'?1.2:2.2,kind==='fizz'?.05:.07,kind==='fizz'?2600:1400,0);
+ if(kind==='lava'){tone(220,.4,'sawtooth',.03,0,110);vn(.9,.06,600,.1)}
+}
+function voRun(){
+ if(VO) return;
+ const v=S.vo,bs=v.bs,vi=v.vi,soap=+v.soap,color=v.color,pred=v.pred;
+ const power=Math.max(1,bs*Math.max(1,vi));
+ const kind=(bs===0||vi===0)?'none':(!soap?'fizz':'lava');
+ const dur=kind==='none'?850:kind==='fizz'?1800+bs*180:2400+power*260;
+ VO={t:0,kind,bs,vi,soap,color,power,pred,hit:pred?pred===kind:null};
+ drawVolcanoLab();
+ voSfx(kind,power);
+ animate(dur,t=>{VO.t=t;if($('voStage'))$('voStage').innerHTML=voSVG()},()=>{
+  const p=VO;VO=null;
+  v.last={bs:p.bs,vi:p.vi,soap:p.soap,color:p.color,kind:p.kind,power:p.power,pred:p.pred,hit:p.hit};
+  if(p.kind==='none') v.obs['v-none']=1;
+  if(p.kind==='fizz') v.obs['v-fizz']=1;
+  if(p.kind==='lava'){v.obs['v-lava']=1;if(p.bs===3&&p.vi===2) v.obs['v-big']=1;}
+  const key=[p.bs,p.vi,p.soap,p.color].join('-');
+  v.logs[key]={bs:p.bs,vi:p.vi,soap:p.soap,color:p.color,kind:p.kind,power:p.power,pred:p.pred,hit:p.hit,at:Date.now()};
+  const ks=Object.keys(v.logs);if(ks.length>24){ks.sort((a,b)=>(v.logs[a].at||0)-(v.logs[b].at||0));delete v.logs[ks[0]];}
+  if(p.hit&&p.kind!=='none') sfx('good');
+  if(p.kind==='lava'&&p.bs===3&&p.vi===2) sfx('fanfare');
+  draw();save();
+ });
+}
+function voBookRow(x){
+ const pal=VOCOL[x.color]||VOCOL.red;
+ return `<div class="volog"><span class="vchip">소다 ${x.bs}스푼</span><span class="vchip">식초 ${VOVI[x.vi][0]}</span><span class="vchip">${x.soap?'세제 넣기':'세제 없음'}</span><span class="vchip"><i style="background:${pal.c}"></i>${pal.n}</span>${x.hit!=null?`<span class="vchip">${x.hit?'예측 맞음':'예측 다름'}</span>`:''}<span class="vres ${x.kind}">${VOKIND[x.kind]}</span></div>`;
+}
+function drawVolcanoBook(){
+ const v=S.vo,logs=Object.values(v.logs||{}).sort((a,b)=>(b.at||0)-(a.at||0));
+ $('vobook').innerHTML=`<h3 class="bh">알아낸 사실 <small>${voDone()}/4</small></h3><div class="vomarks">${VOD.map(([k,n,d])=>`<div class="vomark ${v.obs[k]?'':'no'}"><b>${n}</b><span>${v.obs[k]?d:'아직 발견하지 못했어요'}</span></div>`).join('')}</div>
+ <h3 class="bh">조합별 실험 기록 <small>${logs.length}가지</small></h3>${logs.length?`<div class="vologs">${logs.map(voBookRow).join('')}</div>`:`<div class="vologs"><div class="none">아직 실험한 조합이 없어요. 실험대에서 재료를 골라 화산을 터뜨려 보세요.</div></div>`}`;
+}
+const volcanoChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="화산이"><path d="M14 88 L38 46 Q50 56 62 46 L86 88 Z" fill="#ad683c" stroke="#fff" stroke-width="3"/><path d="M36 46 Q40 30 50 34 Q60 26 66 44 Q58 56 50 56 Q42 56 36 46Z" fill="#ff7a59"/><circle cx="44" cy="37" r="4" fill="#ffd0c2"/><circle cx="55" cy="33" r="4.5" fill="#ffe0d6"/><path d="M47 55 q-4 12 -12 24" stroke="#e63946" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 55 q5 15 10 26" stroke="#e63946" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="43" cy="68" r="3.2" fill="#fff"/><circle cx="57" cy="68" r="3.2" fill="#fff"/><circle cx="43" cy="68.5" r="1.6" fill="#141a2e"/><circle cx="57" cy="68.5" r="1.6" fill="#141a2e"/><path d="M46 76 q4 4 8 0" stroke="#141a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+function drawVolcanoQuiz(){
+ const v=S.vo;
+ $('voqs').innerHTML=quizHTML(VQ,k=>!!v.obs[k],v.qa,voName);
+ const n=voSolved(),f=$('vofinal');
+ if(n<VQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 화산 거품의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['산성','염기성','중성','이산화탄소','산소','거품','물'],a=v.fin,s=k=>sel('vf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>식초는 ${s(0)}이고, 베이킹소다는 ${s(1)}이에요. 둘이 만나면 ${s(2)} 기체가 생기고, 주방세제를 넣으면 기체가 ${s(3)} 속에 갇혀 큰 거품 용암이 돼요.</p>`+
+   (voFinOk()?certHTML('화산 탐정 인증서','베이킹소다·식초·주방세제의 양을 직접 바꾸어 거품 용암을 만들고, 기체가 생기는 까닭을 기록으로 찾아냈기에 이 인증서를 드립니다.',volcanoChar().replace('<svg','<svg width="84" height="84"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(v.tab==='more') $('voeq').innerHTML=`<h2>산성 + 염기성 = 기체</h2>
+ <figure><svg viewBox="0 0 70 70" style="height:70px;width:70px" aria-hidden="true"><rect x="26" y="6" width="18" height="16" rx="4" fill="#b97a45"/><path d="M28 22 h14 l6 14 v20 a6 6 0 0 1 -6 6 h-14 a6 6 0 0 1 -6 -6 v-20z" fill="#f6efc4" stroke="#fff" stroke-width="3"/><rect x="23" y="42" width="24" height="18" rx="4" fill="#8f4fd4" opacity=".75"/></svg>산성 식초</figure><span class="op">+</span>
+ <figure><svg viewBox="0 0 70 70" style="height:70px;width:70px" aria-hidden="true"><path d="M12 40 h46 l-7 18 a6 6 0 0 1 -6 4 h-20 a6 6 0 0 1 -6 -4z" fill="#dfe7ff" stroke="#fff" stroke-width="3"/><path d="M16 40 q19 -16 38 0z" fill="#ffffff"/><circle cx="26" cy="35" r="2.2" fill="#b9c4e6"/><circle cx="36" cy="31" r="2.4" fill="#b9c4e6"/><circle cx="46" cy="36" r="2" fill="#b9c4e6"/></svg>염기성 베이킹소다</figure><span class="op">=</span>
+ <figure><svg viewBox="0 0 70 70" style="height:70px;width:70px" aria-hidden="true"><circle cx="35" cy="35" r="23" fill="#dfe7ff" stroke="#fff" stroke-width="3"/><text x="35" y="40" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#1f4fd1">CO₂</text></svg>이산화탄소 기체</figure><span class="op">+</span>
+ <figure><svg viewBox="0 0 70 70" style="height:70px;width:70px" aria-hidden="true"><circle cx="24" cy="36" r="12" fill="#ff8f8f"/><circle cx="44" cy="38" r="14" fill="#ffb1b1"/><circle cx="34" cy="24" r="11" fill="#e63946"/><circle cx="32" cy="52" r="10" fill="#ff8f8f"/><circle cx="44" cy="30" r="3" fill="#fff" opacity=".7"/></svg>주방세제 = 거품 용암</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">주방세제가 이산화탄소 기체를 작은 거품 속에 가둬서 쫀쫀한 거품 용암이 넘쳐요.</p>`;
+}
+function drawVolcano(){
+ const v=S.vo;
+ drawTabsFor('votabs','vo',v.tab,{book:`${voDone()}/4`,quiz:`${voSolved()}/4`});
+ drawVolcanoLab();drawVolcanoBook();drawVolcanoQuiz();
+}
+
 /* ---- 새 실험 조작 ---- */
 function pourLiq(id){
  if(DP||DO||S.de.liq.includes(id)) return;
@@ -2857,7 +3490,7 @@ function dropObj(id){
 /* ---------- shared ---------- */
 function draw(){
  $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';$('water').hidden=S.view!=='water';
- $('light').hidden=S.view!=='light';$('density').hidden=S.view!=='density';$('circuit').hidden=S.view!=='circuit';
+ $('light').hidden=S.view!=='light';$('density').hidden=S.view!=='density';$('circuit').hidden=S.view!=='circuit';$('volcano').hidden=S.view!=='volcano';
  $('records').hidden=S.view!=='records';$('safety').hidden=S.view!=='safety';
  document.documentElement.classList.toggle('homeon',S.view==='home');
  dockSync();
@@ -2870,10 +3503,11 @@ function draw(){
  else if(S.view==='light') drawLight();
  else if(S.view==='density') drawDensity();
  else if(S.view==='circuit'){drawCircuit();drawCircuitBook();drawCircuitQuiz()}
+ else if(S.view==='volcano'){drawVolcano();}
  else drawGas();
 }
 /* ---------- 하단 플로팅 독 ---------- */
-// 실험실(홈)·기록장 모아보기·안전 약속에서만 보이고, 7개 개별 실험 화면에서는 숨겨 한 화면 실험 배치를 지킨다.
+// 실험실(홈)·기록장 모아보기·안전 약속에서만 보이고, 8개 개별 실험 화면에서는 숨겨 한 화면 실험 배치를 지킨다.
 const DOCK_VIEWS=['home','records','safety'];
 const DEXP=[
  ['rust','쇠못 녹 실험','기록',()=>Object.keys(S.nb).length,6,()=>nSolved(),()=>finOk()],
@@ -2882,7 +3516,8 @@ const DEXP=[
  ['mag','자석의 이용','시험',()=>mDone(),16,()=>mSolved(),()=>mFinOk()],
  ['light','빛과 색','기록',()=>liDone(),8,()=>liSolved(),()=>liFinOk()],
  ['density','밀도 탑 쌓기','기록',()=>dDone(),9,()=>dSolved(),()=>dFinOk()],
- ['circuit','전구 켜기','기록',()=>ciDone(),5,()=>ciSolved(),()=>ciFinOk()]
+ ['circuit','전구 켜기','기록',()=>ciDone(),5,()=>ciSolved(),()=>ciFinOk()],
+ ['volcano','🌋 화산 폭발 실험','기록',()=>voDone(),4,()=>voSolved(),()=>voFinOk()]
 ];
 const dExpDone=e=>e[5]()>=4&&!!e[6]();
 const DOCK_IC={
@@ -2954,7 +3589,7 @@ document.addEventListener('click',e=>{
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
  else if(ds.cd!=null){homeGo(+ds.cd,true);sfx('tab');return}
- else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else if(ds.sec==='vo')S.vo.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
  else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
  else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
  else if(t.id==='wevap'){wRun('evap');return}
@@ -2965,6 +3600,12 @@ document.addEventListener('click',e=>{
  else if(ds.cmode){S.ci.mode=ds.cmode;ciRec();sfx('tab')}
  else if(ds.sw){S.ci[ds.sw]=!S.ci[ds.sw];ciRec();sfx('tick')}
  else if(ds.bat){S.ci.bat=+ds.bat;ciRec();sfx('tab')}
+ else if(ds.vbs!=null){if(!VO){const s=S.vo,n=Math.max(0,Math.min(3,s.bs+ +ds.vbs));if(n!==s.bs){s.bs=n;s.last=null;sfx('tick')}}}
+ else if(ds.vvi!=null){if(!VO&&S.vo.vi!==+ds.vvi){S.vo.vi=+ds.vvi;S.vo.last=null;sfx('tab')}}
+ else if(ds.vsoap!=null){if(!VO&&+S.vo.soap!==+ds.vsoap){S.vo.soap=+ds.vsoap;S.vo.last=null;sfx('tab')}}
+ else if(ds.vcolor){if(!VO&&S.vo.color!==ds.vcolor){S.vo.color=ds.vcolor;S.vo.last=null;sfx('tab')}}
+ else if(ds.vpred){if(!VO&&S.vo.pred!==ds.vpred){S.vo.pred=ds.vpred;S.vo.last=null;sfx('tick')}}
+ else if(t.id==='voRun'){voRun();return}
  else if(ds.liq){pourLiq(ds.liq);return}
  else if(ds.dobj){dropObj(ds.dobj);return}
  else if(t.id==='dclear'){if(!DP&&!DO){S.de.liq=[];S.de.obj={};sfx('out')}}
@@ -2978,7 +3619,7 @@ document.addEventListener('click',e=>{
  else if(ds.add){if(S.slots.length<4&&!S.slots.some(s=>s.id===ds.add)){S.slots.push({id:ds.add,p:null});newIdx=S.slots.length-1;sfx('pop')}}
  else if(ds.rm!=null){S.slots.splice(+ds.rm,1);sfx('out')}
  else if(ds.q!=null){
-  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:v==='light'?S.li.qa:v==='density'?S.de.qa:v==='circuit'?S.ci.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:v==='light'?LQ:v==='density'?DQ:v==='circuit'?CQ:Q;
+  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:v==='light'?S.li.qa:v==='density'?S.de.qa:v==='circuit'?S.ci.qa:v==='volcano'?S.vo.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:v==='light'?LQ:v==='density'?DQ:v==='circuit'?CQ:v==='volcano'?VQ:Q;
   st[i]=st[i]||[];if(!st[i].includes(k)){st[i].push(k);sfx(k===QQ[i].a?'right':'wrong')}
  }
  else if(t.id==='go'){runTo(DAYS);return}
@@ -3001,6 +3642,7 @@ document.addEventListener('change',e=>{
  else if(t.dataset.lf!=null){const was=liFinOk();S.li.fin[+t.dataset.lf]=t.value;sfx(!was&&liFinOk()?'fanfare':'tab');drawLight();save();const el=$('lf'+t.dataset.lf);if(el)el.focus()}
  else if(t.dataset.df!=null){const was=dFinOk();S.de.fin[+t.dataset.df]=t.value;sfx(!was&&dFinOk()?'fanfare':'tab');drawDensity();save();const el=$('df'+t.dataset.df);if(el)el.focus()}
  else if(t.dataset.cf!=null){const was=ciFinOk();S.ci.fin[+t.dataset.cf]=t.value;sfx(!was&&ciFinOk()?'fanfare':'tab');draw();save();const el=$('cf'+t.dataset.cf);if(el)el.focus()}
+ else if(t.dataset.vf!=null){const was=voFinOk();S.vo.fin[+t.dataset.vf]=t.value;sfx(!was&&voFinOk()?'fanfare':'tab');draw();save();const el=$('vf'+t.dataset.vf);if(el)el.focus()}
  else if(t.dataset.rng!=null) save();
 });
 let lastTick=0;
@@ -3014,7 +3656,7 @@ document.addEventListener('input',e=>{
  if(Math.abs(v-lastTick)>=5){lastTick=v;sfx('tick')}
  drawCtrl();
 });
-const VIEWS=['rust','gas','mag','water','light','density','circuit','records','safety'];
+const VIEWS=['rust','gas','mag','water','light','density','circuit','volcano','records','safety'];
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v!==S.view&&!busy){S.view=v;draw()}});
 
 function start(d){
@@ -3027,6 +3669,7 @@ function start(d){
  S.li=Object.assign({tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},S.li||{});
  S.de=Object.assign({tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},S.de||{});
  S.ci=Object.assign({tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']},S.ci||{});
+ S.vo=Object.assign({tab:'lab',bs:2,vi:1,soap:1,color:'red',pred:null,obs:{},logs:{},last:null,qa:{},fin:['','','','']},S.vo||{});
  S.run=false;T=S.day;
  if(!S.v2){S.slots.forEach(s=>{if(s.p!=null&&s.p<=2)s.p=[3,25,75][s.p]});S.v2=1}
  const h=location.hash.slice(1);
