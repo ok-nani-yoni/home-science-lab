@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리집 과학실험실</title>
-<!-- build 2026121901 · 홈 화면 실험 카드 세로 스크롤 2열 그리드(bori-math .shopscroll 스타일), 앱 버전 v2.7 -->
-<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로, 화산 폭발 실험 여덟 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 화산 폭발 실험에서는 베이킹소다·식초·주방세제·식용색소의 양을 고르고, 산성 식초와 염기성 베이킹소다가 만나 이산화탄소 기체가 생겨 거품 용암이 넘치는 모습을 관찰합니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
+<!-- build 2026122301 · 앱 버전 v2.8: 🧪 양배추 지시약 색깔 변신 · ⚖️ 시소와 지레의 균형 두 실험 추가 (홈 10개 카드 2열 세로 스크롤 그리드 유지) -->
+<meta name="claude:search" content="초등학생용 과학 실험 게임 모음입니다. 쇠못 녹 실험, 여러 가지 기체, 자석의 이용, 물의 상태 변화, 빛과 색, 밀도 탑 쌓기, 전구 켜기 회로, 화산 폭발 실험, 양배추 지시약 색깔 변신, 시소와 지레의 균형 열 가지 실험이 있습니다. 그림으로 그린 과학실에서 실험을 고릅니다. 빛과 색에서는 빨강·초록·파랑 빛의 세기를 막대로 조절해 색이 섞이는 모습을 보고, 프리즘 각도를 맞춰 무지개를 만듭니다. 밀도 탑에서는 꿀·물·식용유를 부어 층을 만들고 물체를 떨어뜨려 뜨고 가라앉는 자리를 관찰합니다. 전구 켜기에서는 직렬과 병렬 회로에서 스위치를 켜고 꺼 보며 전구 밝기를 비교합니다. 화산 폭발 실험에서는 베이킹소다·식초·주방세제·식용색소의 양을 고르고, 산성 식초와 염기성 베이킹소다가 만나 이산화탄소 기체가 생겨 거품 용암이 넘치는 모습을 관찰합니다. 양배추 지시약에서는 레몬즙·식초·탄산수·생수·비눗물·베이킹소다수에 보라색 양배추 지시약을 떨어뜨려 산성은 빨강·분홍, 중성은 보라, 염기성은 청록·초록으로 변하는 색깔과 pH 막대를 관찰합니다. 시소와 지레의 균형에서는 왼쪽·오른쪽 눈금 1~5칸에 1·2·3·5kg 추를 얹어 무게×칸(토크)을 맞추고, 다섯 미션으로 수평 조건을 찾아냅니다. 예측, 기록장, 결론 찾기, 인증서가 있습니다.">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2026121820">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=2026121820">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=2026121820">
 <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=2026121820">
-<link rel="manifest" href="manifest.webmanifest?v=2026121901">
+<link rel="manifest" href="manifest.webmanifest?v=2026122301">
 <meta name="theme-color" content="#1f4fd1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -722,6 +722,76 @@ html.homeon,html.homeon body{height:100dvh;overflow:hidden}
 }
 
 
+
+/* ===== 새 실험 v2.8: 🧪 양배추 지시약 색깔 변신 · ⚖️ 시소와 지레의 균형 ===== */
+#cagav,#legav{flex:none;display:flex}
+#cabbage .bar h1{word-break:keep-all}
+.mbr{display:none}
+.dcard h3{word-break:keep-all}
+.dcard .ok{white-space:nowrap;flex:none}
+#caStage svg,#leStage svg{width:100%;height:auto;display:block;margin:0 auto;border-radius:16px}
+#caStage svg{max-height:262px}
+#leStage svg{max-height:238px}
+/* 양배추 지시약 */
+.capick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.capick button{position:relative;border:2px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:5px 2px 6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Jua,"Noto Sans KR",sans-serif;font-size:14px;line-height:1.15;word-break:keep-all}
+.capick button svg{width:26px;height:26px;flex:none}
+.capick button.on{border-color:#ffd34d;background:rgba(255,255,255,.24)}
+.capick button:disabled{opacity:.6;cursor:default}
+.capick button i{position:absolute;top:5px;right:6px;width:10px;height:10px;border-radius:50%;background:#5bd1b5;border:1.5px solid #fff}
+.casw{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.75);flex:none;margin-right:5px}
+.bc2 .ct{display:flex;align-items:center}
+/* 시소와 지레 */
+.lemis{margin-top:2px}
+.lemisrow{display:flex;align-items:center;gap:5px}
+.lemisrow button.lem{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-family:Jua,sans-serif;font-size:17px;line-height:1;padding:0}
+.lemisrow button.lem.done{background:#2f9e63;border-color:#fff;color:#fff}
+.lemisrow button.lem.on{background:#ffd34d;border-color:#ffd34d;color:#3a2600;box-shadow:0 0 0 3px rgba(255,211,77,.5)}
+.lemisrow button.lem.next{animation:leNext 1.3s ease-in-out infinite}
+@keyframes leNext{50%{box-shadow:0 0 0 5px rgba(255,211,77,.18)}}
+.lemisrow button.leauto{margin-left:auto;border:0;border-radius:12px;min-height:36px;padding:4px 10px;font-family:Jua,sans-serif;font-size:12.5px;background:rgba(255,255,255,.16);color:#dfe7ff;white-space:nowrap}
+.lemisrow button.leauto.on{background:#fff;color:#1f4fd1}
+.lemistxt{margin:5px 0 0;font-size:13.5px;line-height:1.35;color:#eaf0ff;min-height:2.7em}
+.lemistxt b{font-family:Jua,sans-serif;font-weight:400;color:#ffd34d;margin-right:5px}
+#leStage{margin-top:4px}
+#leStage svg.lebal{filter:drop-shadow(0 0 9px rgba(82,239,162,.85))}
+.leNotch{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.leNotch:focus-visible{outline:none}
+.leNotch .lehit{fill:transparent}
+.leNotch:focus-visible .lehit{stroke:#ffd34d;stroke-width:2.5}
+.lefoot{display:flex;align-items:center;gap:8px;margin-top:5px}
+.letorq{flex:1 1 auto;background:#fff;color:#141a2e;border-radius:12px;padding:7px 10px;font-family:Jua,sans-serif;font-size:16.5px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.letorq b{color:#1f4fd1}
+.letorq.ok{background:#e9fff1;color:#0b6b3d}
+.letorq.ok b{color:#0b6b3d}
+.leclr{flex:none;border:0;border-radius:12px;min-height:44px;padding:0 12px;background:rgba(255,255,255,.16);color:#fff;font-family:Jua,sans-serif;font-size:14.5px}
+.lewrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.lewrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;border-radius:13px;border:2px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#fff;font-family:Jua,sans-serif;font-size:15px;padding:3px 2px;line-height:1.1}
+.lewrow button svg{width:26px;height:18px;flex:none}
+.lewrow button.on{border-color:#ffd34d;background:rgba(255,255,255,.25)}
+@media(max-width:620px){
+#cabbage .mbr{display:inline}
+#cabbage .bar .wrap,#lever .bar .wrap{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
+#cabbage .bar h1,#lever .bar h1{font-size:21px}
+#cabbage .tabs button,#lever .tabs button{min-height:44px;padding:8px 13px;font-size:17px}
+#ca-lab,#le-lab{padding-top:8px;padding-bottom:16px}
+#ca-lab .scene,#le-lab .scene{padding:6px 6px 0;border-radius:18px}
+#ca-lab .guide,#le-lab .guide{gap:8px;padding:4px 10px;margin-bottom:6px;min-height:46px;border-radius:14px}
+#cagav,#legav,#ca-lab .guide .av,#le-lab .guide .av,#ca-lab .guide svg,#le-lab .guide svg{width:40px;height:40px}
+#ca-lab .guide p,#le-lab .guide p{font-size:13.5px;line-height:1.3}
+#caStage svg{max-height:240px;border-radius:12px}
+#leStage svg{max-height:220px}
+#ca-lab .gnote,#le-lab .gnote{margin-top:5px;font-size:13px;line-height:1.35;padding:5px 9px;min-height:2.7em}
+#ca-lab .counter,#le-lab .counter{height:10px;margin-top:0}
+#ca-lab .fair,#le-lab .fair{margin-top:8px;font-size:12.5px;line-height:1.45}
+.capick button{min-height:50px;font-size:13.5px}
+.capick button svg{width:24px;height:24px}
+.lemistxt{font-size:12.5px;min-height:2.7em;margin-top:4px}
+.lemisrow button.lem{width:34px;height:34px;font-size:16px}
+.letorq{font-size:15px;padding:6px 8px}
+.lewrow button{min-height:46px;font-size:14px}
+}
+
 /* ---------- 하단 플로팅 독 (실험실·기록장·안전 약속에서만 보임, 개별 실험 화면에서는 숨김) ---------- */
 body.hasdock #home .stscroll{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 body.hasdock .dview{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -840,7 +910,7 @@ body.hasdock #home .stscroll{padding-bottom:calc(126px + env(safe-area-inset-bot
 <p>실험대 위에서 오늘 해 볼 실험을 골라 보세요.</p></div>
 <div class="homechars" id="homechars"></div>
 </div>
-<div class="stations"><div class="stscroll" id="stscroll"><div class="st" id="st" role="group" aria-label="실험 고르기"></div><p class="ver">앱 버전 v2.7</p></div></div>
+<div class="stations"><div class="stscroll" id="stscroll"><div class="st" id="st" role="group" aria-label="실험 고르기"></div><p class="ver">앱 버전 v2.8</p></div></div>
 </section>
 
 <section id="rust" hidden>
@@ -1344,6 +1414,126 @@ body.hasdock #home .stscroll{padding-bottom:calc(126px + env(safe-area-inset-bot
 </div>
 </section>
 
+
+<section id="cabbage" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>🧪 양배추 지시약<span class="mbr"><br></span> 색깔 변신</h1></div>
+<div class="wrap tabs" id="catabs"></div>
+</div>
+
+<div class="wrap pane" id="ca-lab">
+<div class="scene">
+<div class="guide"><span id="cagav"></span><p id="camsg"></p></div>
+<div id="caStage"></div>
+<div class="capick" id="caPick" role="group" aria-label="색깔을 바꿔 볼 액체 고르기"></div>
+<div class="gnote" id="caNote"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 실험에 쓴 액체는 먹거나 마시지 않아요. 양배추 지시약이 손이나 옷에 묻으면 물로 씻어요. 뜨거운 양배추 물은 꼭 어른과 함께 만들어요.</p>
+</div>
+
+<div class="wrap pane" id="ca-book" hidden>
+<div class="book">
+<h2>관찰 기록장</h2>
+<p>여섯 가지 액체에 양배추 지시약을 넣은 결과가 여기에 정리돼요. 모두 모아 보세요.</p>
+<div id="cabook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="ca-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 필요한 액체를 시험하면 질문이 열려요.</p>
+<div class="qs" id="caqs"></div>
+<div class="final" id="cafinal"></div>
+</div>
+
+<div class="wrap pane" id="ca-more" hidden>
+<div class="eq" id="caeq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 산과 염기</h2>
+<ul>
+<li>레몬즙, 식초, 탄산수는 산성이에요. 그래서 신맛이 나요.</li>
+<li>베이킹소다, 비눗물, 빨래 비누는 염기성이에요. 만지면 미끈미끈한 느낌이 나요.</li>
+<li>생수처럼 어느 쪽도 아닌 것을 중성이라고 해요. 눈물과 피부도 중성에 가까워요.</li>
+<li>붉은 양배추를 삶은 보라색 물은 산성이나 염기성 액체를 만나면 색이 바뀌어요. 그래서 간단한 지시약으로 쓸 수 있어요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>붉은 양배추를 잘게 썰어 물에 끓인 보라색 물을 만들어요. (뜨거우니 꼭 어른과 함께!)</li>
+<li>레몬즙, 식초, 비눗물, 베이킹소다수를 작은 컵에 각각 담아요.</li>
+<li>각 컵에 양배추 물을 조금씩 붓고 빨강·분홍·보라·청록·초록으로 어떻게 달라지는지 봐요.</li>
+<li>색을 보고 어떤 것이 산성이고 어떤 것이 염기성인지 맞혀 보세요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">끓일 때는 어른이 해야 하고, 실험한 액체는 먹지 않아요. 마친 뒤에는 손을 씻어요.</p>
+</div>
+</div>
+<p class="note">게임 속 색과 pH는 이해하기 쉽게 단순하게 나타낸 모형이에요. 실제 색은 양배추 농도와 액체에 따라 조금씩 달라요.</p>
+</div>
+</section>
+
+<section id="lever" hidden>
+<div class="bar">
+<div class="wrap"><button class="back" data-go="home">← 실험실</button><h1>⚖️ 시소와 지레의 균형</h1></div>
+<div class="wrap tabs" id="letabs"></div>
+</div>
+
+<div class="wrap pane" id="le-lab">
+<div class="scene">
+<div class="guide"><span id="legav"></span><p id="lemsg"></p></div>
+<div class="lemis" id="leMis"></div>
+<div id="leStage"></div>
+<div class="lefoot"><div class="letorq" id="leTorq"></div><button type="button" class="leclr" data-lreset="1">초기화</button></div>
+<div class="lewrow" id="lewrow"></div>
+<div class="gnote" id="leNote"></div>
+<div class="counter"></div>
+</div>
+<p class="fair"><b>안전 약속</b> 시소에 오를 때는 손으로 꼭 잡고, 내릴 때 다른 사람이 다치지 않게 살펴요. 무거운 물건을 지레로 들어 올릴 때는 꼭 어른과 함께 해요.</p>
+</div>
+
+<div class="wrap pane" id="le-book" hidden>
+<div class="book">
+<h2>관찰 기록장</h2>
+<p>다섯 미션에서 찾아낸 지레의 규칙이 여기에 정리돼요.</p>
+<div id="lebook"></div>
+</div>
+</div>
+
+<div class="wrap pane" id="le-quiz" hidden>
+<h2>결론 찾기</h2>
+<p>기록장을 보고 질문에 답해 보세요. 미션을 해결하면 질문이 열려요.</p>
+<div class="qs" id="leqs"></div>
+<div class="final" id="lefinal"></div>
+</div>
+
+<div class="wrap pane" id="le-more" hidden>
+<div class="eq" id="leeq"></div>
+<div class="more">
+<div>
+<h2>생활 속의 지레</h2>
+<ul>
+<li>놀이터 시소는 지레예요. 가벼운 사람이 받침점에서 멀리 앉으면 무거운 사람과도 수평을 맞출 수 있어요.</li>
+<li>가위, 손톱깎이, 병따개, 쪽가위도 모두 지레를 이용한 도구예요.</li>
+<li>어른이 긴 막대로 큰 돌을 들 때도 지레를 써요. 받침점 가까이에 돌을 두면 훨씬 적은 힘으로 들 수 있어요.</li>
+<li>무거운 짐은 받침점 가까이에, 가벼운 힘은 받침점에서 멀리 놓는 것이 지레의 비결이에요.</li>
+</ul>
+</div>
+<div>
+<h2>집에서 진짜로 해 보기</h2>
+<ol>
+<li>30cm 자를 받침에 올려 지레를 만들어요. 받침은 연필이나 동전 더미로 해요.</li>
+<li>양쪽에 같은 동전을 올리고 한쪽만 받침에서 멀리 옮겨 보세요.</li>
+<li>어느 쪽이 내려가는지 살펴보고, 양쪽이 수평이 되는 자리를 찾아보세요.</li>
+</ol>
+<p style="font-size:14px;color:var(--soft)">자나 막대가 넘어지지 않게 조심하고, 작은 동전은 입에 넣지 않아요.</p>
+</div>
+</div>
+<p class="note">게임 속 추는 이해하기 쉽도록 kg과 칸(거리)을 곱한 숫자로 힘을 나타낸 모형이에요.</p>
+</div>
+</section>
+
 <section id="records" class="dview" hidden>
 <div class="bar"><div class="wrap"><h1>기록장 모아보기</h1></div></div>
 <div class="wrap dbody" id="recbody"></div>
@@ -1419,7 +1609,9 @@ let S={v2:1,mute:false,view:'home',tab:'lab',slots:[],day:0,nb:{},qa:{},fin:['',
  li:{tab:'lab',act:'mix',R:60,G:40,B:0,prism:20,obs:{},qa:{},fin:['','','','']},
  de:{tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},
  ci:{tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']},
- vo:{tab:'lab',bs:2,vi:1,soap:1,color:'red',pred:null,obs:{},logs:{},last:null,qa:{},fin:['','','','']}};
+ vo:{tab:'lab',bs:2,vi:1,soap:1,color:'red',pred:null,obs:{},logs:{},last:null,qa:{},fin:['','','','']},
+ ca:{tab:'lab',cur:null,obs:{},qa:{},fin:['','','','','']},
+ le:{tab:'lab',mis:0,L:{},R:{},pick:null,auto:false,done:{},qa:{},fin:['','','','','']}};
 const SD=JSON.parse(JSON.stringify(S));/* 기본값(기록 초기화용) */
 const save=()=>{try{localStorage.setItem('rustlab1',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -1657,6 +1849,15 @@ SFX.whoosh=()=>noise(.9,.25,900);
 SFX.puff=()=>noise(.35,.16,400);
 SFX.bubble=()=>{for(let k=0;k<6;k++)tone(500+k*60,.08,'sine',.07,k*.22,900)};
 
+// v2.8 새 실험 효과음: 둥글고 부드러운 사인파(날카로운 고주파 없음)
+SFX.cadrop=()=>{tone(520,.14,'sine',.14,0,300);tone(660,.1,'sine',.07,.02,420)};
+SFX.cachime=()=>{[523,659,784].forEach((f,k)=>tone(f,.34,'sine',.12,k*.09))};
+SFX.letap=()=>tone(360,.09,'sine',.12,0,300);
+SFX.leplace=()=>{tone(300,.12,'sine',.16,0,220);tone(440,.08,'sine',.07,.02,330)};
+SFX.leout=()=>tone(260,.12,'sine',.11,0,180);
+SFX.lebal=()=>{[392,523,659,784].forEach((f,k)=>tone(f,.32,'sine',.11,k*.08))};
+SFX.lefan=()=>{[523,659,784,1047,784,1047].forEach((f,k)=>tone(f,k>3?.5:.24,'sine',.11,k*(k>3?.14:.11)))};
+
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(dur,frame,end){
  const t0=performance.now(),D=RM?Math.min(dur,300):dur;
@@ -1691,7 +1892,7 @@ const mini={
 };
 
 /* ---------- home ---------- */
-/* ---- 8개 실험 스티커 아이콘 (아일라·스텔라 과학 실험 스티커) ---- */
+/* ---- 10개 실험 스티커 아이콘 (아일라·스텔라 과학 실험 스티커) ---- */
 const EXPICON={
  rust:`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="sl-ink" stroke-width="2.4">`+
   `<path d="M 26 24 L 26 78 C 26 83, 30 86, 36 86 L 64 86 C 70 86, 74 83, 74 78 L 74 24 Z" fill="#ffffff"/>`+
@@ -1790,6 +1991,30 @@ const EXPICON={
   `<circle class="sl-b2" cx="67" cy="20" r="3.1" fill="#ff9a7d" stroke-width="1.5"/>`+
   `<circle class="sl-b3" cx="50" cy="12" r="2.2" fill="#ffd34d" stroke-width="1.4"/>`+
  `</g></svg>`,
+cabbage:`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="sl-ink" stroke-width="2.4">`+
+  `<circle cx="50" cy="26" r="20" fill="#8a6fe0"/><path d="M 50 8 Q 34 16 32 34 Q 42 30 50 40 Q 58 30 68 34 Q 66 16 50 8 Z" fill="#a892f0" stroke="none"/>`+
+  `<path d="M 50 8 Q 44 22 45 42 M 50 8 Q 56 22 55 42" fill="none" stroke-width="2"/>`+
+  `<circle cx="50" cy="26" r="20" fill="none"/>`+
+  `<path d="M 26 44 L 26 80 C 26 85, 30 88, 36 88 L 64 88 C 70 88, 74 85, 74 80 L 74 44 Z" fill="#ffffff"/>`+
+  `<path d="M 27.4 54 L 72.6 54 L 72.6 80 C 72.6 84, 69 86.8, 64 86.8 L 36 86.8 C 31 86.8, 27.4 84, 27.4 80 Z" fill="#f0749c" stroke="none"/>`+
+  `<path d="M 27.4 68 L 72.6 68 L 72.6 80 C 72.6 84, 69 86.8, 64 86.8 L 36 86.8 C 31 86.8, 27.4 84, 27.4 80 Z" fill="#2ea86f" stroke="none"/>`+
+  `<line x1="27" y1="54" x2="73" y2="54" stroke-width="2"/><line x1="27" y1="68" x2="73" y2="68" stroke-width="1.6" opacity=".65"/>`+
+  `<path d="M 21 41 L 79 41 C 82 41, 82 47, 79 47 L 21 47 C 18 47, 18 41, 21 41 Z" fill="#ffffff"/>`+
+  `<circle class="sl-b1" cx="37" cy="61" r="3" fill="#ffffff" stroke="none"/><circle class="sl-b2" cx="45" cy="75" r="2.4" fill="#ffffff" stroke="none"/>`+
+  `<circle class="sl-b3" cx="63" cy="61" r="2.2" fill="#ffffff" stroke="none"/>`+
+ `</g></svg>`,
+ lever:`<svg viewBox="0 0 100 100" aria-hidden="true"><g class="sl-ink" stroke-width="2.4">`+
+  `<polygon class="sl-tw1" points="51,8 45,20 50,20 48,31 56,16 51,16" fill="#f9dc5c" stroke-width="1.8"/>`+
+  `<path d="M 50 54 L 30 86 L 70 86 Z" fill="#ffd34d"/>`+
+  `<g transform="rotate(-7 50 54)">`+
+   `<rect x="8" y="48" width="84" height="12" rx="6" fill="#c98b52"/>`+
+   `<rect x="14" y="30" width="20" height="18" rx="5" fill="#5bb8f0"/><path d="M 19 30 Q 24 24 29 30" fill="none" stroke-width="2"/>`+
+   `<rect x="66" y="30" width="20" height="18" rx="5" fill="#ff8a65"/><path d="M 71 30 Q 76 24 81 30" fill="none" stroke-width="2"/>`+
+  `</g>`+
+  `<circle cx="50" cy="54" r="5" fill="#ffffff"/>`+
+  `<circle cx="43" cy="70" r="3" fill="#141a2e" stroke="none"/><circle cx="57" cy="70" r="3" fill="#141a2e" stroke="none"/>`+
+  `<path d="M 45 78 Q 50 82 55 78" fill="none" stroke-width="2.2"/>`+
+ `</g></svg>`,
 };
 function drawHome(){
  const done=Object.keys(S.nb).length,g=S.g,gt=Object.keys(g.obs).length;
@@ -1802,7 +2027,9 @@ function drawHome(){
   `<button class="stn" data-go="light">${EXPICON.light}<span class="lv lv2">보통 · 3~4학년</span><b>빛과 색</b><small>기록 ${liDone()}/8 · 결론 ${liSolved()}/4</small><span class="tag">${liDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="density">${EXPICON.density}<span class="lv">쉬움 · 1~2학년</span><b>밀도 탑 쌓기</b><small>기록 ${dDone()}/9 · 결론 ${dSolved()}/4</small><span class="tag">${dDone()?'이어서 하기':'새 실험!'}</span></button>`+
   `<button class="stn" data-go="circuit">${EXPICON.circuit}<span class="lv lv2">보통 · 3~4학년</span><b>전구 켜기</b><small>기록 ${ciDone()}/5 · 결론 ${ciSolved()}/4</small><span class="tag">${ciDone()?'이어서 하기':'새 실험!'}</span></button>`+
-  `<button class="stn" data-go="volcano">${EXPICON.volcano}<span class="lv">쉬움 · 1~4학년</span><b>🌋 화산 폭발 실험</b><small>기록 ${voDone()}/4 · 결론 ${voSolved()}/4</small><span class="tag">${voDone()?'이어서 하기':'새 실험!'}</span></button>`;
+  `<button class="stn" data-go="volcano">${EXPICON.volcano}<span class="lv">쉬움 · 1~4학년</span><b>🌋 화산 폭발 실험</b><small>기록 ${voDone()}/4 · 결론 ${voSolved()}/4</small><span class="tag">${voDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="cabbage">${EXPICON.cabbage}<span class="lv lv2">보통 · 3~4학년</span><b>🧪 양배추 지시약 색깔 변신</b><small>기록 ${caDone()}/6 · 결론 ${caSolved()}/4</small><span class="tag">${caDone()?'이어서 하기':'새 실험!'}</span></button>`+
+  `<button class="stn" data-go="lever">${EXPICON.lever}<span class="lv lv2">보통 · 3~4학년</span><b>⚖️ 시소와 지레의 균형</b><small>기록 ${leDone()}/5 · 결론 ${leSolved()}/4</small><span class="tag">${leDone()?'이어서 하기':'새 실험!'}</span></button>`;
 }
 
 
@@ -3427,6 +3654,316 @@ function drawVolcano(){
  drawVolcanoLab();drawVolcanoBook();drawVolcanoQuiz();
 }
 
+
+/* ================= 🧪 양배추 지시약 색깔 변신 ================= */
+const CAS=[
+ {id:'lemon',n:'레몬즙',ph:2,color:'#e84870',tag:'진분홍',st:'강한 산성',desc:'레몬즙은 강한 산성이에요. 양배추 지시약이 진분홍(빨강)으로 변해요.'},
+ {id:'vinegar',n:'식초',ph:3,color:'#f0749c',tag:'분홍',st:'산성',desc:'식초는 산성이에요. 양배추 지시약이 분홍색으로 변해요.'},
+ {id:'soda',n:'탄산수',ph:5,color:'#b56ec8',tag:'보라분홍',st:'약한 산성',desc:'탄산수는 약한 산성이에요. 양배추 지시약이 보라분홍으로 살짝 변해요.'},
+ {id:'water',n:'생수',ph:7,color:'#7b5fd6',tag:'보라',st:'중성',desc:'생수는 중성이에요. 양배추 지시약은 원래 색인 보라색 그대로 남아요.'},
+ {id:'soap',n:'비눗물',ph:9,color:'#2d9ec9',tag:'청록',st:'약한 염기성',desc:'비눗물은 약한 염기성이에요. 양배추 지시약이 청록(파랑)색으로 변해요.'},
+ {id:'baking',n:'베이킹소다수',ph:11,color:'#2ea86f',tag:'초록',st:'염기성',desc:'베이킹소다수는 염기성이에요. 양배추 지시약이 초록색으로 변해요.'}
+];
+const CAOF=id=>CAS.find(s=>s.id===id)||null;
+const caDone=()=>CAS.filter(s=>S.ca.obs[s.id]).length;
+const CAQ=[
+ {need:['lemon'],q:'레몬즙(pH 2)에 양배추 지시약을 넣으면 어떤 색으로 변할까요?',o:['진분홍(빨강)','초록색','보라색'],a:0,why:'레몬즙은 강한 산성이에요. 양배추 지시약은 산성에서 진분홍·빨간색이 돼요. pH 숫자가 작을수록 산성이 세요.'},
+ {need:['water'],q:'중성인 생수(pH 7)에서 양배추 지시약은 어떤 색일까요?',o:['보라색','초록색','빨간색'],a:0,why:'양배추 지시약은 원래 보라색이에요. 중성인 생수에서는 색이 변하지 않고 보라색 그대로 남아요.'},
+ {need:['baking'],q:'염기성인 베이킹소다수(pH 11)에서 양배추 지시약은 어떤 색이 될까요?',o:['초록색','빨간색','보라색'],a:0,why:'염기성인 베이킹소다수에서는 초록색이 돼요. 산성에서 빨간색이 되는 것과 반대예요.'},
+ {need:['soap','baking'],q:'비눗물(pH 9)과 베이킹소다수(pH 11) 중 어느 것이 더 센 염기성일까요?',o:['베이킹소다수','비눗물','둘이 똑같다'],a:0,why:'pH 숫자가 7보다 클수록 염기성이 세요. pH 11인 베이킹소다수가 pH 9인 비눗물보다 더 센 염기성이에요.'}
+];
+const caSolved=()=>CAQ.filter((q,i)=>(S.ca.qa[i]||[]).includes(q.a)).length;
+const caFinOk=()=>{const a=S.ca.fin;return a[0]==='빨간색'&&a[1]==='보라색'&&a[2]==='초록색'&&a[3]==='산성'&&a[4]==='염기성'};
+const caName=k=>(CAOF(k)||{n:k}).n;
+let CA=null,CACOLOR=null;
+const CAPALE='#d9d3f5';
+const caRgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const caHex=c=>'#'+c.map(v=>('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)).join('');
+const ca2HSL=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const s=l>.5?d/(2-mx-mn):d/(mx+mn);let h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);return[h*60,s,l]};
+const ca2RGB=([h,s,l])=>{h=(((h%360)+360)%360)/360;if(!s)return[l*255,l*255,l*255];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3)*255,f(h)*255,f(h-1/3)*255]};
+const caMix=(a,b,t)=>{const A=ca2HSL(a),B=ca2HSL(b);let dh=B[0]-A[0];if(dh>180)dh-=360;if(dh<-180)dh+=360;return ca2RGB([A[0]+dh*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t])};
+const caIcon=id=>({
+ lemon:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ffd34d" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="7.5" fill="#fff3b8"/><path d="M16 8.5 V16 M16 16 L22 20 M16 16 L10 20" stroke="#e0a52a" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+ vinegar:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="13" y="3" width="6" height="5" rx="1.5" fill="#b97a45"/><path d="M13 8 l-4 5 v11 a3 3 0 0 0 3 3 h8 a3 3 0 0 0 3-3 V13 l-4-5z" fill="#eef3e0" stroke="#fff" stroke-width="2"/><rect x="9.5" y="17" width="13" height="9" rx="2" fill="#9ccf6a"/></svg>`,
+ soda:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10 h16 l-2 16 a3 3 0 0 1 -3 2.5 h-6 a3 3 0 0 1 -3 -2.5z" fill="#e8f6ff" stroke="#fff" stroke-width="2"/><rect x="10" y="16" width="12" height="10" rx="2" fill="#7cc8f0"/><path d="M19 10 V3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="14" r="1.6" fill="#fff"/><circle cx="17.5" cy="13" r="1.3" fill="#fff"/></svg>`,
+ water:`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 q9 11 9 17 a9 9 0 0 1 -18 0 q0-6 9-17z" fill="#7cc8f0" stroke="#fff" stroke-width="2.2"/><ellipse cx="12.5" cy="19" rx="2" ry="3.4" fill="#fff" opacity=".55"/></svg>`,
+ soap:`<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="19" r="7" fill="#cdeeff" stroke="#fff" stroke-width="2"/><circle cx="21" cy="11" r="5.5" fill="#e8f8ff" stroke="#fff" stroke-width="1.8"/><circle cx="23" cy="22" r="4" fill="#b5e4fb" stroke="#fff" stroke-width="1.8"/><circle cx="8.5" cy="17" r="1.6" fill="#fff"/><circle cx="19.5" cy="9.5" r="1.2" fill="#fff"/></svg>`,
+ baking:`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffb44d" stroke="#fff" stroke-width="2"/><rect x="9" y="6" width="14" height="9" rx="2.5" fill="#fff"/><circle cx="13" cy="10" r="1.1" fill="#c9d2ea"/><circle cx="17" cy="8.5" r="1.1" fill="#c9d2ea"/><circle cx="19.5" cy="11" r="1" fill="#c9d2ea"/><rect x="9" y="18" width="14" height="6" rx="2" fill="#fff" opacity=".85"/></svg>`
+}[id]||'');
+function caSVG(){
+ const cur=CA?CAOF(CA.id):CAOF(S.ca.cur);
+ const col=CACOLOR?caHex(CACOLOR):'#e3dff5';
+ const level=!CACOLOR?0:(CA&&!CA.had?Math.min(1,CA.t/.25)*.78:.78);
+ const bx=102,br=218,bt=82,bb=222,LMAX=112,liqH=LMAX*level,liqTop=bb-liqH;
+ const pouring=!!CA&&CA.t>.12&&CA.t<.86;
+ const drop=CA&&CA.t>=.26&&CA.t<=.62?((CA.t-.26)/.36):null;
+ const ph=cur?cur.ph:null;
+ let s=`<svg viewBox="0 0 320 300" role="img" aria-label="양배추 지시약 비커">`;
+ s+=`<defs><linearGradient id="caPHG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e84870"/><stop offset=".14" stop-color="#f0749c"/><stop offset=".36" stop-color="#b56ec8"/><stop offset=".5" stop-color="#7b5fd6"/><stop offset=".64" stop-color="#2d9ec9"/><stop offset=".79" stop-color="#2ea86f"/><stop offset="1" stop-color="#1f8a55"/></linearGradient><clipPath id="caClip"><path d="M${bx+2} ${bt+2} L${bx+2} ${bb-14} Q${bx+2} ${bb-2} ${bx+14} ${bb-2} L${br-14} ${bb-2} Q${br-2} ${bb-2} ${br-2} ${bb-14} L${br-2} ${bt+2} Z"/></clipPath></defs>`;
+ s+=`<rect x="4" y="4" width="312" height="292" rx="16" fill="#132a6b" opacity=".35"/>`;
+ // 스포이드(지시약)
+ const tilt=pouring?18:0;
+ s+=`<g transform="translate(160 18) rotate(${tilt} 0 -14)">`+
+  `<rect x="-8" y="8" width="16" height="34" rx="4" fill="#ffffff" opacity=".92"/>`+
+  `<rect x="-8" y="30" width="16" height="12" fill="#7b5fd6" opacity=".95"/>`+
+  `<circle cx="0" cy="-4" r="15" fill="#7b5fd6" stroke="#ffffff" stroke-width="2.5"/>`+
+  `<ellipse cx="-5" cy="-9" rx="5" ry="3.4" fill="#ffffff" opacity=".45"/>`+
+  `<path d="M-8 8 h16 l-4 12 h-8z" fill="#e6e2f8" opacity=".9"/></g>`;
+ if(drop!=null){ const dy=60+drop*(liqTop-18-60); s+=`<ellipse cx="170" cy="${dy.toFixed(1)}" rx="4.6" ry="6.4" fill="#7b5fd6" opacity=".95"/><ellipse cx="168.4" cy="${(dy-1.8).toFixed(1)}" rx="1.5" ry="1.9" fill="#fff" opacity=".6"/>`; }
+ else if(!pouring){ s+=`<ellipse cx="160" cy="64" rx="3.2" ry="4.4" fill="#7b5fd6" opacity=".75"/>`; }
+ if(pouring){ s+=`<path d="M167 66 q-2 8 0 13" stroke="#7b5fd6" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>`; }
+ // 그림자·유리
+ s+=`<ellipse cx="160" cy="${bb+6}" rx="66" ry="5" fill="#000" opacity=".18"/>`;
+ s+=`<path d="M${bx} ${bt} L${bx} ${bb-16} Q${bx} ${bb} ${bx+16} ${bb} L${br-16} ${bb} Q${br} ${bb} ${br} ${bb-16} L${br} ${bt}" fill="#ffffff" opacity=".10"/>`;
+ if(liqH>0){
+  s+=`<g clip-path="url(#caClip)">`;
+  s+=`<rect x="${bx}" y="${liqTop.toFixed(1)}" width="${br-bx}" height="${(bb-liqTop).toFixed(1)}" fill="${col}"/>`;
+  s+=`<ellipse cx="160" cy="${liqTop.toFixed(1)}" rx="${(br-bx)/2}" ry="5" fill="${col}"/>`;
+  s+=`<ellipse cx="160" cy="${liqTop.toFixed(1)}" rx="${(br-bx)/2-4}" ry="3" fill="#ffffff" opacity=".28"/>`;
+  if(CA&&CA.t>.55){ const n=Math.min(9,Math.floor((CA.t-.55)/.05)+1); for(let k=0;k<n;k++){ const p=(((CA.t-.55)/.45)+k*.16)%1; const x=bx+20+((k*37)%(br-bx-40)); const y=bb-10-p*(bb-liqTop-18); s+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="${(2.4+(k%3)*1.1).toFixed(1)}" fill="#ffffff" opacity="${(0.6*(1-p)).toFixed(2)}"/>`; } }
+  s+=`</g>`;
+  s+=`<rect x="${bx+8}" y="${bt+10}" width="9" height="${bb-bt-26}" rx="4.5" fill="#ffffff" opacity=".28"/>`;
+  if(CA&&CA.t>.8){ const a=Math.min(1,(CA.t-.8)/.15); s+=`<g opacity="${a.toFixed(2)}"><path d="M216 110 q2 8 10 10 q-8 2 -10 10 q-2 -8 -10 -10 q8 -2 10 -10z" fill="#ffd34d"/><path d="M104 148 q1.6 6 7.6 7.6 q-6 1.6 -7.6 7.6 q-1.6 -6 -7.6 -7.6 q6 -1.6 7.6 -7.6z" fill="#fff"/></g>`; }
+ }
+ s+=`<path d="M${bx} ${bt} L${bx} ${bb-16} Q${bx} ${bb} ${bx+16} ${bb} L${br-16} ${bb} Q${br} ${bb} ${br} ${bb-16} L${br} ${bt}" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>`;
+ s+=`<rect x="${bx-6}" y="${bt-6}" width="${br-bx+12}" height="8" rx="4" fill="#ffffff"/>`;
+ for(let k=0;k<3;k++) s+=`<line x1="${bx+4}" y1="${bt+28+k*28}" x2="${bx+20}" y2="${bt+28+k*28}" stroke="#ffffff" stroke-width="2" opacity=".55"/>`;
+ // 샘플 이름표
+ if(cur) s+=`<g transform="translate(14 16)"><rect width="104" height="24" rx="12" fill="#ffffff"/><text x="52" y="17" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#1f4fd1">${cur.n}</text></g>`;
+ // pH 미터
+ const py=252,ph0=30,phw=260;
+ s+=`<g transform="translate(160 ${py-22})"><rect x="-84" y="-13" width="168" height="26" rx="13" fill="#ffffff"/>${ph!=null?`<circle cx="-66" cy="0" r="7" fill="${cur.color}" stroke="#141a2e" stroke-width="1.2"/>`:''}<text x="${ph!=null?8:0}" y="5" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#141a2e">${ph!=null?`pH ${ph} · ${cur.st}`:'pH ? · 액체를 골라 보세요'}</text></g>`;
+ s+=`<rect x="${ph0}" y="${py}" width="${phw}" height="16" rx="8" fill="url(#caPHG)"/>`;
+ for(let p=0;p<=14;p+=2){ const x=ph0+p/14*phw; s+=`<line x1="${x.toFixed(1)}" y1="${py+16}" x2="${x.toFixed(1)}" y2="${py+20}" stroke="#cdd8ff" stroke-width="1.6" opacity=".8"/>`; }
+ s+=`<text x="${ph0}" y="${py+36}" text-anchor="start" font-size="11.5" fill="#cdd8ff">산성 (0)</text>`;
+ s+=`<text x="160" y="${py+36}" text-anchor="middle" font-size="11.5" fill="#cdd8ff">중성 (7)</text>`;
+ s+=`<text x="${ph0+phw}" y="${py+36}" text-anchor="end" font-size="11.5" fill="#cdd8ff">염기성 (14)</text>`;
+ if(ph!=null){ const x=ph0+ph/14*phw; s+=`<g><rect x="${(x-4).toFixed(1)}" y="${py-5}" width="8" height="26" rx="4" fill="#ffffff" stroke="#141a2e" stroke-width="1.6"/><circle cx="${x.toFixed(1)}" cy="${py+8}" r="8" fill="none" stroke="#ffffff" stroke-width="2" opacity=".9"/></g>`; }
+ return s+`</svg>`;
+}
+function caPour(id){
+ if(CA) return;
+ const s=CAOF(id); if(!s) return;
+ const base=CACOLOR?CACOLOR.slice():caRgb(CAPALE);
+ CA={id,t:0,from:base,had:!!CACOLOR};
+ if(!CACOLOR) CACOLOR=caRgb(CAPALE);
+ sfx('cadrop');
+ drawCabbageLab();
+ animate(1500,t=>{
+  CA.t=t;
+  const m=Math.max(0,Math.min(1,(t-.42)/.50));
+  CACOLOR=caMix(CA.from,caRgb(s.color),m);
+  if($('caStage')) $('caStage').innerHTML=caSVG();
+ },()=>{
+  CA=null;CACOLOR=caRgb(s.color);
+  S.ca.cur=id;S.ca.obs[id]=1;
+  sfx('cachime');
+  draw();save();
+ });
+}
+function caNoteText(){
+ const cur=CA?CAOF(CA.id):CAOF(S.ca.cur);
+ if(CA) return '양배추 지시약을 한 방울씩 떨어뜨리는 중... 어떤 색으로 변할까요?';
+ if(!cur) return '액체를 하나 고르면 양배추 지시약이 떨어져 색이 변해요. 어떤 색이 될까요?';
+ return `${cur.desc} (pH ${cur.ph} · ${cur.st})`;
+}
+function drawCabbageLab(){
+ if(!CA){ const c=CAOF(S.ca.cur); CACOLOR=c?caRgb(c.color):null; }
+ const cur=CAOF(CA?CA.id:S.ca.cur);
+ $('caStage').innerHTML=caSVG();
+ $('caPick').innerHTML=CAS.map(s=>`<button type="button" data-ca="${s.id}" class="${cur&&cur.id===s.id?'on':''}" ${CA?'disabled':''} aria-label="${s.n}에 양배추 지시약 넣기">${S.ca.obs[s.id]?'<i></i>':''}${caIcon(s.id)}<span>${s.n}</span></button>`).join('');
+ $('caNote').textContent=caNoteText();
+ const n=caDone();
+ $('camsg').textContent=CA?'지시약이 스며드는 중이에요!':n===CAS.length?'여섯 가지 색깔을 모두 찾았어요! 결론 찾기에서 산성·염기성의 비밀을 정리해 봐요.':n?'색깔이 변했어요! 다른 액체도 넣어 볼까요?':'액체를 골라 양배추 지시약을 떨어뜨려 보세요.';
+ setAv('cagav',aila(CA?'wow':n===CAS.length?'happy':'normal'));
+}
+function drawCabbageBook(){
+ const obs=S.ca.obs;
+ $('cabook').innerHTML=`<h3 class="bh">액체마다 바뀐 색 <small>${caDone()}/6</small></h3>`+
+  `<div class="bk wbk">${CAS.map(s=>`<div class="bc2 ${obs[s.id]?'':'no'}"><b class="ct">${obs[s.id]?`<i class="casw" style="background:${s.color}"></i>`:''}${s.n}</b><span>${obs[s.id]?`pH ${s.ph} · ${s.st} → ${s.tag}`:'아직 안 부어 봄'}</span></div>`).join('')}</div>`;
+}
+const cabbageChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="양배추 보라"><circle cx="50" cy="54" r="34" fill="#7b5fd6" stroke="#fff" stroke-width="3"/><path d="M50 20 Q26 30 24 56 Q38 50 50 62 Q62 50 76 56 Q74 30 50 20z" fill="#9a7fe8" opacity=".85"/><path d="M50 20 Q40 40 42 78 M50 20 Q60 40 58 78" stroke="#5a3fb8" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="40" cy="54" r="3.6" fill="#141a2e"/><circle cx="60" cy="54" r="3.6" fill="#141a2e"/><path d="M43 65 q7 6 14 0" stroke="#141a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="62" r="4.5" fill="#ff9ec4" opacity=".7"/><circle cx="69" cy="62" r="4.5" fill="#ff9ec4" opacity=".7"/></svg>`;
+function drawCabbageQuiz(){
+ const q=S.ca;
+ $('caqs').innerHTML=quizHTML(CAQ,k=>!!q.obs[k],q.qa,caName);
+ const n=caSolved(),f=$('cafinal');
+ if(n<CAQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 양배추 지시약의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['빨간색','초록색','보라색','산성','염기성','파란색','중성'],a=q.fin,s=k=>sel('caf',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>양배추 지시약은 산성에서 ${s(0)}, 중성에서 ${s(1)}, 염기성에서 ${s(2)}이 돼요. pH가 7보다 작으면 ${s(3)}, 7보다 크면 ${s(4)}이에요.</p>`+
+   (caFinOk()?certHTML('양배추 탐정 인증서','여섯 가지 액체에 양배추 지시약을 넣어 보고, 색깔과 pH의 관계를 기록으로 스스로 찾아냈기에 이 인증서를 드립니다.',cabbageChar().replace('<svg','<svg width="84" height="84"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(q.tab==='more') $('caeq').innerHTML=`<h2>양배추 지시약 색 띠</h2>
+ <figure><svg viewBox="0 0 60 80" style="height:84px;width:62px" aria-hidden="true"><path d="M16 8 h28 v52 a10 10 0 0 1 -10 10 h-8 a10 10 0 0 1 -10-10z" fill="#eef4ff" stroke="#fff" stroke-width="3"/><rect x="18" y="40" width="24" height="26" rx="5" fill="#e84870"/></svg>산성</figure><span class="op">→</span>
+ <figure><svg viewBox="0 0 60 80" style="height:84px;width:62px" aria-hidden="true"><path d="M16 8 h28 v52 a10 10 0 0 1 -10 10 h-8 a10 10 0 0 1 -10-10z" fill="#eef4ff" stroke="#fff" stroke-width="3"/><rect x="18" y="40" width="24" height="26" rx="5" fill="#7b5fd6"/></svg>중성</figure><span class="op">→</span>
+ <figure><svg viewBox="0 0 60 80" style="height:84px;width:62px" aria-hidden="true"><path d="M16 8 h28 v52 a10 10 0 0 1 -10 10 h-8 a10 10 0 0 1 -10-10z" fill="#eef4ff" stroke="#fff" stroke-width="3"/><rect x="18" y="40" width="24" height="26" rx="5" fill="#2ea86f"/></svg>염기성</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">pH가 7보다 작으면 산성(빨강·분홍), 7이면 중성(보라), 7보다 크면 염기성(청록·초록)이에요.</p>`;
+}
+function drawCabbage(){
+ const q=S.ca;
+ drawTabsFor('catabs','ca',q.tab,{book:`${caDone()}/6`,quiz:`${caSolved()}/4`});
+ drawCabbageLab();drawCabbageBook();drawCabbageQuiz();
+}
+
+/* ================= ⚖️ 시소와 지레의 균형 ================= */
+const LEWCOL={1:'#5bb8f0',2:'#8a7cff',3:'#ffd34d',5:'#ff8a65'};
+const leSum=o=>Object.keys(o).reduce((a,d)=>a+Number(d)*Number(o[d]),0);
+const leState=()=>{const L=S.le.L,R=S.le.R,lT=leSum(L),rT=leSum(R);return{L,R,lT,rT,bal:lT===rT&&lT>0}};
+const leDetail=o=>{const ks=Object.keys(o).map(Number).sort((a,b)=>a-b);if(!ks.length) return '0';return ks.map(d=>`${o[d]}kg×${d}칸`).join(' + ')+' = '+leSum(o)};
+const LEMIS=[
+ {L:{},R:{2:2},txt:'오른쪽 2칸에 2kg이 있어요. 왼쪽에 추를 놓아 수평으로 맞춰 보세요.',goal:o=>o.bal},
+ {L:{4:1},R:{},txt:'왼쪽 4칸에 1kg이 있어요. 오른쪽에 추를 놓아 수평으로 맞춰 보세요.',goal:o=>o.bal},
+ {L:{},R:{1:4},txt:'오른쪽 1칸에 4kg이 있어요. 1kg 추를 4칸에 놓아 수평으로 맞춰 보세요.',goal:o=>o.bal&&o.L[4]===1},
+ {L:{3:2},R:{2:3},txt:'왼쪽 3칸 2kg, 오른쪽 2칸 3kg이에요. 둘 다 6이라 수평이에요. 확인해 보세요!',goal:o=>o.bal},
+ {L:{},R:{},txt:'자유 도전! 좌우 합계가 10 이상이면서 수평이 되게 맞춰 보세요.',goal:o=>o.bal&&o.lT>=10}
+];
+const LEQ=[
+ {need:[0],q:'오른쪽 2칸에 2kg이 있을 때(2×2=4), 왼쪽 4칸에 1kg을 놓으면 어떻게 될까요?',o:['수평이 된다','왼쪽이 내려간다','오른쪽이 내려간다'],a:0,why:'1kg×4칸=4, 2kg×2칸=4로 양쪽이 같아서 수평이에요. 무게가 작아도 멀리 놓으면 힘이 세져요.'},
+ {need:[1],q:'같은 무게의 추를 받침점에서 더 멀리 놓으면 어떻게 될까요?',o:['더 센 힘이 나온다','힘이 약해진다','힘이 변하지 않는다'],a:0,why:'무게×거리(칸)가 지레의 힘이에요. 받침점에서 멀리 놓을수록 같은 무게로도 더 큰 힘을 낼 수 있어요.'},
+ {need:[2],q:'오른쪽 1칸에 4kg이 있을 때, 1kg 추 하나로 수평을 맞추려면 몇 칸에 놓아야 할까요?',o:['4칸','1칸','2칸'],a:0,why:'1kg×4칸=4, 4kg×1칸=4로 같아요. 무게가 4분의 1로 가벼우면 거리는 4배 멀리 놓아야 해요.'},
+ {need:[3],q:'왼쪽 3칸 2kg과 오른쪽 2칸 3kg은 왜 수평일까요?',o:['둘 다 무게×칸이 6으로 같아서','양쪽 무게가 같아서','양쪽 칸 수가 같아서'],a:0,why:'왼쪽 2×3=6, 오른쪽 3×2=6이에요. 무게와 칸 수가 서로 달라도 무게×칸이 같으면 수평이에요.'}
+];
+const leDone=()=>Object.keys(S.le.done).length;
+const leSolved=()=>LEQ.filter((q,i)=>(S.le.qa[i]||[]).includes(q.a)).length;
+const leFinOk=()=>{const a=S.le.fin;return a[0]==='무게'&&a[1]==='거리'&&a[2]==='같아야'&&a[3]==='멀수록'&&a[4]==='가벼운'};
+const leWIcon=kg=>`<svg viewBox="0 0 34 24" aria-hidden="true"><rect x="3" y="8" width="28" height="14" rx="4" fill="${LEWCOL[kg]||'#5bb8f0'}" stroke="#ffffff" stroke-width="2"/><path d="M12 8 q5 -7 10 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="15" x2="24" y2="15" stroke="#ffffff" stroke-width="2" opacity=".6"/></svg>`;
+let LETILT=0,LEA=0,LEHINT='';
+function leLoad(i){
+ i=Math.max(0,Math.min(LEMIS.length-1,i));
+ const m=LEMIS[i],fresh=!S.le.done[i];
+ S.le.mis=i;S.le.L=Object.assign({},m.L);S.le.R=Object.assign({},m.R);S.le.pick=null;
+ const o=leState();
+ if(m.goal(o)&&!S.le.done[i]){S.le.done[i]=1;}
+ return fresh&&m.goal(o);
+}
+function leCheck(fromTap){
+ const o=leState(),m=LEMIS[S.le.mis];
+ if(m.goal(o)){
+  if(!S.le.done[S.le.mis]){
+   S.le.done[S.le.mis]=1;
+   if(LEMIS.every((_,i)=>S.le.done[i])) sfx('lefan');
+   if(fromTap&&S.le.auto&&S.le.mis<LEMIS.length-1){
+    const mi=S.le.mis;
+    setTimeout(()=>{ if(S.view==='lever'&&S.le.mis===mi){ leLoad(mi+1);LEHINT='';draw();save(); } },1500);
+   }
+  }
+ } else if(o.bal&&S.le.mis===2) LEHINT='수평은 맞았어요! 이번 미션은 1kg 추를 4칸에 놓는 거예요. (1×4=4)';
+ else if(o.bal&&S.le.mis===4) LEHINT='수평이에요! 하지만 좌우 합계가 10 이상이어야 해요. 더 무거운 추나 더 먼 칸을 써 보세요.';
+}
+function leTap(side,d){
+ const st=S.le,was=leState().bal;
+ if(st[side][d]!=null){ delete st[side][d]; LEHINT=''; sfx('leout'); }
+ else if(st.pick==null){ LEHINT='먼저 아래에서 추를 고른 다음, 눈금을 눌러요.'; sfx('letap'); drawLeverLab(); return; }
+ else { st[side][d]=st.pick; LEHINT=''; sfx('leplace'); }
+ const o=leState();
+ if(o.bal&&!was) sfx('lebal');
+ leCheck(true);
+ draw();save();
+}
+function leSVG(){
+ const st=leState(),px=180,py=134,W=34,H=30;
+ let s=`<svg viewBox="0 0 360 252" role="img" aria-label="시소와 지레의 균형" class="${st.bal?'lebal':''}">`;
+ s+=`<rect x="4" y="4" width="352" height="244" rx="16" fill="#132a6b" opacity=".35"/>`;
+ s+=`<rect x="20" y="228" width="320" height="10" rx="5" fill="#8a5530"/>`;
+ s+=`<text x="34" y="30" font-family="Jua,sans-serif" font-size="14" fill="#cdd8ff">왼쪽</text>`;
+ s+=`<text x="326" y="30" text-anchor="end" font-family="Jua,sans-serif" font-size="14" fill="#cdd8ff">오른쪽</text>`;
+ s+=`<path d="M180 140 L 148 228 L 212 228 Z" fill="#ffd34d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+ s+=`<text x="180" y="213" text-anchor="middle" font-family="Jua,sans-serif" font-size="12" fill="#7a4a00">받침점</text>`;
+ s+=`<g id="leBeam" transform="rotate(${(LETILT||0).toFixed(2)} ${px} ${py})">`;
+ if(st.bal) s+=`<rect x="10" y="${py-16}" width="340" height="32" rx="16" fill="#52efa2" opacity=".38"/>`;
+ s+=`<rect x="16" y="${py-8}" width="328" height="16" rx="8" fill="url(#woodg)" stroke="#ffffff" stroke-width="2.5"/>`;
+ const notch=(side,k)=>{
+  const x=side==='L'?px-30*k:px+30*k;
+  const w=S.le[side][k];
+  let g=`<g class="leNotch" data-${side==='L'?'ln':'rn'}="${k}" role="button" tabindex="0" aria-label="${side==='L'?'왼쪽':'오른쪽'} ${k}칸${w?' '+w+'kg 빼기':''}">`;
+  g+=`<rect class="lehit" x="${x-15}" y="${py-48}" width="30" height="70" rx="8"/>`;
+  g+=`<line x1="${x}" y1="${py+8}" x2="${x}" y2="${py+15}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`;
+  g+=`<circle cx="${x}" cy="${py}" r="5.5" fill="${w?'#ffd34d':'#ffffff'}" stroke="#8a5530" stroke-width="2"/>`;
+  if(w){
+   g+=`<rect x="${x-W/2}" y="${py-8-H-2}" width="${W}" height="${H}" rx="7" fill="${LEWCOL[w]||'#5bb8f0'}" stroke="#ffffff" stroke-width="2.5"/>`;
+   g+=`<path d="M${x-7} ${py-8-H-2} q7 -8 14 0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>`;
+   g+=`<text x="${x}" y="${py-8-H/2+2}" text-anchor="middle" font-family="Jua,sans-serif" font-size="12" fill="${w===3?'#4a3200':'#ffffff'}">${w}kg</text>`;
+  } else g+=`<text x="${x}" y="${py-14}" text-anchor="middle" font-family="Jua,sans-serif" font-size="12" fill="#eaf0ff" opacity=".85">${k}</text>`;
+  return g+`</g>`;
+ };
+ for(let k=1;k<=5;k++) s+=notch('L',k);
+ for(let k=1;k<=5;k++) s+=notch('R',k);
+ s+=`<circle cx="${px}" cy="${py}" r="7" fill="#ffffff" stroke="#8a5530" stroke-width="3"/>`;
+ s+=`</g>`;
+ if(st.bal) s+=`<g><rect x="${px-52}" y="34" width="104" height="30" rx="15" fill="#52efa2"/><text x="${px}" y="54" text-anchor="middle" font-family="Jua,sans-serif" font-size="17" fill="#0b3c25">수평!</text></g>`;
+ return s+`</svg>`;
+}
+function leNoteText(){
+ const o=leState();
+ if(LEHINT) return LEHINT;
+ if(o.bal){
+  if(S.le.mis===4&&o.lT<10) return `수평이에요! 좌우 합계 ${o.lT}. 10 이상이 되게 더 무겁게 만들어 보세요.`;
+  return `왼쪽 ${leDetail(S.le.L)} · 오른쪽 ${leDetail(S.le.R)}. 무게×칸이 양쪽이 같아서 수평이에요!`;
+ }
+ if(o.lT===0&&o.rT===0) return '아래에서 추를 고른 다음 왼쪽·오른쪽 눈금을 눌러 얹어 보세요. 무게×칸이 클수록 힘이 세요.';
+ return `왼쪽 ${leDetail(S.le.L)} · 오른쪽 ${leDetail(S.le.R)}. ${o.lT>o.rT?'왼쪽':'오른쪽'}이 더 무거워서 그쪽으로 기울어요.`;
+}
+function drawLeverLab(){
+ const st=leState(),mis=S.le.mis;
+ const tgt=Math.max(-13,Math.min(13,(st.rT-st.lT)*2.0));
+ $('leMis').innerHTML=`<div class="lemisrow">${LEMIS.map((m,i)=>`<button type="button" class="lem ${S.le.done[i]?'done':''} ${i===mis?'on':''} ${(S.le.done[i-1]&&!S.le.done[i]&&i===mis+1)?'next':''}" data-lmis="${i}" aria-label="미션 ${i+1}" aria-pressed="${i===mis}">${S.le.done[i]?'✓':i+1}</button>`).join('')}<button type="button" class="leauto ${S.le.auto?'on':''}" data-leauto="1" aria-pressed="${S.le.auto}">자동 넘김 ${S.le.auto?'켜짐':'꺼짐'}</button></div><p class="lemistxt"><b>미션 ${mis+1}</b>${LEMIS[mis].txt}</p>`;
+ $('leStage').innerHTML=leSVG();
+ const tq=$('leTorq');tq.className='letorq'+(st.bal?' ok':'');
+ tq.innerHTML=`왼쪽 <b>${st.lT}</b> · 오른쪽 <b>${st.rT}</b> ${st.bal?'= 수평!':(st.lT>st.rT?'&lt; 왼쪽이 무거워요':'&gt; 오른쪽이 무거워요')}`;
+ $('lewrow').innerHTML=[1,2,3,5].map(w=>`<button type="button" data-lw="${w}" class="${S.le.pick===w?'on':''}" aria-pressed="${S.le.pick===w}" aria-label="${w}kg 추 고르기">${leWIcon(w)}<span>${w}kg</span></button>`).join('');
+ $('leNote').textContent=leNoteText();
+ let msg;
+ if(LEMIS.every((_,i)=>S.le.done[i])) msg='다섯 미션을 모두 해결했어요! 결론 찾기에서 지레의 규칙을 정리해 봐요.';
+ else if(st.bal) msg='수평이 됐어요! 양쪽 무게×칸이 같아요.';
+ else if(S.le.done[mis]) msg='미션 클리어! 다음 미션 배지를 눌러 이어서 도전해 보세요.';
+ else if(S.le.pick!=null) msg=`${S.le.pick}kg 추를 골랐어요. 왼쪽이나 오른쪽 눈금을 눌러 얹어 보세요.`;
+ else msg='추를 골라 눈금에 얹어 보세요. 어느 쪽이 무거울까요?';
+ $('lemsg').textContent=msg;
+ setAv('legav',aila(st.bal||S.le.done[mis]?'happy':'normal'));
+ if(Math.abs(tgt-LETILT)>0.01){
+  const from=LETILT,tok=++LEA;
+  animate(460,t=>{ if(tok!==LEA) return; LETILT=from+(tgt-from)*(1-Math.pow(1-t,3)); const g=$('leBeam'); if(g) g.setAttribute('transform',`rotate(${LETILT.toFixed(2)} 180 134)`); },()=>{ if(tok!==LEA) return; LETILT=tgt; const g=$('leBeam'); if(g) g.setAttribute('transform',`rotate(${tgt.toFixed(2)} 180 134)`); });
+ } else LETILT=tgt;
+}
+function drawLeverBook(){
+ const d=S.le.done;
+ $('lebook').innerHTML=`<h3 class="bh">다섯 미션 <small>${leDone()}/5</small></h3><div class="vomarks">${LEMIS.map((m,i)=>`<div class="vomark ${d[i]?'':'no'}"><b>미션 ${i+1} ${d[i]?'✓':''}</b><span>${d[i]?m.txt:'아직 해결하지 못했어요'}</span></div>`).join('')}</div>
+ <div class="gnote" style="margin-top:10px;background:#fff;color:#141a2e;border-radius:12px;padding:8px 12px;font-size:14px">지레의 힘 = 무게 × 받침점에서의 거리(칸). 양쪽의 힘이 같으면 시소는 수평이 돼요.</div>`;
+}
+const leverChar=()=>`<svg viewBox="0 0 100 100" role="img" aria-label="시소"><ellipse cx="50" cy="90" rx="30" ry="4" fill="#000" opacity=".15"/><path d="M50 54 L34 86 H66 Z" fill="#ffd34d" stroke="#fff" stroke-width="2.5"/><rect x="8" y="44" width="84" height="12" rx="6" fill="#c98b52" stroke="#fff" stroke-width="2.5" transform="rotate(-5 50 50)"/><rect x="16" y="26" width="20" height="18" rx="5" fill="#5bb8f0" stroke="#fff" stroke-width="2.2"/><rect x="66" y="14" width="22" height="18" rx="5" fill="#ff8a65" stroke="#fff" stroke-width="2.2"/><circle cx="44" cy="68" r="3.4" fill="#141a2e"/><circle cx="56" cy="68" r="3.4" fill="#141a2e"/><path d="M46 76 q4 4 8 0" stroke="#141a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+function drawLeverQuiz(){
+ const q=S.le;
+ $('leqs').innerHTML=quizHTML(LEQ,k=>!!q.done[k],q.qa,k=>'미션 '+(k+1));
+ const n=leSolved(),f=$('lefinal');
+ if(n<LEQ.length) f.innerHTML=`<h3>최종 결론</h3><p style="font-size:16px;line-height:1.55">네 질문을 모두 풀면 지레의 비밀을 한 문장으로 정리할 수 있어요. (지금 ${n}/4)</p>`;
+ else{
+  const W=['무게','거리','같아야','멀수록','가까울수록','가벼운','무거운','달라야'],a=q.fin,s=k=>sel('lef',k,W,a[k]);
+  f.innerHTML=`<h3>최종 결론</h3><p>지레가 수평이 되려면 ${s(0)}×${s(1)}가 양쪽이 ${s(2)} 해요. 같은 무게라도 받침점에서 ${s(3)} 힘이 세지고, 먼 쪽에는 ${s(4)} 추를 놓아요.</p>`+
+   (leFinOk()?certHTML('지레 탐정 인증서','다섯 미션에서 추의 무게와 칸을 바꾸어 보며, 무게×거리가 같을 때 수평이 되는 지레의 규칙을 스스로 찾아냈기에 이 인증서를 드립니다.',leverChar().replace('<svg','<svg width="84" height="84"')):a.every(x=>x)?`<p style="font-size:16px;line-height:1.55">조금 달라요. 질문 카드의 정답을 다시 읽어 보세요.</p>`:'');
+ }
+ if(q.tab==='more') $('leeq').innerHTML=`<h2>무게 × 칸 = 힘</h2>
+ <figure><svg viewBox="0 0 120 64" style="height:62px;width:116px" aria-hidden="true"><rect x="56" y="28" width="8" height="22" fill="#ffd34d"/><rect x="8" y="22" width="104" height="8" rx="4" fill="#c98b52" transform="rotate(-6 60 26)"/><rect x="16" y="8" width="18" height="16" rx="4" fill="#5bb8f0"/><rect x="86" y="14" width="20" height="16" rx="4" fill="#ff8a65"/></svg>시소</figure><span class="op">=</span>
+ <figure><svg viewBox="0 0 60 60" style="height:56px;width:56px" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#5bb8f0"/><text x="30" y="36" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#fff">kg</text></svg>무게</figure><span class="op">×</span>
+ <figure><svg viewBox="0 0 60 60" style="height:56px;width:56px" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#ffd34d"/><text x="30" y="36" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#4a3200">칸</text></svg>거리</figure>
+ <p style="width:100%;text-align:center;margin:6px 0 0;color:#dfe7ff">왼쪽의 무게×칸과 오른쪽의 무게×칸이 같으면 시소는 수평이 돼요.</p>`;
+}
+function drawLever(){
+ const q=S.le;
+ if(!q.init){ q.init=1; leLoad(q.mis||0); }
+ drawTabsFor('letabs','le',q.tab,{book:`${leDone()}/5`,quiz:`${leSolved()}/4`});
+ drawLeverLab();drawLeverBook();drawLeverQuiz();
+}
+$('leStage').addEventListener('click',e=>{
+ const t=e.target.closest('[data-ln],[data-rn]');if(!t||S.view!=='lever') return;
+ leTap(t.dataset.ln!=null?'L':'R',+(t.dataset.ln!=null?t.dataset.ln:t.dataset.rn));
+});
+$('leStage').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'&&e.key!==' ') return;
+ const t=e.target.closest('[data-ln],[data-rn]');if(!t) return;
+ e.preventDefault();
+ leTap(t.dataset.ln!=null?'L':'R',+(t.dataset.ln!=null?t.dataset.ln:t.dataset.rn));
+});
+
 /* ---- 새 실험 조작 ---- */
 function pourLiq(id){
  if(DP||DO||S.de.liq.includes(id)) return;
@@ -3452,6 +3989,7 @@ function dropObj(id){
 function draw(){
  $('home').hidden=S.view!=='home';$('rust').hidden=S.view!=='rust';$('gas').hidden=S.view!=='gas';$('mag').hidden=S.view!=='mag';$('water').hidden=S.view!=='water';
  $('light').hidden=S.view!=='light';$('density').hidden=S.view!=='density';$('circuit').hidden=S.view!=='circuit';$('volcano').hidden=S.view!=='volcano';
+ $('cabbage').hidden=S.view!=='cabbage';$('lever').hidden=S.view!=='lever';
  $('records').hidden=S.view!=='records';$('safety').hidden=S.view!=='safety';
  document.documentElement.classList.toggle('homeon',S.view==='home');
  dockSync();
@@ -3465,10 +4003,12 @@ function draw(){
  else if(S.view==='density') drawDensity();
  else if(S.view==='circuit'){drawCircuit();drawCircuitBook();drawCircuitQuiz()}
  else if(S.view==='volcano'){drawVolcano();}
+ else if(S.view==='cabbage'){drawCabbage();}
+ else if(S.view==='lever'){drawLever();}
  else drawGas();
 }
 /* ---------- 하단 플로팅 독 ---------- */
-// 실험실(홈)·기록장 모아보기·안전 약속에서만 보이고, 8개 개별 실험 화면에서는 숨겨 한 화면 실험 배치를 지킨다.
+// 실험실(홈)·기록장 모아보기·안전 약속에서만 보이고, 10개 개별 실험 화면에서는 숨겨 한 화면 실험 배치를 지킨다.
 const DOCK_VIEWS=['home','records','safety'];
 const DEXP=[
  ['rust','쇠못 녹 실험','기록',()=>Object.keys(S.nb).length,6,()=>nSolved(),()=>finOk()],
@@ -3478,7 +4018,9 @@ const DEXP=[
  ['light','빛과 색','기록',()=>liDone(),8,()=>liSolved(),()=>liFinOk()],
  ['density','밀도 탑 쌓기','기록',()=>dDone(),9,()=>dSolved(),()=>dFinOk()],
  ['circuit','전구 켜기','기록',()=>ciDone(),5,()=>ciSolved(),()=>ciFinOk()],
- ['volcano','🌋 화산 폭발 실험','기록',()=>voDone(),4,()=>voSolved(),()=>voFinOk()]
+ ['volcano','🌋 화산 폭발 실험','기록',()=>voDone(),4,()=>voSolved(),()=>voFinOk()],
+ ['cabbage','🧪 양배추 지시약 색깔 변신','기록',()=>caDone(),6,()=>caSolved(),()=>caFinOk()],
+ ['lever','⚖️ 시소와 지레의 균형','기록',()=>leDone(),5,()=>leSolved(),()=>leFinOk()]
 ];
 const dExpDone=e=>e[5]()>=4&&!!e[6]();
 const DOCK_IC={
@@ -3549,7 +4091,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t||t.disabled) return;
  const ds=t.dataset,g=S.g;
  if(ds.go){go(ds.go);return}
- else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else if(ds.sec==='vo')S.vo.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
+ else if(ds.tab){if(ds.sec==='g')g.tab=ds.tab;else if(ds.sec==='m')S.m.tab=ds.tab;else if(ds.sec==='w')S.w.tab=ds.tab;else if(ds.sec==='li')S.li.tab=ds.tab;else if(ds.sec==='dt')S.de.tab=ds.tab;else if(ds.sec==='ci')S.ci.tab=ds.tab;else if(ds.sec==='vo')S.vo.tab=ds.tab;else if(ds.sec==='ca')S.ca.tab=ds.tab;else if(ds.sec==='le')S.le.tab=ds.tab;else S.tab=ds.tab;sfx('tab')}
  else if(ds.wact){S.w.act=ds.wact;sfx('tab')}
  else if(t.id==='wweigh'){const w=S.w;w.weigh=true;const k=wState(w.T)==='ice'?'w-ice':'w-water';const first=!w.obs[k];w.obs[k]=1;sfx(first?'right':'tick')}
  else if(t.id==='wevap'){wRun('evap');return}
@@ -3568,6 +4110,11 @@ document.addEventListener('click',e=>{
  else if(t.id==='voRun'){voRun();return}
  else if(ds.liq){pourLiq(ds.liq);return}
  else if(ds.dobj){dropObj(ds.dobj);return}
+ else if(ds.ca){caPour(ds.ca);return}
+ else if(ds.lw!=null){S.le.pick=(S.le.pick===+ds.lw?null:+ds.lw);LEHINT='';sfx('letap')}
+ else if(ds.lmis!=null){const nd=leLoad(+ds.lmis);LEHINT='';if(nd)sfx('lebal');else sfx('tab')}
+ else if(ds.leauto!=null){S.le.auto=!S.le.auto;sfx('tab')}
+ else if(ds.lreset!=null){leLoad(S.le.mis);LEHINT='';sfx('out')}
  else if(t.id==='dclear'){if(!DP&&!DO){S.de.liq=[];S.de.obj={};sfx('out')}}
  else if(ds.obj){S.m.sel=ds.obj;S.m.pred=null;sfx('pop')}
  else if(ds.mpred!=null){S.m.pred=+ds.mpred;sfx('tick')}
@@ -3579,7 +4126,7 @@ document.addEventListener('click',e=>{
  else if(ds.add){if(S.slots.length<4&&!S.slots.some(s=>s.id===ds.add)){S.slots.push({id:ds.add,p:null});newIdx=S.slots.length-1;sfx('pop')}}
  else if(ds.rm!=null){S.slots.splice(+ds.rm,1);sfx('out')}
  else if(ds.q!=null){
-  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:v==='light'?S.li.qa:v==='density'?S.de.qa:v==='circuit'?S.ci.qa:v==='volcano'?S.vo.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:v==='light'?LQ:v==='density'?DQ:v==='circuit'?CQ:v==='volcano'?VQ:Q;
+  const i=+ds.q,k=+ds.o,v=S.view,st=v==='gas'?g.qa:v==='mag'?S.m.qa:v==='water'?S.w.qa:v==='light'?S.li.qa:v==='density'?S.de.qa:v==='circuit'?S.ci.qa:v==='volcano'?S.vo.qa:v==='cabbage'?S.ca.qa:v==='lever'?S.le.qa:S.qa,QQ=v==='gas'?GQ:v==='mag'?MQ:v==='water'?WQ:v==='light'?LQ:v==='density'?DQ:v==='circuit'?CQ:v==='volcano'?VQ:v==='cabbage'?CAQ:v==='lever'?LEQ:Q;
   st[i]=st[i]||[];if(!st[i].includes(k)){st[i].push(k);sfx(k===QQ[i].a?'right':'wrong')}
  }
  else if(t.id==='go'){runTo(DAYS);return}
@@ -3603,6 +4150,8 @@ document.addEventListener('change',e=>{
  else if(t.dataset.df!=null){const was=dFinOk();S.de.fin[+t.dataset.df]=t.value;sfx(!was&&dFinOk()?'fanfare':'tab');drawDensity();save();const el=$('df'+t.dataset.df);if(el)el.focus()}
  else if(t.dataset.cf!=null){const was=ciFinOk();S.ci.fin[+t.dataset.cf]=t.value;sfx(!was&&ciFinOk()?'fanfare':'tab');draw();save();const el=$('cf'+t.dataset.cf);if(el)el.focus()}
  else if(t.dataset.vf!=null){const was=voFinOk();S.vo.fin[+t.dataset.vf]=t.value;sfx(!was&&voFinOk()?'fanfare':'tab');draw();save();const el=$('vf'+t.dataset.vf);if(el)el.focus()}
+ else if(t.dataset.caf!=null){const was=caFinOk();S.ca.fin[+t.dataset.caf]=t.value;sfx(!was&&caFinOk()?'fanfare':'tab');drawCabbage();save();const el=$('caf'+t.dataset.caf);if(el)el.focus()}
+ else if(t.dataset.lef!=null){const was=leFinOk();S.le.fin[+t.dataset.lef]=t.value;sfx(!was&&leFinOk()?'fanfare':'tab');drawLever();save();const el=$('lef'+t.dataset.lef);if(el)el.focus()}
  else if(t.dataset.rng!=null) save();
 });
 let lastTick=0;
@@ -3616,7 +4165,7 @@ document.addEventListener('input',e=>{
  if(Math.abs(v-lastTick)>=5){lastTick=v;sfx('tick')}
  drawCtrl();
 });
-const VIEWS=['rust','gas','mag','water','light','density','circuit','volcano','records','safety'];
+const VIEWS=['rust','gas','mag','water','light','density','circuit','volcano','cabbage','lever','records','safety'];
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';if(v!==S.view&&!busy){S.view=v;draw()}});
 
 function start(d){
@@ -3630,6 +4179,9 @@ function start(d){
  S.de=Object.assign({tab:'lab',liq:[],obj:{},qa:{},fin:['','','','']},S.de||{});
  S.ci=Object.assign({tab:'lab',mode:'series',s1:true,s2:true,bat:1,obs:{},qa:{},fin:['','','','','']},S.ci||{});
  S.vo=Object.assign({tab:'lab',bs:2,vi:1,soap:1,color:'red',pred:null,obs:{},logs:{},last:null,qa:{},fin:['','','','']},S.vo||{});
+ S.ca=Object.assign({tab:'lab',cur:null,obs:{},qa:{},fin:['','','','','']},S.ca||{});
+ S.le=Object.assign({tab:'lab',mis:0,L:{},R:{},pick:null,auto:false,done:{},qa:{},fin:['','','','','']},S.le||{});
+ CA=null;CACOLOR=null;LETILT=0;LEHINT='';
  S.run=false;T=S.day;
  if(!S.v2){S.slots.forEach(s=>{if(s.p!=null&&s.p<=2)s.p=[3,25,75][s.p]});S.v2=1}
  const h=location.hash.slice(1);
